@@ -34,8 +34,8 @@ From the root of the archive, with elan installed:
 python3 audit/audit_lean.py --out ../lean_audit
 ```
 
-The script modifies nothing in the archive; it writes its outputs to the output
-directory. Its steps:
+The script modifies no tracked file of the archive: it writes its outputs to the output
+directory, and Lake writes its build outputs to `.lake/`, which git ignores. Its steps:
 
 1. **Inventory and static scan.** Every file, with its SHA-256 and its theorems. The code
    is scanned with comments and strings removed.

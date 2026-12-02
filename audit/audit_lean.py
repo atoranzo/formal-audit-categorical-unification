@@ -21,8 +21,9 @@ Steps, in this order:
     Quot.sound (for instance sorryAx) is reported.
  5. A report, report.md and report.json, in the output directory.
 
-Nothing in the archive is modified: copies and outputs go to the output directory
-(default: a new directory under $TMPDIR or /tmp). elan selects Lean from the
+No tracked file of the archive is modified: copies and outputs go to the output
+directory (default: a new directory under $TMPDIR or /tmp); Lake writes its build
+outputs to the .lake/ directories, which git ignores. elan selects Lean from the
 lean-toolchain files (Lean 4.24.0), and the report says which version ran. The first
 run of step 3 for lean-mathlib downloads Mathlib and its cache (about 1 GB).
 With --no-compile only steps 1 and 2 run.
