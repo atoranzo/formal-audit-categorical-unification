@@ -279,7 +279,7 @@ Lines 1–208, which contain the kernel of version 3.9.1, raise no error.
   `original_unity_bridge_of_route` can be read as a proof of the original bridge, which
   the theorem does not give.
 
-**Lean blocks of a conversation with another AI assistant.** Two of the three blocks
+**Lean blocks of a conversation of the author with another AI system (Perplexity).** The conversation was held after version 1.2 and was about Q, not about the paper; no file of this archive is taken from it. Two of the three blocks
 compile with Lean 4.36.0 on the author's machine:
 - `fiber_obstruction` uses no axioms;
 - `fiber_tautology` uses the standard axioms and gives a deprecation warning;
@@ -296,7 +296,7 @@ claimed" (l. 12637–12667): `ContenidoSc.lean`, `CorreccionesSc.lean`,
 
 ## 7. What this audit does not establish
 
-A compilation checks that each proof proves its statement. Section 4 checks that each
+A compilation checks that each proof proves its statement. Section 5 checks that each
 statement is what its name and comment say. Neither checks that a premise holds: Lean
 checks logical form, never the physical or phenomenal premises (manuscript, l. 13308 and
 l. 12639–12640). No file audited here demonstrates or refutes original Q.

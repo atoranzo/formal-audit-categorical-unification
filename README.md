@@ -26,7 +26,7 @@ claims:
   J(C_4) > J(P_4), and `barrido_diagonal_fija.py`, which checks on a grid in c that this
   decrease is local [N];
 - new in version 1.3, `lean-obligations/`: a Lean 4 project without Mathlib that states
-  the open obligations of Q, as written in version 5.2.5 of its manuscript, as named
+  open obligations of Q, as written in version 5.2.5 of its manuscript, as named
   propositions, and proves 22 elementary results about them, every premise in the
   statement. The paper does not use it, and its labels do not apply to it;
 - new in version 1.3, `audit/`: `audit_lean.py`, which compiles every Lean file and prints
@@ -176,7 +176,7 @@ lean-mathlib/             Lean 4 project with Mathlib v4.24.0
                           ExamplesScaling, FrontierReal (.lean)
   expected/               expected output (#print axioms) for each module
   verify_mathlib.sh
-lean-obligations/         new in version 1.3: the open obligations of Q (manuscript v5.2.5)
+lean-obligations/         new in version 1.3: open obligations of Q (manuscript v5.2.5)
                           as named Lean statements, and results about them; no Mathlib
   lakefile.toml  lean-toolchain  QObligations.lean  README.md
   QObligations/           Statements.lean (definitions only), Results.lean (22 theorems)
@@ -425,7 +425,9 @@ than, or something different from, the statements were corrected, two theorems w
 and no statement or proof changed. The assistant applied the corrections and wrote the two
 directories that version 1.3 adds to the archive, lean-obligations and audit, and the author
 compiled the corrected Lean files with Lean 4.24.0 on his machine. There has been no
-independent human review.
+independent human review. Section 6 of `audit/LEAN_AUDIT.md` audits, as outside material,
+Lean code from a conversation of the author with another AI system (Perplexity), held after
+version 1.2 and about Q, not about this paper; no file of the archive is taken from it.
 
 What is machine-checked is stated by the labels above: every [L] and [M] statement is checked
 by the Lean kernel, in its logical form only, and every [S] statement by exact computation.
@@ -523,7 +525,7 @@ versión 1.0 llamaba independiente a la segunda comprobación de las redes de cu
 decía que no estaba archivada: no es independiente, porque comparte con
 `pistas_numerico.py` el objetivo, los datos, el predictor inicial y código, y ahora está
 archivada (`python/numeric/segundo_optimizador.py`). La versión 1.3 añade
-`lean-obligations/`, que enuncia en Lean las obligaciones abiertas de Q según la versión
+`lean-obligations/`, que enuncia en Lean obligaciones abiertas de Q según la versión
 5.2.5 de su manuscrito y demuestra resultados elementales sobre ellas, y `audit/`, con la
 auditoría de todos los ficheros Lean: los 381 teoremas compilan con Lean 4.24.0 y solo usan
 los axiomas estándar o ninguno. Además, corrige nombres y comentarios de los ficheros Lean

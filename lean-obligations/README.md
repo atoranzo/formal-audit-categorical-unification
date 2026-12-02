@@ -1,4 +1,4 @@
-# lean-obligations: the open obligations of original Q as named Lean statements
+# lean-obligations: open obligations of original Q as named Lean statements
 
 **Status.** Written on 2 December 2026 by an AI assistant (Claude Code) at the
 author's request; the author has not yet reviewed it.
@@ -16,7 +16,7 @@ author's request; the author has not yet reviewed it.
 
 A Lean 4 project, in core Lean 4.24.0 without Mathlib, with two files:
 
-- `QObligations/Statements.lean` states the obligations of original Q as named
+- `QObligations/Statements.lean` states open obligations of original Q as named
   propositions. Their source is the manuscript of Q, version 5.2.5
   (`Q_preprint_v5_2_5.tex`, SHA-256 `a622f56a05fb8badd3af241536ee7563dafcde88d37be934f52a9e1c988ddddf`),
   and each statement cites its lines.

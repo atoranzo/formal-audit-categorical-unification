@@ -36,7 +36,10 @@ theorems were renamed, and no statement or proof changed. The assistant applied 
 corrections and wrote the two directories that version 1.3 adds to the archive,
 lean-obligations and audit, and the author compiled the corrected Lean files with Lean
 4.24.0 on his machine. There has been no independent human review. The declaration on the
-use of generative AI in the paper says so.
+use of generative AI in the paper says so. Section 6 of `audit/LEAN_AUDIT.md` audits, as
+outside material, Lean code from a conversation of the author with another AI system
+(Perplexity), held after version 1.2 and about Q, not about the paper; no file of the archive
+is taken from it.
 
 Locations give the file and its line in version 1.2.
 
@@ -172,15 +175,15 @@ The paper does not use these directories, and its labels do not apply to them.
     descent, and two remarks of the manuscript: joint admissibility is automatic when
     ℰ_adm is read off the assignment, and separate nonemptiness of the classes does not
     give joint satisfiability.
-  - `verify_obligations.sh` checks them against `expected/`, and `README.md` describes
-    them.
+  - `verify_obligations.sh` checks them against `expected/`, the outputs of their first
+    successful compilation, at commit `780b6b1`, and `README.md` describes them.
 - **`audit/audit_lean.py`** compiles every Lean file and prints the axioms of every theorem,
   not only of those the files print.
 - **`audit/LEAN_AUDIT.md`** reports its runs of 2 December 2026, the last on the candidate
   of version 1.3 (commit `90d60bf`):
   - all 381 theorems compile with Lean 4.24.0, with the standard axioms or none;
   - the static scan;
-  - the reading audit of section 1;
+  - the reading audit (its section 5), whose corrections section 1 above lists;
   - Lean files of the author outside the archive.
 
 ## 3. The paper

@@ -41,7 +41,7 @@ abstract: >-
   results on J (the connectivity lemma, the min-cut sandwich and the scaling proposition) and
   the exact frontier of intervention monotonicity with real-valued degrees, fifteen Python
   scripts with their expected outputs, and verification scripts. Version 1.3 adds a Lean
-  project that states the open obligations of Q as named propositions, with elementary
+  project that states open obligations of Q as named propositions, with elementary
   results about them, and an audit of every Lean file of the archive; the changes from
   versions 1.0, 1.1 and 1.2 are listed in CHANGES.md.
 keywords:
