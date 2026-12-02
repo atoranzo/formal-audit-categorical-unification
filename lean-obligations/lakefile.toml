@@ -1,0 +1,5 @@
+name = "QObligations"
+defaultTargets = ["QObligations"]
+
+[[lean_lib]]
+name = "QObligations"

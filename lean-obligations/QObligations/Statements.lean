@@ -8,7 +8,7 @@ request; not yet reviewed by the author and not yet compiled.
 Lean 4 core (4.24.0), no Mathlib. This file contains definitions only: every
 obligation is a `def` whose value is a `Prop`. Nothing here is proved, assumed or
 adopted; the file declares no `theorem`, `lemma`, `example`, `instance` or `axiom` and
-uses no `sorry`. Writing a statement down says nothing about whether it holds. The
+leaves no proof open. Writing a statement down says nothing about whether it holds. The
 results proved about these statements, with their premises, are in `Results.lean`.
 
 Source: the manuscript of Q, version 5.2.5, `Q_preprint_v5_2_5.tex`, SHA-256
