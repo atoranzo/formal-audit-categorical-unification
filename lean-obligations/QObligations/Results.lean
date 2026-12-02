@@ -13,17 +13,24 @@ and no result here demonstrates or refutes original Q, whose obligations the man
 of Q, version 5.2.5, records as open (l. 12632–12635). "l. N" is a line of that
 manuscript (see `Statements.lean`).
 
-Where the same result already exists, the docstring names it: in this archive
-(`lean/CondicionalQ.lean`, `lean/IntentoSu.lean`, compiled with Lean 4.24.0) or in two
-files of the author outside it (`QBridge.lean`, compiled with Lean 4.35.0, and
-`ReduccionQ.lean`, compiled with Lean 4.36.0). The proofs follow those of
-`CondicionalQ.lean` and `IntentoSu.lean`.
+Where the same result, or an equivalent form of it, already exists, the docstring names
+it: in this archive (`lean/CondicionalQ.lean`, `lean/IntentoSu.lean` and
+`lean/UnificacionCat.lean`, compiled with Lean 4.24.0) or in two files of the author
+outside it (`QBridge.lean`, compiled with Lean 4.35.0 according to the author's log of
+22 October 2026, and `ReduccionQ.lean`, compiled with Lean 4.36.0 according to the
+author's check report, although its header names Lean 4.24.0). The proofs of
+`sufficient_iff_factors`, `factor_unique_on_image`, `respects_eqv` and `coverage_iff`
+repeat those of `CondicionalQ.lean` and `IntentoSu.lean`, and those of
+`A9U_iff_nonStrict`, `conditionO_of_P_F` and the converse half of
+`conditionO_iff_objectDescent` follow their pattern. The other proofs are new, and some
+use constructs that no file of this archive compiled with Lean 4.24.0 uses.
 
 Contents
 1. Factorization (the "fibre tautology"): sufficiency is factorization through the input.
 2. A9–U: S_u ∧ B_< is the non-strict implication, under order premises on the values.
 3. The threshold reduction (Theorem `thm:v400-threshold`), parts (i)–(iv), for a
-   two-valued degree, and the binary integer case of `ReduccionQ.lean`.
+   two-valued degree; the binary integer case of `ReduccionQ.lean`; and the refuting
+   direction for any degree under the absence anchor (Proposition `prop:v410a-anchor`).
 4. Coverage and envelopes (Lemma `v525-obl-cover`), and independence relative to a
    premise base (`QBridge.lean`, `IntentoSu.lean`).
 5. Objects: P and F give O (Theorem `thm:v522-full-O`); O is object descent
@@ -43,10 +50,13 @@ def InImage {D I : Type} (d : D → I) (v : I) : Prop :=
   ∃ s : D, d s = v
 
 /-- **Factorization (the fibre tautology).** For values in a type with an element `x₀`,
-`x` is sufficient for `d` iff `x = h ∘ d` for some `h`. It is the same statement as
-`QBridge.factors_iff_fiberConstant` and `CondicionalQ.suff_iff_factor`, and the
-construction the manuscript uses for the component factors `f_j` (l. 9465–9470). It
-says nothing about which factor is adequate, nor about monotonicity or calibration. -/
+`d` is sufficient for `x` (`Sufficient d x`: equal values of `d` give equal values of
+`x`) iff `x = h ∘ d` for some `h`. Up to names it is `CondicionalQ.suff_iff_factor`;
+`QBridge.factors_iff_fiberConstant` and `UnificacionCat.nat_iff_functional` are
+equivalent forms, with the sides of the iff swapped and `[Inhabited _]` in place of
+`x₀`. The factor built in the proof is the one the manuscript uses for the component
+factors `f_j : d_j(D) → E_j` (l. 9465–9470), extended by `x₀` outside the image of `d`.
+It says nothing about which factor is adequate, nor about monotonicity or calibration. -/
 theorem sufficient_iff_factors {D I X : Type} (x₀ : X) (d : D → I) (x : D → X) :
     Sufficient d x ↔ ∃ h : I → X, ∀ s : D, x s = h (d s) := by
   constructor
@@ -62,7 +72,8 @@ theorem sufficient_iff_factors {D I X : Type} (x₀ : X) (d : D → I) (x : D �
     rw [hf s, hf t, hst]
 
 /-- The factor is unique on the image of `d` ("any factor must have that value",
-l. 9467–9468); off the image it is arbitrary. -/
+l. 9467–9468); off the image it is arbitrary. The same statement is
+`CondicionalQ.factor_unique_on_image`. -/
 theorem factor_unique_on_image {D I X : Type} (d : D → I) (x : D → X) (h h' : I → X)
     (hf : ∀ s : D, x s = h (d s)) (hf' : ∀ s : D, x s = h' (d s)) :
     ∀ v : I, InImage d v → h v = h' v := by
@@ -75,10 +86,13 @@ theorem factor_unique_on_image {D I X : Type} (d : D → I) (x : D → X) (h h' 
 /-- **A9–U is the non-strict implication**, under three order premises: on descriptor
 values `a ≤ b` means `a < b ∨ a = b`, and on degrees `≤` is reflexive and antisymmetric.
 Then S ∧ B_< holds iff `Φ(s) ≤ Φ(t) ⟹ u(s) ≤ u(t)` (l. 8761–8763, 12493–12494). The
-premises hold for the real numbers and for the integers; with a preorder on degrees
-that is not antisymmetric, the direction to S fails. The same result, with `≤` written
-as "`<` or `=`", is `CondicionalQ.suff_and_B_iff_nonstrict`; the integer case is
-`ReduccionQ.A9U_iff_Su_and_B`, where the name `A9U` denotes the non-strict form. -/
+premises hold for the integers (proved inside `binary_reduction_int`) and for the real
+numbers (not proved here: that needs Mathlib). Without antisymmetry on degrees the
+direction to S can fail; that countermodel is not formalized here. The same argument is
+`CondicionalQ.suff_and_B_iff_nonstrict`, stated there for degrees in a `Scale` (a
+partial order with two strictly ordered elements) and with `≤` on descriptor values
+written as "`lt` or `=`". `ReduccionQ.A9U_iff_Su_and_B` is the integer case; there the
+name `A9U` denotes the non-strict form. -/
 theorem A9U_iff_nonStrict {D V U : Type} [LT V] [LE V] [LE U]
     (hV : ∀ a b : V, a ≤ b ↔ (a < b ∨ a = b))
     (hUrefl : ∀ x : U, x ≤ x) (hUanti : ∀ x y : U, x ≤ y → y ≤ x → x = y)
@@ -113,8 +127,8 @@ theorem A9U_of_iff_nonStrict {D : Type} (Q : Data D) [LT Q.InU] [LE Q.InU] [LE Q
 /-! ## 3. The threshold reduction (Theorem `thm:v400-threshold`, l. 13242–13244)
 
 The degree is two-valued: `u_max` on conscious realizations, `u_⊥` on the others. The
-manuscript adds that this reading needs N and the absence anchor `u_⊥ < u_max`, which it
-does not adopt (l. 13248, 13317). Here the premises on the orders are explicit:
+manuscript adds that this reading needs N together with `u_⊥ < u_max` (l. 13248,
+13317); it adopts neither N (l. 13234, 13315) nor the absence anchor (l. 13248, 13452). Here the premises on the orders are explicit:
 descriptor values carry a strict total order (irreflexive, transitive, trichotomous),
 and on degrees `≤` is reflexive with `u_⊥ ≤ u_max` and not `u_max ≤ u_⊥`. -/
 
@@ -172,8 +186,9 @@ theorem threshold_ii {D V U : Type} [LT V] [LE U] (Φ : D → V) (u : D → U)
 
 /-- **Threshold reduction (iii).** S ∧ B_< (that is, A9–U) holds iff the threshold law
 TL holds: every conscious realization has a larger descriptor value than every
-non-conscious one. `ReduccionQ.A9U_iff_TL_binary` is the case of integer values and a
-0/1 degree (`binary_reduction_int` below). -/
+non-conscious one. `ReduccionQ.A9U_iff_TL_binary`, whose `A9U` is the non-strict
+implication, is the case of integer values and a 0/1 degree of this result combined with
+`A9U_iff_nonStrict`; that combination is `binary_reduction_int` below. -/
 theorem threshold_iii {D V U : Type} [LT V] [LE U] (Φ : D → V) (u : D → U)
     (cons : D → Prop) (uMax uBot : U) (h2 : TwoValued u cons uMax uBot)
     (hirr : ∀ a : V, ¬ a < a) (htrans : ∀ a b c : V, a < b → b < c → a < c)
@@ -250,11 +265,13 @@ theorem threshold_iv_attained :
 
 /-- **The binary integer case** (`ReduccionQ.A9U_iff_TL_binary`): for integer descriptor
 values and a degree equal to 1 on conscious and 0 on non-conscious realizations, the
-non-strict implication holds iff TL holds. The order premises of
-`A9U_iff_nonStrict` and of `threshold_iii` are proved here for the integers, so the only
-premises left are the two that make the degree two-valued. They are where N and the
-absence anchor enter, and the manuscript adopts neither (l. 13248, 13317). With a graded
-degree, TL is not equivalent to A9–U. -/
+non-strict implication holds iff TL holds. The order premises of `A9U_iff_nonStrict`
+and of `threshold_iii` are proved here for the integers, so the only premises left are
+`hc` and `hn`, which make the degree two-valued with the values 1 and 0. The manuscript
+says that this reading needs N together with `u_⊥ < u_max` (l. 13248, 13317); here
+`u_⊥ < u_max` is the fact `0 < 1`, fixed by the choice of the values, not a premise. The
+manuscript adopts neither N (l. 13234, 13315) nor the anchor (l. 13248, 13452). For a
+degree that is not two-valued, TL does not give S ∧ B_< (`threshold_converse_fails`). -/
 theorem binary_reduction_int {D : Type} (Φ : D → Int) (u : D → Int) (cons : D → Prop)
     (hc : ∀ s : D, cons s → u s = 1) (hn : ∀ s : D, ¬ cons s → u s = 0) :
     A9UNonStrict Φ u ↔ ThresholdLaw Φ cons := by
@@ -296,9 +313,48 @@ theorem binary_reduction_int {D : Type} (Φ : D → Int) (u : D → Int) (cons :
   exact (A9U_iff_nonStrict hV hrefl hanti Φ u).symm.trans
     (threshold_iii Φ u cons 1 0 h2 hirr htrans htri hrefl hle hnle)
 
+/-- **The refuting direction of the threshold law** (Proposition `prop:v410a-anchor`,
+l. 13446–13448, proved there on paper only). With descriptor values in a strict total
+order and the absence anchor (every non-conscious realization has a smaller degree than
+every conscious one), S ∧ B_< implies TL, for a degree that need not be two-valued. On
+degrees, `<` is irreflexive and `x ≤ y` excludes `y < x`. The manuscript does not adopt
+the anchor (l. 13452). -/
+theorem threshold_refuting_direction {D V U : Type} [LT V] [LT U] [LE U] (Φ : D → V)
+    (u : D → U) (cons : D → Prop) (htri : ∀ a b : V, a < b ∨ a = b ∨ b < a)
+    (hirrU : ∀ x : U, ¬ x < x) (hleU : ∀ x y : U, x ≤ y → ¬ y < x)
+    (hanchor : ∀ s t : D, cons s → ¬ cons t → u t < u s) :
+    A9U Φ u → ThresholdLaw Φ cons := by
+  intro hA s t hs ht
+  obtain ⟨hS, hB⟩ := hA
+  rcases htri (Φ t) (Φ s) with hlt | heq | hgt
+  · exact hlt
+  · exfalso
+    have h1 : u t = u s := hS t s heq
+    have h2 : u t < u s := hanchor s t hs ht
+    rw [h1] at h2
+    exact hirrU (u s) h2
+  · exfalso
+    have h1 : u s ≤ u t := hB s t hgt
+    exact hleU (u s) (u t) h1 (hanchor s t hs ht)
+
+/-- **The converse fails for a degree that is not two-valued** (l. 13450): two conscious
+realizations with equal descriptor values and different degrees satisfy TL, vacuously,
+and violate S. -/
+theorem threshold_converse_fails :
+    ThresholdLaw (fun _ : Bool => (0 : Int)) (fun _ : Bool => True) ∧
+      ¬ Sufficient (fun _ : Bool => (0 : Int)) (fun s : Bool => cond s (1 : Int) 0) := by
+  constructor
+  · intro s t _ ht
+    exact absurd trivial ht
+  · intro hS
+    have h := hS true false rfl
+    exact absurd h (by decide)
+
 /-! ## 4. Coverage, envelopes and independence relative to a premise base -/
 
-/-- Equality of a map that respects `R` propagates along the generated equivalence. -/
+/-- Equality of a map that respects `R` propagates along the generated equivalence. The
+same statement, with the same proof, is `IntentoSu.respects_eqv` and
+`CondicionalQ.respects_eqv`. -/
 theorem respects_eqv {D X : Type} {R : D → D → Prop} {x : D → X}
     (h : Respects R x) : ∀ a b : D, Eqv R a b → x a = x b := by
   intro a b hab
@@ -309,7 +365,8 @@ theorem respects_eqv {D X : Type} {R : D → D → Prop} {x : D → X}
   | trans _ _ ih1 ih2 => exact ih1.trans ih2
 
 /-- **Coverage** (Lemma `v525-obl-cover`(a), l. 11944–11947; the same statement as
-`CondicionalQ.coverage_iff`, and `IntentoSu.entails_Su_iff` for values in every type).
+`CondicionalQ.coverage_iff`; `IntentoSu.entails_Su_iff` is a variant that quantifies over
+every type of values instead of assuming two distinct values).
 For values in a type with two distinct elements, the premise "x respects R" implies S_d
 for every such `x` iff every fibre of `d` lies in one class of the equivalence
 generated by `R`. -/
@@ -357,12 +414,13 @@ theorem envelope {D I X : Type} (R E : D → D → Prop) (d : D → I) (a b : X)
     rw [if_pos (hE.refl s), if_neg hst] at h3
     exact hab h3
 
-/-- **A premise base that tolerates a change at one state of a fibre does not imply
-S_d** (`QBridge.no_entailment_if_insensitive`). If a set of premises `Prem` on
-assignments accepts the assignment that differs from `x` only at the state `t` of a
-non-trivial fibre of `d`, then `Prem` does not imply S_d. The comment of `QBridge.lean`
-reads this as "there is no third deductive route"; that reading is not proved, there or
-here. -/
+/-- **A premise base satisfied by an assignment that breaks S_d at one pair does not
+imply S_d** (`QBridge.no_entailment_if_insensitive`, the same statement). Let `s ≠ t`
+lie in one fibre of `d`. If `Prem` accepts the assignment that agrees with `x` outside
+`t` and takes at `t` a value `e ≠ x s`, then `Prem` does not imply S_d. `Prem x` is not
+assumed, and the accepted assignment violates S_d at `(s, t)`: premises satisfied by a
+counterexample do not entail the property. The comment of `QBridge.lean` reads this as
+"there is no third deductive route"; that reading is not proved, there or here. -/
 theorem no_entailment_if_insensitive {D I X : Type} [DecidableEq D] (d : D → I)
     (Prem : (D → X) → Prop) (x : D → X) (s t : D) (hst : s ≠ t) (hd : d s = d t)
     (e : X) (he : e ≠ x s) (hins : Prem (fun r => if r = t then e else x r)) :
@@ -401,7 +459,7 @@ theorem bridge_independent_of_three_premises :
   constructor
   · intro hall
     have hA : ThreePremises (fun s : Bool × Bool => (s.1, !s.2)) (fun s => s.2 = false)
-        (fun s => s.1) (fun s => xor s.1 s.2) := by
+        (fun s => s.1) (fun s => s.1 != s.2) := by
       refine ⟨⟨(false, false), (true, false), by decide⟩, ?_, ⟨not, ?_⟩⟩
       · intro s hs
         cases s with
@@ -422,26 +480,31 @@ theorem bridge_independent_of_three_premises :
         rfl
     exact hall _ hQ (by intro s t h; exact h)
 
-/-- **Admissibility and OI do not give S_u** (`IntentoSu.cm1_not_Su`). Two realizations
-that are not isomorphic (`iso` is equality) have equal descriptor values and different
-degrees: the descriptor is admissible, OI holds, and S_u fails. Admissibility and OI
-only reach isomorphic pairs, and a non-isomorphic pair with equal Φ is where S_u is
-decided (l. 13164; Lemma `v525-obl-cover`(b)). The countermodel of
-`ReduccionQ.countermodel_fails_TL` is of this kind; there, "Adm" is stated as
-`s = t → Φ s = Φ t`, which every function satisfies. -/
+/-- **Admissibility and OI do not give S_u.** Three realizations; the isomorphism
+relation relates 0 and 1 and leaves 2 alone. The descriptor is constant, hence
+admissible; the degree is 0 on 0 and 1 and is 1 on 2, so it is equal on the isomorphic
+pair, and OI holds; S_u fails at the non-isomorphic pair `(0, 2)`. Admissibility and OI
+constrain only isomorphic pairs, and a non-isomorphic pair with equal Φ is where S_u is
+decided (Lemma `v525-obl-cover`(b) with `E = ≅_γ`, as used at l. 12042–12043; under OI,
+`IntentoSu.oi_residual`). While Φ is unselected, descriptor equality can be proved only
+for isomorphic pairs (l. 13164). `IntentoSu.cm1_not_Su` and
+`ReduccionQ.countermodel_fails_TL` take equality as the isomorphism relation, for which
+admissibility and OI hold for every function. -/
 theorem adm_and_oi_do_not_give_Su :
-    Admissible (fun s t : Bool => s = t) (fun _ : Bool => (0 : Nat)) ∧
-      OI (fun s t : Bool => s = t) (fun _ : Bool => True)
-        (fun s : Bool => cond s (1 : Nat) 0) ∧
-      ¬ Sufficient (fun _ : Bool => (0 : Nat)) (fun s : Bool => cond s (1 : Nat) 0) := by
+    Admissible (fun s t : Fin 3 => s = t ∨ (s.val < 2 ∧ t.val < 2))
+        (fun _ : Fin 3 => (0 : Nat)) ∧
+      OI (fun s t : Fin 3 => s = t ∨ (s.val < 2 ∧ t.val < 2)) (fun _ : Fin 3 => True)
+        (fun s : Fin 3 => if s.val = 2 then (1 : Nat) else 0) ∧
+      ¬ Sufficient (fun _ : Fin 3 => (0 : Nat))
+        (fun s : Fin 3 => if s.val = 2 then (1 : Nat) else 0) := by
   refine ⟨?_, ?_, ?_⟩
   · intro s t _
     rfl
-  · intro s t h _
-    have h' : s = t := h
-    rw [h']
+  · show ∀ s t : Fin 3, (s = t ∨ (s.val < 2 ∧ t.val < 2)) → (True ∨ True) →
+        (if s.val = 2 then (1 : Nat) else 0) = (if t.val = 2 then (1 : Nat) else 0)
+    decide
   · intro hS
-    have h := hS true false rfl
+    have h := hS ⟨0, by decide⟩ ⟨2, by decide⟩ rfl
     exact absurd h (by decide)
 
 /-! ## 5. Objects -/
@@ -461,7 +524,7 @@ theorem conditionO_of_P_F {D : Type} (Q : Data D) (sim : D → D → Prop)
   rw [hc s t ec, hq s t eqQ, hu s t eu, hτ s t eτ, hσ s t eσ]
 
 /-- **O is object descent** (Proposition `prop:v521-object`, l. 8984–8987, and
-l. 9444–9446; `CondicionalQ.descent_iff_factor` is the existence part): O holds iff
+l. 9445–9447; `CondicionalQ.descent_iff_factor` is the existence part): O holds iff
 there is exactly one map `Q₀` on the quotient by the physical relation with
 `Q₀ ∘ π = e`. -/
 theorem conditionO_iff_objectDescent {D : Type} (Q : Data D) (sim : D → D → Prop) :
@@ -471,8 +534,9 @@ theorem conditionO_iff_objectDescent {D : Type} (Q : Data D) (sim : D → D → 
     refine ⟨Quot.lift Q.obj hO, fun s => rfl, ?_⟩
     intro Q₁ hQ₁
     funext z
-    exact Quot.inductionOn (motive := fun z => Q₁ z = Quot.lift Q.obj hO z) z
-      (fun s => hQ₁ s)
+    refine Quot.ind ?_ z
+    intro s
+    exact hQ₁ s
   · intro hD s t hst
     obtain ⟨Q₀, hQ₀, _⟩ := hD
     rw [← hQ₀ s, ← hQ₀ t]
@@ -480,10 +544,12 @@ theorem conditionO_iff_objectDescent {D : Type} (Q : Data D) (sim : D → D → 
 
 /-! ## 6. Joint admissibility and joint satisfiability -/
 
-/-- **ℰ_adm read off the assignment makes joint admissibility automatic** ("Without an
-independently defended ℰ_adm, joint admissibility is automatic for the actual
-assignment", l. 12486–12488). This is why ℰ_adm must be defended independently and
-must not be filled from the desired bridge (l. 4044–4045). -/
+/-- **With ℰ_adm read off the assignment, joint admissibility is automatic.** The
+manuscript says that "without an independently defended ℰ_adm, joint admissibility is
+automatic for the actual assignment and empty for proposed factors" (l. 12486–12488).
+This theorem formalizes the first half under one reading, `ℰ_adm(s) = {e(s)}`; the second
+half is not formalized. It illustrates why ℰ_adm must be defended independently and must
+not be filled from the desired bridge (l. 4044–4045). -/
 theorem jointAdmissibility_of_assignment {D : Type} (Q : Data D) :
     JointAdmissibility Q (fun s y => y = Q.obj s) := by
   intro s
@@ -516,6 +582,8 @@ end QObligations
 #print axioms QObligations.threshold_iv
 #print axioms QObligations.threshold_iv_attained
 #print axioms QObligations.binary_reduction_int
+#print axioms QObligations.threshold_refuting_direction
+#print axioms QObligations.threshold_converse_fails
 #print axioms QObligations.respects_eqv
 #print axioms QObligations.coverage_iff
 #print axioms QObligations.envelope

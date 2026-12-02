@@ -195,7 +195,7 @@ def ConditionO {D : Type} (Q : Data D) (sim : D → D → Prop) : Prop :=
   ∀ s t : D, sim s t → Q.obj s = Q.obj t
 
 /-- Object descent: there is exactly one map `Q₀` on the quotient by ∼_Δ with
-`Q₀ ∘ π = e` (l. 8985–8987, 9444–9446). -/
+`Q₀ ∘ π = e` (l. 8985–8987, 9445–9447). -/
 def ObjectDescent {D : Type} (Q : Data D) (sim : D → D → Prop) : Prop :=
   ∃ Q₀ : Quot sim → Q.Obj,
     (∀ s : D, Q₀ (Quot.mk sim s) = Q.obj s) ∧

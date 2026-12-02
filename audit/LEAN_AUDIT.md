@@ -20,10 +20,10 @@ Parts 3 and 4 are done (sections 3 and 4). Parts 1 and 2 are pending; the script
 ## 1. What is audited
 
 The archive at commit `2560988` of the branch `claude/q-statements-audit` holds
-19 Lean files and 379 theorems:
+19 Lean files and 381 theorems:
 - the seven files of `lean/`, core Lean without Mathlib: 102 theorems;
 - the eight modules of `lean-mathlib/` with Mathlib, plus their root file: 257 theorems;
-- the new project `lean-obligations/`, without Mathlib: 20 theorems.
+- the new project `lean-obligations/`, without Mathlib: 22 theorems.
 
 Section 5 covers Lean files of the author outside the archive.
 

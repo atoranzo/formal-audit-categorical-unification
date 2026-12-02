@@ -38,7 +38,7 @@ or phenomenal premises (l. 12639–12640).
 | `PhysicalEquivalence` | ∼_Δ is an equivalence relation, fixed independently | l. 9401–9402 |
 | `ConditionF` | F: equivalent realizations have equal inputs | l. 9427–9431 |
 | `ConditionO` | O: equivalent realizations have the same object | l. 8978–8982, 9442–9443 |
-| `ObjectDescent` | a unique `Q₀` on the quotient with `Q₀ ∘ π = e` | l. 8985–8987, 9444–9446 |
+| `ObjectDescent` | a unique `Q₀` on the quotient with `Q₀ ∘ π = e` | l. 8985–8987, 9445–9447 |
 | `JointAdmissibility`, `JointAdmissibilityBetween`, `CandidateAdmissibility` | the tuples lie in ℰ_adm | l. 4034–4044 |
 | `JointSatisfiability` | one structure satisfies all restrictions at once | l. 4047–4057 |
 | `PreservesIdentities`, `PreservesComposites` | the process equations for identities and composites | l. 9484–9488 |
@@ -62,14 +62,15 @@ Each result below is a logical consequence of the premises written in its statem
 
 | Theorem in `Results.lean` | What it says | Already in |
 |---|---|---|
-| `sufficient_iff_factors`, `factor_unique_on_image` | sufficiency is factorization through the input, with a factor unique on the image (the fibre tautology) | `CondicionalQ.suff_iff_factor`; `QBridge.factors_iff_fiberConstant` |
-| `A9U_iff_nonStrict`, `A9U_of_iff_nonStrict` | S ∧ B_< is the non-strict implication, if `≤` on Φ-values is "`<` or `=`" and `≤` on degrees is reflexive and antisymmetric | `CondicionalQ.suff_and_B_iff_nonstrict` |
-| `threshold_i` … `threshold_iv`, `threshold_iv_attained` | the four parts of the threshold reduction, for a two-valued degree, with the order premises explicit | (iii) for integers: `ReduccionQ.A9U_iff_TL_binary`; (i), (ii) and (iv): in no other Lean file of this archive |
-| `binary_reduction_int` | for integer Φ and a 0/1 degree, the non-strict implication is the threshold law | `ReduccionQ.A9U_iff_TL_binary` |
-| `coverage_iff`, `envelope` | premises "x respects R" imply S_d iff ker d ⊆ ⟨R⟩; premises confined to an envelope cannot cover a pair outside it | `CondicionalQ.coverage_iff`; `IntentoSu.entails_Su_iff` |
-| `no_entailment_if_insensitive` | a premise base that tolerates a change at one state of a fibre does not imply S_d | `QBridge.no_entailment_if_insensitive` |
+| `sufficient_iff_factors`, `factor_unique_on_image` | sufficiency is factorization through the input, with a factor unique on the image (the fibre tautology) | `CondicionalQ.suff_iff_factor` and `CondicionalQ.factor_unique_on_image` (same statements); `QBridge.factors_iff_fiberConstant` and `UnificacionCat.nat_iff_functional` (equivalent forms) |
+| `A9U_iff_nonStrict`, `A9U_of_iff_nonStrict` | S ∧ B_< is the non-strict implication, if `≤` on Φ-values is "`<` or `=`" and `≤` on degrees is reflexive and antisymmetric | the same argument as `CondicionalQ.suff_and_B_iff_nonstrict`, which has other premises on the orders |
+| `threshold_i` … `threshold_iv`, `threshold_iv_attained` | the four parts of the threshold reduction, for a two-valued degree, with the order premises explicit | in no other Lean file of this archive |
+| `binary_reduction_int` | for integer Φ and a 0/1 degree, the non-strict implication is the threshold law: part (iii) combined with `A9U_iff_nonStrict` | `ReduccionQ.A9U_iff_TL_binary` |
+| `threshold_refuting_direction`, `threshold_converse_fails` | with the absence anchor, S ∧ B_< gives the threshold law for any degree; for a degree that is not two-valued the converse fails | in no other Lean file of this archive (Proposition `prop:v410a-anchor`, proved in the manuscript on paper only) |
+| `coverage_iff`, `envelope` | premises "x respects R" imply S_d iff ker d ⊆ ⟨R⟩; premises confined to an envelope cannot cover a pair outside it | `coverage_iff`: `CondicionalQ.coverage_iff` (same statement) and `IntentoSu.entails_Su_iff` (a variant over every type of values); `envelope`: in no other Lean file of this archive |
+| `no_entailment_if_insensitive` | premises satisfied by an assignment that breaks S_d at one pair do not imply S_d | `QBridge.no_entailment_if_insensitive` |
 | `bridge_independent_of_three_premises` | three particular premises neither imply nor refute S_u in a four-state model | `QBridge.bridge_independent` |
-| `adm_and_oi_do_not_give_Su` | admissibility and OI hold and S_u fails | `IntentoSu.cm1_not_Su` |
+| `adm_and_oi_do_not_give_Su` | admissibility and OI hold for an isomorphism relation that relates two of three realizations, and S_u fails at a non-isomorphic pair | `IntentoSu.cm1_not_Su`, with equality as the isomorphism relation, for which admissibility and OI hold for every function |
 | `conditionO_of_P_F`, `conditionO_iff_objectDescent` | P and F give O; O is object descent | `CondicionalQ.descent_of_suff`, `CondicionalQ.descent_iff_factor` |
 | `jointAdmissibility_of_assignment`, `separate_nonemptiness_insufficient` | two remarks of the manuscript on joint admissibility and joint satisfiability | in no other Lean file of this archive |
 
@@ -77,9 +78,10 @@ Each result below is a logical consequence of the premises written in its statem
 first was compiled with Lean 4.35.0, the second with Lean 4.36.0. `../audit/LEAN_AUDIT.md`
 records what each of them states.
 
-The threshold results need a two-valued degree, that is, the premise N and the absence
-anchor u_⊥ < u_max, and the manuscript adopts neither (l. 13248, 13317). With a graded
-degree, the threshold law is not equivalent to A9–U.
+Parts (i)–(iv) of the threshold reduction need a two-valued degree, that is, N together
+with u_⊥ < u_max (l. 13248, 13317). The manuscript adopts neither N (l. 13234, 13315)
+nor the absence anchor (l. 13248, 13452). With the anchor, S ∧ B_< gives the threshold
+law for any degree; without two values, the converse fails.
 
 ## How to check it
 
