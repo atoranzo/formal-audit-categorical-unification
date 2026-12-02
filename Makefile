@@ -1,13 +1,14 @@
 # Verification of the archive; see README.md. Run from the root of the archive.
-#   make verify                  every check: checksums, Lean, Python, Lean with Mathlib
+#   make verify                  every check: checksums, Lean, obligations, Python, Mathlib
 #   make verify SKIP_MATHLIB=1   the same, without the Lean project with Mathlib
 #   make checksums               only the SHA-256 sums of the files (SHA256SUMS)
 #   make verify-lean             only the seven Lean files without Mathlib
+#   make verify-obligations      only the Lean project of the obligations of Q
 #   make verify-python           only the fifteen Python scripts
 #   make verify-mathlib          only the Lean project with Mathlib (eight modules)
 #   make pdf                     rebuild the paper as build/paper/main.pdf
 #   make clean                   remove build/
-.PHONY: help verify checksums verify-lean verify-python verify-mathlib pdf clean
+.PHONY: help verify checksums verify-lean verify-obligations verify-python verify-mathlib pdf clean
 
 help:
 	@sed -n 's/^#   //p' Makefile
@@ -21,6 +22,9 @@ checksums:
 
 verify-lean:
 	bash lean/verify_lean.sh
+
+verify-obligations:
+	bash lean-obligations/verify_obligations.sh
 
 verify-python:
 	bash python/verify_python.sh

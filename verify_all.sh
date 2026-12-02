@@ -2,8 +2,10 @@
 # Run every check of this archive, in this order:
 #   1. integrity: the SHA-256 sums of all its files, listed in SHA256SUMS;
 #   2. the seven Lean 4 files checked without Mathlib (lean/verify_lean.sh);
-#   3. the fifteen Python scripts (python/verify_python.sh);
-#   4. the Lean 4 project with Mathlib, eight modules (lean-mathlib/verify_mathlib.sh). Its first run clones
+#   3. the Lean 4 project of the obligations of Q, without Mathlib, new in version 1.3
+#      (lean-obligations/verify_obligations.sh);
+#   4. the fifteen Python scripts (python/verify_python.sh);
+#   5. the Lean 4 project with Mathlib, eight modules (lean-mathlib/verify_mathlib.sh). Its first run clones
 #      Mathlib and downloads its prebuilt cache (about 1 GB in all) and needs about 7 GB of disk;
 #      skip it with SKIP_MATHLIB=1.
 # If a file differs from SHA256SUMS, the script stops there: the archive is then not the
@@ -84,8 +86,9 @@ else
   fi
 fi
 
-# 2-4. Lean without Mathlib, Python, Lean with Mathlib
+# 2-5. Lean without Mathlib, the obligations of Q, Python, Lean with Mathlib
 run_step "Lean without Mathlib [L]" lean/verify_lean.sh
+run_step "Lean, obligations of Q" lean-obligations/verify_obligations.sh
 run_step "Python scripts [S] [N]" python/verify_python.sh
 if [ "${SKIP_MATHLIB:-0}" = "1" ]; then
   echo

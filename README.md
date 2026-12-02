@@ -3,10 +3,10 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24349943.svg)](https://doi.org/10.5281/zenodo.24349943)
 
 **Ángel José Toranzo Portela** · Independent Researcher in Theoretical Physics and Cognitive Science\
-Preprint and verification archive · version 1.2 · 19 November 2026 · not peer reviewed\
+Preprint and verification archive · version 1.3 · 2 December 2026 · not peer reviewed\
 Repository: <https://github.com/atoranzo/formal-audit-categorical-unification>\
-Zenodo: all versions (concept DOI, which resolves to the latest version), DOI [10.5281/zenodo.24349943](https://doi.org/10.5281/zenodo.24349943); version 1.0, DOI [10.5281/zenodo.24349944](https://doi.org/10.5281/zenodo.24349944); version 1.1, DOI [10.5281/zenodo.24361411](https://doi.org/10.5281/zenodo.24361411); the DOI of version 1.2 is assigned when it is released\
-Changes from versions 1.0 and 1.1: [`CHANGES.md`](CHANGES.md)
+Zenodo: all versions (concept DOI, which resolves to the latest version), DOI [10.5281/zenodo.24349943](https://doi.org/10.5281/zenodo.24349943); version 1.0, DOI [10.5281/zenodo.24349944](https://doi.org/10.5281/zenodo.24349944); version 1.1, DOI [10.5281/zenodo.24361411](https://doi.org/10.5281/zenodo.24361411); version 1.2, DOI [10.5281/zenodo.24374078](https://doi.org/10.5281/zenodo.24374078); the DOI of version 1.3 is assigned when it is released\
+Changes from versions 1.0, 1.1 and 1.2: [`CHANGES.md`](CHANGES.md)
 
 This archive contains the paper and everything needed to check its machine-verified
 claims:
@@ -25,9 +25,17 @@ claims:
   `anillo_frente_camino.py`, exact certificates of the decrease of J in Remark 53 and of
   J(C_4) > J(P_4), and `barrido_diagonal_fija.py`, which checks on a grid in c that this
   decrease is local [N];
-- three scripts that rerun everything and compare the results, and a master script,
+- new in version 1.3, `lean-obligations/`: a Lean 4 project without Mathlib that states
+  the open obligations of Q, as written in version 5.2.5 of its manuscript, as named
+  propositions, and proves 22 elementary results about them, every premise in the
+  statement. The paper does not use it, and its labels do not apply to it;
+- new in version 1.3, `audit/`: `audit_lean.py`, which compiles every Lean file and prints
+  the axioms of every theorem (381, all with the standard axioms or none), and
+  `LEAN_AUDIT.md`, the report of the audit, with a reading of every declaration against its
+  name and comment;
+- four scripts that rerun everything and compare the results, and a master script,
   `verify_all.sh` (or `make verify`), that first checks the SHA-256 sums of all files and
-  then runs the three.
+  then runs the four.
 
 The paper is self-contained: every definition, hypothesis and result it uses is stated in
 it.
@@ -138,12 +146,13 @@ real numbers are an instance that is not compiled).
 
 ```
 README.md                 this file
-CHANGES.md                changes from versions 1.0 and 1.1
+CHANGES.md                changes from versions 1.0, 1.1 and 1.2
 LICENSE                   license of the archive (CC BY 4.0)
 SHA256SUMS                checksums of every other file
 verify_all.sh             runs every check below, in order, and prints a summary
-Makefile                  make verify, make checksums, make verify-lean, make verify-python,
-                          make verify-mathlib, make pdf (make help lists them)
+Makefile                  make verify, make checksums, make verify-lean,
+                          make verify-obligations, make verify-python, make verify-mathlib,
+                          make pdf (make help lists them)
 CITATION.cff              citation metadata
 .zenodo.json              Zenodo metadata (used by the GitHub-Zenodo integration)
 .gitignore                files kept out of the repository
@@ -166,6 +175,16 @@ lean-mathlib/             Lean 4 project with Mathlib v4.24.0
                           ExamplesScaling, FrontierReal (.lean)
   expected/               expected output (#print axioms) for each module
   verify_mathlib.sh
+lean-obligations/         new in version 1.3: the open obligations of Q (manuscript v5.2.5)
+                          as named Lean statements, and results about them; no Mathlib
+  lakefile.toml  lean-toolchain  QObligations.lean  README.md
+  QObligations/           Statements.lean (definitions only), Results.lean (22 theorems)
+  expected/               expected output (#print axioms) for each file
+  verify_obligations.sh
+audit/                    new in version 1.3
+  audit_lean.py           compiles every Lean file and prints the axioms of every theorem
+  LEAN_AUDIT.md           the report: compilation, axioms, static scan, and a reading of
+                          every declaration against its name and comment
 python/
   requirements.txt
   exact/                  SymPy scripts: Gaussian families and their connections [S]; the
@@ -198,9 +217,9 @@ connectivity, which these comments call Lemma J), `thm:cheeger` is Theorem 36 (t
 sandwich), `prop:scaling` is Proposition 52 (monotonicity under scaling), and `thm:frontier`
 is Theorem 51 (the exact frontier of intervention monotonicity), in Section 6.2 (`sec:im`),
 whose display (13) is `eq:im`. The comments of `lean/CondicionalQ.lean` cite Theorems 15, 19
-and 23 and Definitions 3 and 5 by their printed numbers, which are those of versions 1.0, 1.1
-and 1.2 alike. Every result numbered 26 or more in version 1.0 has a number one higher in
-versions 1.1 and 1.2, and every table numbered 3 or more as well (`CHANGES.md` lists them).
+and 23 and Definitions 3 and 5 by their printed numbers, which are those of versions 1.0 to
+1.3 alike. Every result numbered 26 or more in version 1.0 has a number one higher in
+versions 1.1 to 1.3, and every table numbered 3 or more as well (`CHANGES.md` lists them).
 
 ## How to verify
 
@@ -215,8 +234,8 @@ bash verify_all.sh
 
 or `make verify`. The script first checks the SHA-256 sums of all files
 against `SHA256SUMS` and stops if a file differs or is missing: the archive is then not the
-one that was published. It then runs the three checks described below (Lean without
-Mathlib, Python, Lean with Mathlib) and prints a summary; its last line must be
+one that was published. It then runs the four checks described below (Lean without
+Mathlib, the obligations of Q, Python, Lean with Mathlib) and prints a summary; its last line must be
 `ALL CHECKS PASSED`. On its first run the Lean project with Mathlib clones Mathlib and its
 dependencies and downloads their prebuilt cache (about 1 GB in all), and it needs about
 7 GB of free disk; to skip it, run `SKIP_MATHLIB=1 bash verify_all.sh` (or
@@ -252,6 +271,29 @@ If `lean` is not on the `PATH`, give its location with `LEAN=/path/to/lean bash 
 For each of the seven files the script refuses forbidden constructs, compiles the file,
 requires exit code 0 and compares the printed axioms with `lean/expected/`. The last line must
 be `ALL LEAN CHECKS PASSED`.
+
+### The obligations of Q, new in version 1.3 (about a minute)
+
+```bash
+bash lean-obligations/verify_obligations.sh
+```
+
+It needs `lake`, installed with elan; `lean-obligations/lean-toolchain` selects Lean 4.24.0.
+The script refuses forbidden constructs, checks that `Statements.lean` declares no theorem,
+builds the project with `lake build` and compares the output of each file with
+`lean-obligations/expected/`. The last line must be `ALL OBLIGATIONS CHECKS PASSED`.
+
+### The axioms of every theorem, new in version 1.3
+
+```bash
+python3 audit/audit_lean.py --out ../lean_audit
+```
+
+The files print the axioms of their main theorems only. This script runs the three Lean
+checks and also prints the axioms of every theorem of the archive. It writes its report
+to the directory given with `--out`, outside the archive (`--skip-mathlib` leaves out
+the project with Mathlib). `audit/LEAN_AUDIT.md` reports its run of 2 December 2026: all
+381 theorems compile with Lean 4.24.0, with the standard axioms or none.
 
 ### Lean with Mathlib (a few minutes, after a download of about 1 GB; about 7 GB of disk)
 
@@ -366,6 +408,14 @@ Claude Code, in exploratory conversations; that material was treated as unverifi
 and no result of the paper depends on it. No AI system other than Anthropic's Claude was
 used.
 
+The changes of version 1.3 come from a reading audit of the Lean files by agents of the same
+assistant, each finding verified by another agent of it (`audit/LEAN_AUDIT.md`). Names,
+docstrings and file headers that promised more than, or something different from, the
+statements were corrected; two theorems were renamed, and no statement or proof changed. The
+same assistant wrote the two directories new in version 1.3, `lean-obligations/` and
+`audit/`, and applied the corrections. The author ran the compilation with Lean 4.24.0 on his
+machine. There has been no independent human review.
+
 What is machine-checked is stated by the labels above: every [L] and [M] statement is checked
 by the Lean kernel, in its logical form only, and every [S] statement by exact computation.
 Version 1.0 called the second check of the four-unit networks independent and said that it
@@ -375,12 +425,13 @@ was not archived; it is not independent, and it is now archived (`CHANGES.md`).
 
 Toranzo Portela, Á. J. (2026). *A Formal Audit of a Categorical Unification of
 Consciousness Theories: Structural Proxies, Formal Obstructions and a Positive Route*
-(version 1.2). Preprint and verification archive, Zenodo. https://doi.org/10.5281/zenodo.24349943
+(version 1.3). Preprint and verification archive, Zenodo. https://doi.org/10.5281/zenodo.24349943
 
-The DOI above is the concept DOI, which always resolves to the latest version. Version 1.2
+The DOI above is the concept DOI, which always resolves to the latest version. Version 1.3
 receives its own DOI when it is released; version 1.0 has the DOI
-https://doi.org/10.5281/zenodo.24349944, and version 1.1 the DOI
-https://doi.org/10.5281/zenodo.24361411.
+https://doi.org/10.5281/zenodo.24349944, version 1.1 the DOI
+https://doi.org/10.5281/zenodo.24361411, and version 1.2 the DOI
+https://doi.org/10.5281/zenodo.24374078.
 
 ## License
 
@@ -443,8 +494,10 @@ Q no queda demostrada ni refutada.
 
 Para verificarlo todo, desde la raíz del archivo: `bash verify_all.sh` (o `make verify`).
 El guion comprueba primero las sumas SHA-256 de todos los ficheros y después ejecuta
-`lean/verify_lean.sh` (siete ficheros de Lean sin Mathlib), `python/verify_python.sh`
-(quince guiones) y `lean-mathlib/verify_mathlib.sh` (ocho módulos con Mathlib); su
+`lean/verify_lean.sh` (siete ficheros de Lean sin Mathlib),
+`lean-obligations/verify_obligations.sh` (las obligaciones de Q, nuevo en la versión 1.3),
+`python/verify_python.sh` (quince guiones) y `lean-mathlib/verify_mathlib.sh` (ocho módulos
+con Mathlib); su
 última línea debe ser `ALL CHECKS PASSED`. Con `SKIP_MATHLIB=1` se omite la parte de
 Mathlib, que descarga cerca de 1 GB y necesita unos 7 GB de disco; el resumen lo indica y
 la última línea es entonces `ALL CHECKS THAT RAN PASSED (skipped: Lean-with-Mathlib)`.
@@ -458,9 +511,14 @@ monotonía bajo intervenciones con grados reales están comprobados en Lean con 
 versión 1.0 llamaba independiente a la segunda comprobación de las redes de cuatro unidades y
 decía que no estaba archivada: no es independiente, porque comparte con
 `pistas_numerico.py` el objetivo, los datos, el predictor inicial y código, y ahora está
-archivada (`python/numeric/segundo_optimizador.py`). Los cambios respecto de las versiones
-1.0 y 1.1 están en `CHANGES.md`. Licencia: CC BY 4.0, salvo
+archivada (`python/numeric/segundo_optimizador.py`). La versión 1.3 añade
+`lean-obligations/`, que enuncia en Lean las obligaciones abiertas de Q según la versión
+5.2.5 de su manuscrito y demuestra resultados elementales sobre ellas, y `audit/`, con la
+auditoría de todos los ficheros Lean: los 381 teoremas compilan con Lean 4.24.0 y solo usan
+los axiomas estándar o ninguno. Además, corrige nombres y comentarios de los ficheros Lean
+que prometían más que su enunciado, sin cambiar ningún enunciado ni ninguna prueba. Los
+cambios respecto de las versiones 1.0, 1.1 y 1.2 están en `CHANGES.md`. Licencia: CC BY 4.0, salvo
 `paper/source/compositionalityarticle.cls`, que conserva la LPPL 1.3c. DOI de todas las
 versiones (DOI conceptual, que resuelve a la última): 10.5281/zenodo.24349943; DOI de la
-versión 1.0: 10.5281/zenodo.24349944; DOI de la versión 1.1: 10.5281/zenodo.24361411; el DOI
-de la versión 1.2 se asigna al publicarla.
+versión 1.0: 10.5281/zenodo.24349944; DOI de la versión 1.1: 10.5281/zenodo.24361411; DOI
+de la versión 1.2: 10.5281/zenodo.24374078; el DOI de la versión 1.3 se asigna al publicarla.

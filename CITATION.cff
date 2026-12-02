@@ -2,10 +2,10 @@ cff-version: 1.2.0
 message: "If you use this preprint or its verification archive, please cite it as below."
 title: "A Formal Audit of a Categorical Unification of Consciousness Theories: Structural Proxies, Formal Obstructions and a Positive Route"
 type: software
-version: "1.2"
-date-released: "2026-11-19"
+version: "1.3"
+date-released: "2026-12-02"
 license: CC-BY-4.0
-# Version 1.2 receives its own DOI when it is released. Until then the DOI given for the
+# Version 1.3 receives its own DOI when it is released. Until then the DOI given for the
 # current version is the concept DOI, which resolves to the latest version.
 doi: "10.5281/zenodo.24349943"
 identifiers:
@@ -18,6 +18,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24361411"
     description: "Version 1.1"
+  - type: doi
+    value: "10.5281/zenodo.24374078"
+    description: "Version 1.2"
 repository-code: "https://github.com/atoranzo/formal-audit-categorical-unification"
 authors:
   - family-names: "Toranzo Portela"
@@ -37,8 +40,10 @@ abstract: >-
   without Mathlib, a Lean 4 project with Mathlib of eight modules that checks three analytic
   results on J (the connectivity lemma, the min-cut sandwich and the scaling proposition) and
   the exact frontier of intervention monotonicity with real-valued degrees, fifteen Python
-  scripts with their expected outputs, and verification scripts. Version 1.2; the changes
-  from versions 1.0 and 1.1 are listed in CHANGES.md.
+  scripts with their expected outputs, and verification scripts. Version 1.3 adds a Lean
+  project that states the open obligations of Q as named propositions, with elementary
+  results about them, and an audit of every Lean file of the archive; the changes from
+  versions 1.0, 1.1 and 1.2 are listed in CHANGES.md.
 keywords:
   - "category theory"
   - "applied category theory"
@@ -62,7 +67,7 @@ preferred-citation:
     - family-names: "Toranzo Portela"
       given-names: "Ángel José"
   year: 2026
-  # Concept DOI (resolves to the latest version); the DOI of version 1.2 is assigned on release.
+  # Concept DOI (resolves to the latest version); the DOI of version 1.3 is assigned on release.
   doi: "10.5281/zenodo.24349943"
   publisher:
     name: "Zenodo"
