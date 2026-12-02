@@ -468,7 +468,6 @@ theorem conditionO_iff_objectDescent {D : Type} (Q : Data D) (sim : D → D → 
     ConditionO Q sim ↔ ObjectDescent Q sim := by
   constructor
   · intro hO
-    unfold ObjectDescent
     refine ⟨Quot.lift Q.obj hO, fun s => rfl, ?_⟩
     intro Q₁ hQ₁
     funext z
