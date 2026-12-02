@@ -1,3 +1,165 @@
+# Version 1.3: changes from version 1.2
+
+*A Formal Audit of a Categorical Unification of Consciousness Theories: Structural Proxies,
+Formal Obstructions and a Positive Route*, preprint and verification archive, version 1.3,
+2 December 2026. Not peer reviewed.
+
+Version 1.2 is deposited on Zenodo with the DOI
+[10.5281/zenodo.24374078](https://doi.org/10.5281/zenodo.24374078) (GitHub tag `v1.2`) and is
+not modified. Version 1.3 receives its own DOI when it is released.
+
+Q is neither demonstrated nor refuted, in version 1.3 as in versions 1.0 to 1.2.
+- **What does not change.** No proved statement, figure, numerical value or label of the
+  paper. No result is added to the paper, and no number of a result, section, table or
+  equation changes.
+- **What version 1.3 does:**
+  - it corrects the names, docstrings and file headers of the Lean files that promised
+    more than, or something different from, their statements. There were 36 findings,
+    and two theorems are renamed. No statement or proof changes;
+  - it adds two directories that the paper does not use: `lean-obligations/` and
+    `audit/`;
+  - it updates the paper where it names the two renamed theorems, in the paragraph on S_q
+    under the pointed reading, in the archive appendix and in the declaration on the use
+    of generative AI.
+
+**How the changes were made.** They come from a reading audit of the Lean files by agents
+of the same AI assistant (Claude Code, by Anthropic), each finding verified by another agent
+of it. The same assistant wrote the two new directories and applied the corrections, at the
+request and under the direction of the author. The author ran the compilation with Lean
+4.24.0 on his machine. There has been no independent human review. The declaration on the
+use of generative AI in the paper says so.
+
+Locations give the file and its line in version 1.2.
+
+## 1. Lean: names, docstrings and file headers
+
+The audit is reported in section 5 of `audit/LEAN_AUDIT.md`. It read the 493 declarations
+of the fifteen Lean files and found no important defect. A *minor* finding is a name or
+comment that would mislead a reader about what is proved; a *nit* is an imprecision. With
+comments removed, every file is token for token that of version 1.2, except the two names
+below.
+
+**Two theorems renamed.** Their expected outputs change only in the name; the axioms and
+the order are the same.
+1. **`FiltracionCociente.seg_is_Su` → `FiltracionCociente.fibre_condition_is_Su`** (minor;
+   `lean/FiltracionCociente.lean` l. 100, `#print axioms` l. 154,
+   `lean/expected/salida_FiltracionCociente.txt` l. 9).
+   - Its proof is `Iff.rfl`: the condition that ψ ∘ 𝔘 be equal on Φ-equal realizations is,
+     by definition, S_u for the degree ψ ∘ 𝔘.
+   - The old name and docstring said "SEG is S_u", which is false for the predicate `SEG`
+     of the same file (l. 106).
+   - Theorem 43(c) of the paper disclosed the `Iff.rfl`, but Appendix A listed the theorem
+     as a check of part (c).
+2. **`QAuditFrontier.b_needs_transitivity` → `QAuditFrontier.refl_antisymm_not_sufficient_for_b`**
+   (minor; `lean-mathlib/QAuditAnalytic/FrontierReal.lean` l. 375, `#print axioms` l. 668,
+   `lean-mathlib/expected/salida_FrontierReal.txt` l. 22).
+   - It exhibits one reflexive, antisymmetric, non-transitive relation, on a 3-cycle, for
+     which part (b) of Theorem 51 fails.
+   - Read as "transitivity is necessary", the old name contradicted `b_holds_succ3` of the
+     same file.
+   - Section 6.2 of the paper already described the theorem correctly.
+
+**Docstrings and headers, `lean/` (13 more).**
+- `IntentoSu.lean`, header: which hypothesis each countermodel shows is needed (CM3: `hconn`;
+  CM2: `hS`), and that no countermodel covers `hfac`. Also: `oi_residual` has no Adm
+  premise, and the heading of the countermodels says that one of them uses `decide`, not
+  all.
+- `FiltracionCociente.lean`, `strong_monoidal_zero`: the docstring names its six hypotheses,
+  and says that `hFne` is needed (a countermodel on (ℕ, +, 0)).
+- `UnificacionCat.lean`:
+  - `blind_spot` compares labelled degree lists, which are not isomorphism invariants;
+  - `blanket_vs_broadcast` is one instance, not a characterization;
+  - η is a map between the codomains of the projections, not a natural transformation
+    between them;
+  - the status of Lemma 29 and Theorem 36 is brought up to date ([A][M]).
+- `ViaFutura.lean`, header: `equality_on_fibre_steps_collapses` is a sufficient condition,
+  not the exact frontier. The theorems of Theorem 51 are listed.
+- `GaussConexion.lean`, header: which connections of Section 5 the file covers, and which
+  rest on other files.
+- `PistasUnificacion.lean`, header and `witness_breaks_purity`:
+  - `n4_count` covers n = 4, and `path_reach_from_zero` and `path_no_universal` cover
+    every n ≥ 4;
+  - Rob alone does not give the pair of Proposition 17(i).
+- `CondicionalQ.lean`:
+  - per component, `aligned_cover_iff` gives Theorem 15 only together with `coverage_iff`;
+  - `conditional_discharge_nonvacuous` does not record the descent premise;
+  - `Sq_pointed` proves only that the bridge gives S_q, and does not use its premise
+    `hAdm`.
+
+**Docstrings and headers, `lean-mathlib/` (20 more).**
+- `Scaling.lean`:
+  - the notation of `JS`;
+  - the convergence premise in `Jt_strictMono` and `resid_incr`;
+  - `wmin_smul` and `wmin_Acoup` cite the last sentence of Proposition 52, not a remark;
+  - `Qb_mono` states the consequence Q′ ≻ 0, not the finite-difference identity;
+  - the convention for n ≤ 1 in the header.
+- `ExamplesScaling.lean`:
+  - "spectral radius 2" of `A1` is not proved;
+  - the (0,0) entries in `not_summableAt_A1`.
+- `Bridge.lean`, `Jt_pos_of_connected`: the range is open at 0.
+- `LemmaJ.lean` and `Bridge.lean`:
+  - `lemmaJ_stationary` and `lemmaJ_spr` state the equivalence clause of Lemma 29 only;
+  - J = w_min = 0 for n ≤ 1, unlike Remark 30;
+  - `exists_minimizer` paraphrases the paper and no longer quotes it.
+- `Core.lean` and `FrontierReal.lean`:
+  - `exists_whitening`, `nonconstant_if_not_scc` and `frontier_c_uniform_real` no longer
+    present the witness of the proof as part of the statement;
+  - `empty_domain_convention` is stated for D = Empty only;
+  - `mono_pos` covers every chain;
+  - `succ3` has no wrap-around.
+- `ExamplesLemmaJ.lean`: the sanity example states the lower bound only.
+
+## 2. New: `lean-obligations/` and `audit/`
+
+The paper does not use these directories, and its labels do not apply to them.
+
+- **`lean-obligations/`** is a Lean 4 project without Mathlib, on Lean 4.24.0.
+  - `QObligations/Statements.lean` states the open obligations of original Q as named
+    propositions, as written in version 5.2.5 of its manuscript, each with the lines it
+    comes from. It contains definitions only.
+  - `QObligations/Results.lean` proves 22 elementary results about them, every premise in
+    the statement: factorization, A9–U as the non-strict implication, the threshold
+    reduction and its refuting direction, coverage and envelopes, independence relative
+    to premise bases, and P and F giving O.
+  - `verify_obligations.sh` checks them against `expected/`, and `README.md` describes
+    them.
+- **`audit/audit_lean.py`** compiles every Lean file and prints the axioms of every theorem,
+  not only of those the files print.
+- **`audit/LEAN_AUDIT.md`** reports its run of 2 December 2026:
+  - all 381 theorems compile with Lean 4.24.0, with the standard axioms or none;
+  - the static scan;
+  - the reading audit of section 1;
+  - Lean files of the author outside the archive.
+
+## 3. The paper
+
+Every change below is in `paper/source/`.
+- **`main.tex` l. 7:** version 1.3 and its date, and the DOI of version 1.2.
+- **`main.tex` l. 30 (Use of generative AI):** a sentence on version 1.3.
+- **The renamed theorems:** `en/D_weak_unification.tex` l. 85 and l. 119;
+  `en/F_appendices.tex` l. 57 (Appendix A); `en/Z_axioms_list.tex` l. 3;
+  `en/Z_files_axioms.tex` l. 44 and l. 52; `en/G_positive_route.tex` l. 29. The row of
+  Theorem 43 in Appendix A now says that `fibre_condition_is_Su` only records that the
+  condition is S_u by definition.
+- **`en/B_principles_best.tex` l. 104:** the paragraph on S_q under the pointed reading now
+  says which theorem checks which part. `pointed_reading_kernel` checks the kernel, and
+  `Sq_pointed` the direction from constancy on the classes to S_q.
+- **`en/Z_files_axioms.tex` l. 2:** the two new directories.
+
+## 4. Verification and metadata
+
+- **Verification scripts.**
+  - `verify_all.sh` runs `lean-obligations/verify_obligations.sh` after the Lean files
+    without Mathlib.
+  - `make verify-obligations` runs it alone.
+  - `.gitignore` ignores the `lake-manifest.json` that Lake writes in
+    `lean-obligations/`.
+- **Metadata.** `README.md`, `CITATION.cff`, `.zenodo.json` and
+  `metadata/zenodo_metadata.md` give version 1.3, the DOI of version 1.2 and the new
+  directories.
+- **Checksums.** `SHA256SUMS` lists every file of the archive.
+- **PDF.** The PDF was rebuilt with `make pdf`.
+
 # Version 1.2: changes from version 1.1
 
 *A Formal Audit of a Categorical Unification of Consciousness Theories: Structural Proxies,

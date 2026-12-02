@@ -1,5 +1,5 @@
 /-!
-# GaussConexion.lean — the logical skeleton of the connections between the
+# GaussConexion.lean — part of the logical skeleton of the connections between the
 # restricted Gaussian family F0 and the main theorems of the paper
 # (connections (i)-(v) of its Section 5).
 
@@ -10,13 +10,25 @@ Section 5 of the paper, by written proofs and by exact SymPy checks (the scripts
 `python/exact/` of the archive that accompanies the paper). They are NOT proved
 here. What is proved here is only the abstract logic they instantiate.
 
+This file holds parts of connections (i), (ii) and (v), and the consequence of
+Proposition 50 (Plateau) that `plateau_product` states. The other Lean checks of the
+connections are in other files: for (i), `tensor_no_universal`, and for (ii), `n3_equiv`,
+`path_reach_from_zero` and `path_no_universal` (`PistasUnificacion.lean`); for (iii),
+`zmul_assoc` and `strong_monoidal_zero` (`FiltracionCociente.lean`); for (iv),
+`restriction_vacuous` (`FiltracionCociente.lean`) and `section_factor_iff`
+(`PistasUnificacion.lean`); for (v), `connected_forces_constant` (`IntentoSu.lean`) and
+`segd_iff` (`FiltracionCociente.lean`).
+
 * `plateau_product`: if every history is realized with every law (a product
   domain, the idealized form of a common full support), u depends only on the
   history, and S holds for a law-level descriptor, then u is constant.
 * `aligned_premise_iff`: if Φ = g ∘ k with g injective, then S for k ("u depends
   only on k", the premise IPS_K) is equivalent to S for Φ: a reformulation.
-* `n2_equiv`: for n = 2 a graph is connected iff it has a universal vertex
-  (together with `n3_equiv` of `PistasUnificacion.lean`: there is no band below n = 4).
+* `n2_equiv`: for n = 2 a graph is connected iff it has a universal vertex. With
+  `n3_equiv` of `PistasUnificacion.lean` for n = 3, and n = 1 trivial (not compiled),
+  no nonempty graph on fewer than four vertices is connected without a universal vertex:
+  there is no band below n = 4. The encoding counts the empty graph as connected without
+  a universal vertex; the paper excludes the empty system (Remark 30).
 * `f0_hub_readings`: for the one-way coupling of F0, the undirected support has a
   universal vertex, while no unit is coupled in both directions.
 -/

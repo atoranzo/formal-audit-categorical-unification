@@ -93,7 +93,8 @@ theorem sandwich_ex :
   rw [lamMax_one, lamMin_one, lamMax_Pex, wmin_Aex] at h
   exact h
 
-/-- Sanity: the two bounds are consistent with the exact value, and the lower one is attained. -/
+/-- Sanity: the lower bound of `sandwich_ex` equals the exact value of `J` (`J_ex_eq`), so it is
+attained. -/
 example : 1 / 2 * Real.log (1 + 1 / 4 / (1 / 1)) = J 1 Pex Aex := by
   rw [J_ex_eq]; norm_num
 

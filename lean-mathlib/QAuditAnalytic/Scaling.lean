@@ -13,11 +13,13 @@ Self-contained formalization (only `import Mathlib`) of Proposition `prop:scalin
   separate theorem `exists_minimizer`), and `J E P A = ⨅ π, JS E P A π` over the finite type
   `Bip n` of bipartitions (`S`, `Sᶜ` nonempty), i.e. the minimum over bipartitions.
   The covariance `P` is an argument.
-* Part (a): `Pt A E t = ∑' j, t^(2j) • (A^j E (A^j)ᵀ)` (the stationary covariance of `tA`:
-  `Pt_lyap` proves `P_t = (tA) P_t (tA)ᵀ + E`), and `Jt A E t = J E (Pt A E t) (t • A)`.
+* Part (a): `Pt A E t = ∑' j, t^(2j) • (A^j E (A^j)ᵀ)` (where the series converges, the
+  stationary covariance of `tA`: `Pt_lyap` proves `P_t = (tA) P_t (tA)ᵀ + E` there), and
+  `Jt A E t = J E (Pt A E t) (t • A)`.
   `Dom A E = {t | 0 ≤ t ∧ SummableAt A E t}` is where the series converges.
-* Part (b): `Acoup a c W = a • 1 + c • W`, `Pser M E = ∑' j, M^j E (M^j)ᵀ` (solves
-  `P = M P Mᵀ + E`, `Pser_lyap`), `Jb a W E c = J E (Pser (Acoup a c W) E) (Acoup a c W)`, and
+* Part (b): `Acoup a c W = a • 1 + c • W`, `Pser M E = ∑' j, M^j E (M^j)ᵀ` (where the series
+  converges, it solves `P = M P Mᵀ + E`, `Pser_lyap`),
+  `Jb a W E c = J E (Pser (Acoup a c W) E) (Acoup a c W)`, and
   `DomB a W E = {c | 0 ≤ c ∧ SerSummable (Acoup a c W) E}`.
 * `spr M = spectralRadius ℂ (M.map (algebraMap ℝ ℂ))`, the spectral radius of a real matrix.
   `serSummable_of_spr_lt_one` (Gelfand's formula) shows `spr M < 1 ⇒` the covariance series
@@ -31,8 +33,9 @@ Self-contained formalization (only `import Mathlib`) of Proposition `prop:scalin
 * `exists_minimizer`: a minimizer of `f` on `𝔅_π` exists (continuity + coercivity).
 * `prop_scaling_a_monotone`, `prop_scaling_a_zero`, `prop_scaling_a_strictMono` (on `Dom A E`)
   and `prop_scaling_a` (on the paper's range `t ∈ [0, 1/spr(A))`).
-* `Qb_mono`: `Q(c) = c² P(c)` satisfies `Q(c₂) - Q(c₁) ⪰ (c₂-c₁)² E` (finite-difference form of
-  `eq:S-identity`, via the Stein equation `Q₂-Q₁ = A₂(Q₂-Q₁)A₂ᵀ + S̃`).
+* `Qb_mono`: `Q(c) = c² P(c)` satisfies `Q(c₂) - Q(c₁) ⪰ (c₂-c₁)² E` (a finite-difference
+  substitute for `Q' ≻ 0`, the consequence of `eq:S-identity`, proved via the Stein equation
+  `Q₂-Q₁ = A₂(Q₂-Q₁)A₂ᵀ + S̃`).
 * `prop_scaling_b_monotone`, `prop_scaling_b_zero`, `prop_scaling_b_strictMono` (on `DomB`) and
   `prop_scaling_b` (on the paper's `𝒞 = {c ≥ 0 : spr(aI + cW) < 1}`).
 * `wmin_smul`, `wmin_Acoup`: in a fixed representative the minimum cut
@@ -49,8 +52,16 @@ Self-contained formalization (only `import Mathlib`) of Proposition `prop:scalin
 ## Conventions
 * `JS` uses `sInf` of a set shown nonempty (`0 ∈ 𝔅_π`) and bounded below by `0` (`JS_le`,
   `le_JS`, `JS_nonneg`); its attainment is `exists_minimizer`.
-* For `n ≤ 1` there are no bipartitions and Lean's `⨅` over an empty type is `0` (the paper uses
-  `+∞`); every strictness statement assumes `n ≥ 2`, as the proposition does.
+* For `n ≤ 1` there are no bipartitions and Lean's `⨅` over an empty type is `0`, so
+  `J = wmin = 0` (the paper uses `+∞` for `n = 1` and leaves `J` and `w_min` undefined for
+  `n = 0`, Remark `rem:small`); every strictness statement assumes `n ≥ 2`, as the
+  proposition does.
+* Where a series diverges, Lean's `tsum` is `0`, so `Pt`, `Rt`, `Jt`, `Pser` and `Jb` mean what
+  the paper means only where the covariance series converges. The positivity, Lyapunov,
+  monotonicity and strictness statements about them are restricted to where it converges
+  (summability at the parameters involved, `Dom`/`DomB`, or the paper's ranges, which lie in
+  `Dom`/`DomB`), also where their docstrings leave this to the signature; on all of `[0, ∞)`
+  monotonicity can fail (`not_monotone_on_Ici` in `ExamplesScaling.lean`).
 -/
 
 open Matrix
@@ -214,7 +225,7 @@ lemma isClosed_Bpi (S : Finset (Fin n)) : IsClosed (Bpi S) := by
 noncomputable def fval (E P A B : Matrix (Fin n) (Fin n) ℝ) : ℝ :=
   Real.log (det (E + (A - B) * P * (A - B)ᵀ)) - Real.log (det E)
 
-/-- `J_π(A,E) = inf_{B ∈ 𝔅_π} f(B)/2`. -/
+/-- `J_π(A,E) = inf_{B ∈ 𝔅_π} fval(B)/2`, the infimum of the paper's `f` over `𝔅_π`. -/
 noncomputable def JS (E P A : Matrix (Fin n) (Fin n) ℝ) (S : Finset (Fin n)) : ℝ :=
   sInf ((fun B => fval E P A B / 2) '' Bpi S)
 
@@ -457,7 +468,8 @@ theorem sq_smul_Pt_mono {A E : Matrix (Fin n) (Fin n) ℝ} (hE : E.PosDef) {t1 t
 noncomputable def Rt (A E B' : Matrix (Fin n) (Fin n) ℝ) (t : ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   E + t ^ 2 • ((A - B') * Pt A E t * (A - B')ᵀ)
 
-/-- Equation `eq:resid-incr`: `R_{t₂}(B') - R_{t₁}(B') ⪰ 0` for `0 ≤ t₁ ≤ t₂`. -/
+/-- Equation `eq:resid-incr`: `R_{t₂}(B') - R_{t₁}(B') ⪰ 0` for `0 ≤ t₁ ≤ t₂` with the
+covariance series convergent at `t₂`. -/
 theorem resid_incr {A E : Matrix (Fin n) (Fin n) ℝ} (hE : E.PosDef) {t1 t2 : ℝ}
     (h1 : 0 ≤ t1) (h12 : t1 ≤ t2) (hs2 : SummableAt A E t2) (B' : Matrix (Fin n) (Fin n) ℝ) :
     (Rt A E B' t2 - Rt A E B' t1).PosSemidef ∧
@@ -621,8 +633,11 @@ lemma not_mem_Bpi_of_connected {A : Matrix (Fin n) (Fin n) ℝ} (hA : (supportGr
       · exact h1 (hB _ _ (by tauto))
   exact (Finset.mem_compl.mp hj) (key j hreach)
 
-/-- Part (a), strictness: if the undirected support of `A` is connected and `n ≥ 2`, then
-`t ↦ J(tA, E)` is strictly increasing. -/
+/-- Part (a), strictness: if `E ≻ 0`, the undirected support of `A` is connected and `n ≥ 2`,
+then `t ↦ J(tA, E)` is strictly increasing on its domain: `J(t₁A, E) < J(t₂A, E)` for
+`0 ≤ t₁ < t₂` with the covariance series convergent at `t₂`. Read on all of `[0, ∞)` the claim
+would be false for Lean's `Jt`, which is `0` where the series diverges (`not_monotone_on_Ici` in
+`ExamplesScaling.lean`, for `A = !![1,1;1,1]`). -/
 theorem Jt_strictMono {A E : Matrix (Fin n) (Fin n) ℝ} (hn : 2 ≤ n) (hE : E.PosDef)
     (hA : (supportGraph A).Connected) {t1 t2 : ℝ} (h1 : 0 ≤ t1) (h12 : t1 < t2)
     (hs2 : SummableAt A E t2) : Jt A E t1 < Jt A E t2 := by
@@ -841,8 +856,10 @@ lemma Ab_expand (a c : ℝ) (W P : Matrix (Fin n) (Fin n) ℝ) :
     Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one]
   module
 
-/-- Step of part (b): `Q(c) = c² P(c)` satisfies `Q(c₂) - Q(c₁) ⪰ (c₂ - c₁)² E`
-(the finite-difference form of `eq:S-identity`). -/
+/-- Step of part (b): for `|a| ≤ 1`, `E ≻ 0`, `0 ≤ c₁ ≤ c₂` and covariance series convergent at
+`c₁` and `c₂`, `Q(c) = c² P(c)` satisfies `Q(c₂) - Q(c₁) ⪰ (c₂ - c₁)² E`. This is a
+finite-difference substitute for `Q' ≻ 0`, the consequence of `eq:S-identity`; it is obtained
+from `hS2`, the finite-difference analogue of `eq:S-identity`, in the proof below. -/
 theorem Qb_mono {a : ℝ} (ha : |a| ≤ 1) {W E : Matrix (Fin n) (Fin n) ℝ} (hE : E.PosDef)
     {c1 c2 : ℝ} (h1 : 0 ≤ c1) (h12 : c1 ≤ c2)
     (hs1 : SerSummable (Acoup a c1 W) E) (hs2 : SerSummable (Acoup a c2 W) E) :
@@ -1460,13 +1477,13 @@ lemma cutWeight_Acoup (a c : ℝ) (W : Matrix (Fin n) (Fin n) ℝ) (S : Finset (
   · have hij : i ≠ j := by rintro rfl; exact h Iff.rfl
     simp [Acoup, one_apply_ne hij, mul_pow]
 
-/-- Remark of `prop:scaling`: the minimum cut of `tA` is `t² w_min(A)`. -/
+/-- Last sentence of `prop:scaling`: the minimum cut of `tA` is `t² w_min(A)`. -/
 theorem wmin_smul (A : Matrix (Fin n) (Fin n) ℝ) (t : ℝ) : wmin (t • A) = t ^ 2 * wmin A := by
   unfold wmin
   simp only [cutWeight_smul]
   exact (Real.mul_iInf_of_nonneg (sq_nonneg t) _).symm
 
-/-- Remark of `prop:scaling`: the minimum cut of `aI + cW` is `c² w_min(W)`. -/
+/-- Last sentence of `prop:scaling`: the minimum cut of `aI + cW` is `c² w_min(W)`. -/
 theorem wmin_Acoup (a c : ℝ) (W : Matrix (Fin n) (Fin n) ℝ) :
     wmin (Acoup a c W) = c ^ 2 * wmin W := by
   unfold wmin

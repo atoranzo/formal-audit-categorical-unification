@@ -13,7 +13,8 @@ definitions agree (for `E ≻ 0`, `P ⪰ 0`), so the results of both files are a
 functional, and combines them:
 
 * `J_eq`, `supportGraph_eq`, `wmin_eq`: the definitions coincide;
-* `Jt_pos_of_connected`: Lemma J (from `LemmaJ.lean`) along the scaling path of `Scaling.lean`;
+* `Jt_pos_of_connected`: the direction 'connected ⇒ `J > 0`' of Lemma J (from `LemmaJ.lean`)
+  along the scaling path of `Scaling.lean`, for `t > 0`;
 * `sandwich_along_scaling`: the min-cut sandwich (eigenvalue form) holds for `J(tA, E)` on the
   whole summability domain, with the stationary covariance built as a series (`Pt`), i.e. the
   "P given as data" hypothesis of `LemmaJ.lean` is discharged there by `Pt_posDef`/`Pt_lyap`.
@@ -73,8 +74,10 @@ theorem wmin_eq (A : Matrix (Fin n) (Fin n) ℝ) : QAudit.wmin A = QAuditScaling
   simp only [cutWeight_eq]
   rfl
 
-/-- Lemma J along the scaling path: for connected support, `J(tA, E) > 0` for every `t > 0` in
-the summability domain (in particular on the paper range `[0, 1/spr(A))`). -/
+/-- The direction 'connected ⇒ `J > 0`' of Lemma J along the scaling path: for `n ≥ 2`, `E ≻ 0`
+and connected support, `J(tA, E) > 0` for every `t > 0` in the summability domain (in particular
+for `t ∈ (0, 1/spr(A))`, which lies in that domain by `QAuditScaling.spr_subset_Dom`). The range
+is open at `0`: there `J(0, E) = 0`. -/
 theorem Jt_pos_of_connected (hn : 2 ≤ n) {A E : Matrix (Fin n) (Fin n) ℝ} (hE : E.PosDef)
     (hA : (QAudit.supportGraph A).Connected) {t : ℝ} (ht : 0 < t)
     (hs : QAuditScaling.SummableAt A E t) : 0 < QAuditScaling.Jt A E t := by
@@ -111,7 +114,9 @@ theorem stationary_of_spr {A E : Matrix (Fin n) (Fin n) ℝ} (hE : E.PosDef)
   ⟨QAuditScaling.Pser_posDef hE (QAuditScaling.serSummable_of_spr_lt_one E hspr),
     QAuditScaling.Pser_lyap (QAuditScaling.serSummable_of_spr_lt_one E hspr)⟩
 
-/-- Lemma J with the covariance constructed (not assumed): any `A` with `spr(A) < 1`. -/
+/-- Lemma J, equivalence clause, with the covariance constructed (not assumed) as the series
+`Pser A E`: for any `A` with `spr(A) < 1` and at least two units, `J > 0` iff the undirected
+graph of the off-diagonal support of `A` is connected. -/
 theorem lemmaJ_spr (hn : 2 ≤ n) {A E : Matrix (Fin n) (Fin n) ℝ} (hE : E.PosDef)
     (hspr : QAuditScaling.spr A < 1) :
     0 < QAudit.J E (QAuditScaling.Pser A E) A ↔ (QAudit.supportGraph A).Connected :=

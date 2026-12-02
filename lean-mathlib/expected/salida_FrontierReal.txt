@@ -19,7 +19,7 @@
 'QAuditFrontier.empty_domain_convention' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QAuditFrontier.mono_pos' does not depend on any axioms
 'QAuditFrontier.b_transitive_antisymmetric' does not depend on any axioms
-'QAuditFrontier.b_needs_transitivity' depends on axioms: [propext]
+'QAuditFrontier.refl_antisymm_not_sufficient_for_b' depends on axioms: [propext]
 'QAuditFrontier.b_needs_antisymmetry' does not depend on any axioms
 'QAuditFrontier.c_ne_of_two_values' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QAuditFrontier.codis_no_strict_pair' does not depend on any axioms

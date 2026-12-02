@@ -26,7 +26,7 @@ class `k'` alone, for every class not reachable from `k'`. `escape_iff` and `esc
 check the sentence after the theorem: a degree of the form `f ∘ κ` that satisfies `IM` and is
 not constant on the realizations exists exactly when the intervention digraph on the realized
 classes is not strongly connected; with no realizations the empty digraph counts as strongly
-connected (`empty_domain_convention`).
+connected (`empty_domain_convention`, stated for `D = Empty` and `K = Unit` only).
 
 The definitions `Chain` and `Edge` are copied verbatim from `ViaFutura.lean`, and
 `chain_iff_reflTransGen` proves that `Chain` is Mathlib's `Relation.ReflTransGen`. The digraph
@@ -37,10 +37,11 @@ the digraph on `im κ`.
 
 The order hypotheses above are sufficient conditions. Part (b) uses only transitivity and
 antisymmetry (`b_transitive_antisymmetric`), and neither can simply be dropped
-(`b_needs_transitivity`, `b_needs_antisymmetry`), but only antisymmetry is necessary for (b) to
-hold in every digraph: (b) holds in every digraph exactly when no cycle of `≤` passes through two
-distinct values (`b_iff_closure_antisymm`, `antisymm_of_closure_antisymm`), as for the reflexive
-and antisymmetric relation `succ3`, which is not transitive (`succ3_props`, `b_holds_succ3`).
+(`refl_antisymm_not_sufficient_for_b`, `b_needs_antisymmetry`), but only antisymmetry is
+necessary for (b) to hold in every digraph: (b) holds in every digraph exactly when no cycle of
+`≤` passes through two distinct values (`b_iff_closure_antisymm`,
+`antisymm_of_closure_antisymm`), as for the reflexive and antisymmetric relation `succ3`, which
+is not transitive (`succ3_props`, `b_holds_succ3`).
 Part (c) in its `≠` form uses only two distinct values `w₀ ≠ w₁` with `w₀ ≤ w₁` and reflexivity
 at them (`c_ne_of_two_values`; also `c_ne_without_strict_pair`, in a preorder without a strict
 pair), and these hypotheses are also necessary for it to hold in every digraph, loops included
@@ -118,9 +119,10 @@ theorem constant_on_scc {K : Type} {W : Type*} [PartialOrder W] (E : K → K →
     (h1 : Chain E k k') (h2 : Chain E k' k) : f k = f k' :=
   le_antisymm (monotone_on_reach E f h k k' h1) (monotone_on_reach E f h k' k h2)
 
-/-- Part (c), any preorder with two values `w₀ < w₁`: if `k` is not reachable from `k'`, the
-function equal to `w₁` on the vertices reachable from `k'` and to `w₀` elsewhere is monotone
-along the edges, and its value at `k` is strictly below its value at `k'`. -/
+/-- Part (c), any preorder with two values `w₀ < w₁`: if `k` is not reachable from `k'`, some
+function `f` is monotone along the edges and has `f k < f k'`. The statement does not say which
+`f`; the proof takes the function equal to `w₁` on the vertices reachable from `k'` and to `w₀`
+elsewhere. -/
 theorem nonconstant_if_not_scc {K : Type} {W : Type*} [Preorder W] (E : K → K → Prop)
     {w₀ w₁ : W} (hw : w₀ < w₁) (k k' : K) (hnot : ¬ Chain E k' k) :
     ∃ f : K → W, (∀ a b, E a b → f a ≤ f b) ∧ f k < f k' := by
@@ -236,9 +238,11 @@ theorem nonconstant_uniform {K : Type} {W : Type*} [Preorder W] (E : K → K →
     exact hw
 
 /-- Part (c) of `frontier_real` with one real function for a fixed class `k'`: for all `T`,
-`Φ`, `κ` and `k'`, some real `g` on the classes, chosen from the intervention digraph and `k'`
-(the indicator of the classes reachable from `k'`), is monotone along the edges, its composite
-with `κ` satisfies `IM`, and it separates `k'` from every class not reachable from `k'`. -/
+`Φ`, `κ` and `k'`, some real `g` on the classes is monotone along the edges, its composite
+with `κ` satisfies `IM`, and it separates `k'` from every class not reachable from `k'`. The
+statement does not say which `g`, nor that it depends on `T`, `Φ` and `κ` only through the
+intervention digraph: the proof takes the indicator of the classes reachable from `k'`, which
+does (for an abstract digraph, `nonconstant_uniform` chooses `g` from the digraph and `k'`). -/
 theorem frontier_c_uniform_real {D V K : Type} [LT V] (T : D → D → Prop) (Φ : D → V)
     (κ : D → K) (k' : K) :
     ∃ g : K → ℝ, (∀ a b, Edge T Φ κ a b → g a ≤ g b) ∧ IM T Φ (g ∘ κ) ∧
@@ -323,8 +327,9 @@ theorem escape_paper_form {D V K : Type} [LT V] (T : D → D → Prop) (Φ : D �
     obtain ⟨k', b, rfl⟩ := s'
     exact chain_to_chainIm T Φ κ (κ a) (κ b) (hall a b) ⟨a, rfl⟩ ⟨b, rfl⟩
 
-/-- Degenerate domain: with no realizations, the right side of `escape_iff_real` is false,
-i.e. the empty digraph is counted as strongly connected (and no escape exists). -/
+/-- Degenerate domain, stated for `D = Empty` and `K = Unit` only: with no realizations, the right
+side of `escape_iff_real` is false, i.e. the empty digraph is counted as strongly connected (and
+no escape exists). -/
 theorem empty_domain_convention (T : Empty → Empty → Prop) (Φ : Empty → ℝ) (κ : Empty → Unit) :
     (¬ ¬ ∀ s s', Chain (Edge T Φ κ) (κ s) (κ s')) ∧
     ¬ ∃ f : Unit → ℝ, IM T Φ (f ∘ κ) ∧ ∃ s s', f (κ s) ≠ f (κ s') :=
@@ -338,7 +343,9 @@ statements below show what the proofs of (b) and (c) use and that some hypothese
 dropped; they do not show that any set of hypotheses is the least one. The next section gives the
 exact conditions on the order under which (b), and (c) in its `≠` form, hold in every digraph. -/
 
-/-- Monotone along nonempty paths, for a merely transitive relation `le`. -/
+/-- For a merely transitive relation `le` and `f` monotone along the edges: along any path of `E`
+from `k` to `k'` (`Chain` includes the empty path), `k = k'` or `le (f k) (f k')`. Nothing is
+claimed when `k = k'`, even along a nonempty cycle. -/
 theorem mono_pos {K W : Type} (le : W → W → Prop) (htr : ∀ a b c, le a b → le b c → le a c)
     (E : K → K → Prop) (f : K → W) (h : ∀ a b, E a b → le (f a) (f b)) :
     ∀ k k', Chain E k k' → k = k' ∨ le (f k) (f k') := by
@@ -362,17 +369,20 @@ theorem b_transitive_antisymmetric {K W : Type} (le : W → W → Prop)
     | inl heq => rw [heq]
     | inr b => exact hanti _ _ a b
 
-/-- Transitivity cannot be dropped from (b), even keeping reflexivity and antisymmetry:
-`cyc` is a reflexive, antisymmetric, non-transitive cyclic relation on `Fin 3`; on the 3-cycle
-digraph `E3`, `f = id` is monotone along the edges for `cyc`, the vertices `0` and `1` are
-mutually reachable, and `f 0 ≠ f 1`. -/
+/-- The cyclic relation on `Fin 3`: `a = b`, or `b` follows `a` in the cycle `0 → 1 → 2 → 0`.
+It is reflexive and antisymmetric, not transitive (`refl_antisymm_not_sufficient_for_b`). -/
 def cyc (a b : Fin 3) : Prop :=
   a = b ∨ (a.val = 0 ∧ b.val = 1) ∨ (a.val = 1 ∧ b.val = 2) ∨ (a.val = 2 ∧ b.val = 0)
 def E3 (a b : Fin 3) : Prop := (a.val = 0 ∧ b.val = 1) ∨ (a.val = 1 ∧ b.val = 2) ∨ (a.val = 2 ∧ b.val = 0)
 instance : DecidableRel cyc := fun a b => by unfold cyc; infer_instance
 instance : DecidableRel E3 := fun a b => by unfold E3; infer_instance
 
-theorem b_needs_transitivity :
+/-- One reflexive, antisymmetric, non-transitive relation for which (b) fails: `cyc`, on the
+3-cycle digraph `E3` (`f = id` is monotone along the edges for `cyc`, the vertices `0` and `1`
+are mutually reachable, and `f 0 ≠ f 1`). So reflexivity and antisymmetry are not sufficient
+for (b). Transitivity is not necessary for (b), though: (b) holds in every digraph for `succ3`,
+which is reflexive and antisymmetric but not transitive (`b_holds_succ3`). -/
+theorem refl_antisymm_not_sufficient_for_b :
     (∀ a, cyc a a) ∧ (∀ a b, cyc a b → cyc b a → a = b) ∧ ¬ (∀ a b c, cyc a b → cyc b c → cyc a c) ∧
     (∀ a b, E3 a b → cyc (id a) (id b)) ∧ Chain E3 0 1 ∧ Chain E3 1 0 ∧ (id (0 : Fin 3) ≠ id 1) := by
   refine ⟨fun a => Or.inl rfl, ?_, ?_, ?_, ?_, ?_, by decide⟩
@@ -506,7 +516,8 @@ theorem antisymm_of_closure_antisymm {W : Type} (le : W → W → Prop)
     ∀ a b, le a b → le b a → a = b := fun a b h1 h2 =>
   hcl a b (Chain.step (Chain.refl a) h1) (Chain.step (Chain.refl b) h2)
 
-/-- The relation on `Fin 3` with `a ≤ b` if and only if `a = b` or `b = a + 1`. -/
+/-- The relation on `Fin 3` with `a ≤ b` if and only if `a = b` or `b.val = a.val + 1`: there is
+no wrap-around, so unlike `cyc` it does not relate `2` to `0`. -/
 def succ3 (a b : Fin 3) : Prop := a = b ∨ a.val + 1 = b.val
 instance : DecidableRel succ3 := fun a b => by unfold succ3; infer_instance
 
@@ -665,7 +676,7 @@ end QAuditFrontier
 #print axioms QAuditFrontier.empty_domain_convention
 #print axioms QAuditFrontier.mono_pos
 #print axioms QAuditFrontier.b_transitive_antisymmetric
-#print axioms QAuditFrontier.b_needs_transitivity
+#print axioms QAuditFrontier.refl_antisymm_not_sufficient_for_b
 #print axioms QAuditFrontier.b_needs_antisymmetry
 #print axioms QAuditFrontier.c_ne_of_two_values
 #print axioms QAuditFrontier.codis_no_strict_pair

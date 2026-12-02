@@ -14,8 +14,10 @@ Part (i), sufficiency component by component
 * `coverage_iff`: for values in any type with two distinct elements, "y respects R"
   entails S for every such y iff ker d ⊆ ⟨R⟩ (Theorem 19 of the paper, per component,
   without the Prop-valued indicator).
-* `aligned_cover_iff`: an equivalence relation inside ker d covers ker d iff it is ker d
-  (Theorem 15 of the paper, per component).
+* `aligned_cover_iff`: an equivalence relation inside ker d covers ker d iff it is ker d.
+  Only together with `coverage_iff` does it give Theorem 15 of the paper per component
+  (the last sentence of part (i) of the conditional theorem); Appendix A of the paper
+  labels Theorem 15 a paper proof.
 * `pointed_reading_kernel`, `Sq_pointed`: if 𝒞 is read as the pointed isomorphism class,
   ker d_q is the isomorphism relation, and S_q follows from isomorphism invariance of q.
 Part (ii), unity through the coexperience structure
@@ -137,7 +139,11 @@ theorem pointed_reading_kernel {D V K : Type} (Φ : D → V) (𝒞 : D → K)
     rw [hAdm s t h, (hC s t).2 h]
 
 /-- Under that reading, S_q follows from the bridge "isomorphic realizations have equal
-q" (what OI_γ yields on pairs with a conscious member); coverage holds with R = iso. -/
+q" (what OI_γ yields on pairs with a conscious member); coverage holds with R = iso. Only
+this direction is proved. The converse, that S_q gives the bridge, is the half of "exactly"
+in the paragraph on S_q of Section 2.8 of the paper that needs Adm, and it is not stated
+here. `hAdm` is not needed: the proof uses only the direction of `pointed_reading_kernel`
+that rests on `hC` alone. -/
 theorem Sq_pointed {D V K X : Type} (Φ : D → V) (𝒞 : D → K) (q : D → X)
     (iso : D → D → Prop) (hC : ∀ s t, 𝒞 s = 𝒞 t ↔ iso s t)
     (hAdm : ∀ s t, iso s t → Φ s = Φ t) (hbridge : Respects iso q) :
@@ -590,8 +596,11 @@ theorem conditional_discharge {I D : Type} {C W : I → Type}
 /-- Non-vacuity of the assembly with I = Comp and integer values: a model on `Fin 3` in which
 all five components take the values 0, 0, 5 and their reduced inputs the values 0, 0, 1, the
 bridge relation relates the realizations 0 and 1 only, and `P` relates the realizations below 2
-to 2. The statement records that the premises hold, that `u` is not constant, and that the
-bridge relation of `u` relates two distinct realizations. -/
+to 2. The statement records that the bridge, coverage and order premises hold, that `u` is not
+constant, and that the bridge relation of `u` relates two distinct realizations. It does not
+record the descent premise `hinv`, which holds for a trivial `sim` such as equality, so
+condition O is witnessed only for a trivial relation (in this model a `sim` relating 0 and 1
+would also satisfy `hinv`, but the statement does not say so). -/
 theorem conditional_discharge_nonvacuous :
     ∃ (D : Type) (d : Comp → D → Nat) (x : Comp → D → Int) (R : Comp → D → D → Prop)
       (P : D → D → Prop),

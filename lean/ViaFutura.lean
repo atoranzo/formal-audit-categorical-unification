@@ -16,7 +16,13 @@
   price of comparing only intervention-related pairs).
 * `equality_on_fibre_steps_collapses`: if the intervention class also contains
   Φ-preserving steps on which equality is required, and they chain together the
-  realizations of a fibre, S_u returns on that fibre: the exact frontier.
+  realizations of a fibre, S_u returns on that fibre. It is a one-directional
+  sufficient condition, the remark of Section 6.2 of the paper that the frontier is
+  sharp in the other direction too, not the exact frontier itself.
+* The exact frontier, Theorem 51 of the paper: `im_iff_edges` is part (a), for the
+  intervention digraph; `constant_on_scc` (with `monotone_on_reach`) and
+  `nonconstant_if_not_scc` are parts (b) and (c) for an abstract digraph, and the step
+  from them to the intervention digraph, through (a), is not compiled here. Values in Int.
 -/
 
 namespace ViaFutura
@@ -103,8 +109,8 @@ theorem intervention_monotonicity_escapes :
   intro s t h _
   rcases h with ⟨hs, ht⟩ | ⟨hs, ht⟩ | ⟨hs, ht⟩ <;> simp [κp, hs, ht]
 
-/-- Frontier: if equality is required on Φ-preserving steps and such steps chain two
-realizations, they get equal u (S_u on that fibre). -/
+/-- Sharpness of the frontier: if equality is required on Φ-preserving steps and such steps
+chain two realizations, they get equal u (S_u on that fibre). -/
 theorem equality_on_fibre_steps_collapses {D V U : Type} (T : D → D → Prop) (Φ : D → V)
     (u : D → U) (heq : ∀ s t, T s t → Φ s = Φ t → u s = u t)
     (hpres : ∀ s t, T s t → Φ s = Φ t) :

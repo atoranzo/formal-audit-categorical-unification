@@ -2,7 +2,10 @@
 # FiltracionCociente.lean — Lines 1-4 of Section 4 of the paper: filtration,
 # quotient by the factorizable ideal, variational selection and the weak limit,
 # with what each can and cannot deliver. Lean 4 core (4.24.0), no Mathlib.
-# Combinatorial and logical parts only; analytic bounds on J are proved on paper.
+# Combinatorial and logical parts only. The analytic facts about J, Lemma 29 and the
+# min-cut bounds of Theorem 36 of the paper, are proved on paper and checked in Lean with
+# Mathlib for at least two units (`QAudit.lemmaJ_stationary`, `QAudit.J_eq_zero_iff` and
+# `QAudit.sandwich`, in `lean-mathlib/`).
 -/
 
 namespace FiltracionCociente
@@ -49,9 +52,13 @@ theorem zmul_unit_left {D : Type} (z : D) (a : Option D) : zmul z none a = a := 
 theorem zmul_unit_right {D : Type} (z : D) (a : Option D) : zmul z a none = a := by
   cases a <;> rfl
 
-/-- Abstract monoidal objects: a tensor, a unit and "nonempty". If a projection is
-`z` on every tensor of two nonempty objects and sends the unit to the adjoined unit,
-it is strong monoidal into the zero-product monoid. -/
+/-- Abstract monoidal objects: a tensor, a unit and "nonempty". Under six hypotheses a
+projection `F` is strong monoidal into the zero-product monoid: strict left and right unit
+laws (`hunitL`, `hunitR`); every object other than the unit is nonempty (`hne`); `F` sends
+the unit to the adjoined unit `none` (`hF0`), every nonempty object to a value `some d`
+(`hFne`), and every tensor of two nonempty objects to `some z` (`hvan`). `hFne` is needed:
+on (ℕ, +, 0), with "nonempty" read as ≠ 0, F 0 = F 1 = none and F n = some z for n ≥ 2,
+the other five hold, yet F (1 + 1) = some z and zmul z (F 1) (F 1) = none. -/
 theorem strong_monoidal_zero {S D : Type} (tensor : S → S → S) (unit : S)
     (nonempty : S → Prop) (F : S → Option D) (z : D)
     (hunitL : ∀ x, tensor unit x = x) (hunitR : ∀ x, tensor x unit = x)
@@ -95,9 +102,12 @@ theorem restriction_vacuous {D V U : Type} (Φ : D → V) (sec : V → D) (u : D
   simp only at h ⊢
   rw [hs, ht, h]
 
-/-- SEG, written for the representation ψ ∘ 𝔘, is S_u for that degree: requiring it to
-collapse a fibre is circular. -/
-theorem seg_is_Su {D V H U : Type} (Φ : D → V) (𝔘 : D → H) (ψ : H → U) :
+/-- The condition that ψ ∘ 𝔘 be equal on realizations with equal Φ is, by definition, S_u
+for the degree ψ ∘ 𝔘 (the proof is `Iff.rfl`). It is not the predicate `SEG` of this file,
+which the statement does not mention (`seg_implies_Su` and `segd_iff` relate `SEG` and
+`SEGd` to S_u). It records only that the condition a fibre collapse would need is S_u
+itself, which is the circularity of Theorem 43(c) of the paper. -/
+theorem fibre_condition_is_Su {D V H U : Type} (Φ : D → V) (𝔘 : D → H) (ψ : H → U) :
     (∀ s t, Φ s = Φ t → ψ (𝔘 s) = ψ (𝔘 t)) ↔ Suff Φ (fun s => ψ (𝔘 s)) := Iff.rfl
 
 /-- SEG as a grouping of the coexperience structures present: `g` assigns a group to
@@ -151,5 +161,5 @@ end FiltracionCociente
 #print axioms FiltracionCociente.restriction_vacuous
 #print axioms FiltracionCociente.seg_implies_Su
 #print axioms FiltracionCociente.segd_iff
-#print axioms FiltracionCociente.seg_is_Su
+#print axioms FiltracionCociente.fibre_condition_is_Su
 #print axioms FiltracionCociente.pullback_determined

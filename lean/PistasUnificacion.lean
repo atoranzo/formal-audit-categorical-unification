@@ -3,20 +3,27 @@
 # that respects the counterexamples of `UnificacionCat.lean` and `IntentoSu.lean`.
 
 Lean 4 core (4.24.0), no Mathlib. Only combinatorial and logical parts are here;
-the real-analytic parts (the Gaussian functional J, its Cheeger-type bounds) are
-proved on paper (Sections 3 and 4 of the paper) and checked numerically by the
-scripts in `python/numeric/` of the archive that accompanies the paper.
+the real-analytic parts (the connectivity lemma for the Gaussian functional J and its
+Cheeger-type bounds: Lemma 29 and Theorem 36 of the paper, in its Sections 3 and 4) are
+proved on paper and, for at least two units, checked in Lean with Mathlib
+(`QAudit.lemmaJ_stationary`, `QAudit.J_eq_zero_iff`, `QAudit.sandwich`, in
+`lean-mathlib/` of the archive that accompanies the paper); the scripts in
+`python/numeric/` of that archive give numerical illustrations, not certificates.
 
 * Route 2 (lax 2-cell): a universal (broadcast) vertex forces connectivity for
   every n (`universal_connected`); for n = 3 connectivity and broadcast coincide
   (`n3_equiv`); for n = 4 exactly 15 labelled connected graphs lack a universal
-  vertex (`n4_count`), so the 2-cell is strict from n = 4 on.
+  vertex (`n4_count`, which covers n = 4 only); for every n ≥ 4 the path P_n is
+  connected (`path_reach_from_zero`) and has no universal vertex
+  (`path_no_universal`), so the 2-cell is strict for every n ≥ 4.
 * Route 1 (defect on the tensor ideal): a disjoint union (tensor) of two nonempty
   systems has no universal vertex (`tensor_no_universal`).
 * Route 3 (selection on fibres): a section of Φ yields the factor u ∘ s ∘ Φ iff
   S_u already holds (`section_factor_iff`); fibre purity plus OI gives S_u
-  (`purity_gives_Su`), and a single non-isomorphic pair in a fibre (as Rob
-  provides) destroys purity (`witness_breaks_purity`).
+  (`purity_gives_Su`), and a single non-isomorphic pair in a fibre destroys purity
+  (`witness_breaks_purity`, which takes the pair as a hypothesis). Rob alone does not
+  provide such a pair: Proposition 17(i) of the paper also needs θ ↦ Φ_Q(s_θ) to be
+  continuous and Φ_Q(s_0) to be an interior point of its range.
 * Route 4: on the connected domain the presence predicate of integration is
   constant, so a presence-level 2-cell into it is trivial (`connected_domain_trivial`).
 -/
@@ -162,8 +169,9 @@ theorem purity_gives_Su {D V U : Type} (Φ : D → V) (u : D → U) (iso : D →
     (hpure : ∀ s t, Φ s = Φ t → iso s t) (hOI : ∀ s t, iso s t → u s = u t) : Suff Φ u :=
   fun s t h => hOI s t (hpure s t h)
 
-/-- One non-isomorphic pair in a fibre (what Rob and the continuum theorem provide)
-destroys fibre purity. -/
+/-- One non-isomorphic pair in a fibre destroys fibre purity. Rob alone does not provide
+such a pair: Proposition 17(i) of the paper does, from Rob and the continuum theorem, when
+θ ↦ Φ_Q(s_θ) is continuous and Φ_Q(s_0) is an interior point of its range. -/
 theorem witness_breaks_purity {D V : Type} (Φ : D → V) (iso : D → D → Prop)
     (s t : D) (hΦ : Φ s = Φ t) (hni : ¬ iso s t) : ¬ ∀ x y, Φ x = Φ y → iso x y :=
   fun h => hni (h s t hΦ)

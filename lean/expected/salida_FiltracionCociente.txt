@@ -6,6 +6,6 @@
 'FiltracionCociente.restriction_vacuous' does not depend on any axioms
 'FiltracionCociente.seg_implies_Su' does not depend on any axioms
 'FiltracionCociente.segd_iff' does not depend on any axioms
-'FiltracionCociente.seg_is_Su' does not depend on any axioms
+'FiltracionCociente.fibre_condition_is_Su' does not depend on any axioms
 'FiltracionCociente.pullback_determined' does not depend on any axioms
 exit 0

@@ -69,6 +69,9 @@ out.
   - Lake 5.0.0;
   - Mathlib v4.24.0, as pinned by `lean-mathlib/lake-manifest.json`.
 
+This run is of the files as they were before the corrections of version 1.3 (section 5),
+which change comments and two theorem names. The check of version 1.3 repeats it.
+
 The first compilation of `lean-obligations`, earlier the same day, failed in one theorem,
 `conditionO_iff_objectDescent`: Lean could not infer the motive of a quotient induction.
 Commit `780b6b1` corrected it.
@@ -132,9 +135,12 @@ No finding was rated important.
   in `lean-mathlib/`), so their axioms are not recorded. `audit/audit_lean.py` prints
   them.
 - **The defects** are names, docstrings and headers that promise more than, or something
-  different from, the statement. They are not corrected here: correcting them would
-  change files of the published version 1.2 and their SHA-256 sums. They are proposals
-  for a later version.
+  different from, the statement. Version 1.3 corrects all 36 (`CHANGES.md`, section 1):
+  docstrings and headers are rewritten, and two theorems are renamed, `seg_is_Su` (L-01)
+  to `fibre_condition_is_Su` and `b_needs_transitivity` (M2-02) to
+  `refl_antisymm_not_sufficient_for_b`. With comments removed, every file is token for
+  token that of version 1.2, except those two names. The tables below keep the names
+  and lines of version 1.2, the version that was audited.
 
 **`lean/`: 5 minor, 10 nits.**
 

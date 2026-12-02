@@ -9,8 +9,11 @@ Written separately from the other modules, which it does not modify.
    the paper's range `{t ≥ 0 : t · spr(A) < 1}` for `A = 2·I` is exactly `[0, 1/2)` (so `spr` is
    not a degenerate constant and the range in `prop_scaling_a` is computed correctly).
 2. `partA_nonvacuous`: the strict part of `prop_scaling_a` (paper range) applies to a
-   non-nilpotent connected `A = !![1,1;1,1]` (spectral radius 2, so even the paper's extra
-   assumption `spr(A) < 1` fails) and yields `0 = J(0) < J(t₁A) ` for some `t₁ > 0`.
+   non-nilpotent `A = !![1,1;1,1]` with connected support (`A1_connected`) and yields
+   `0 = J(0) < J(t₁A) ` for some `t₁ > 0`. Even the paper's extra assumption `spr(A) < 1`
+   fails for this `A`: its covariance series diverges at `t = 1` (`not_summableAt_A1`), which
+   `serSummable_of_spr_lt_one` excludes when `spr(A) < 1` (this last step, and the value
+   `spr(A) = 2`, are not stated in Lean).
 3. `partB_nonvacuous`: the strict part of `prop_scaling_b` (paper set `𝒞`) applies with a nonzero
    self-coupling `a = 1/2` (the file's own example only covers `a = 0`).
 4. `Jt_junk`, `not_summableAt_A1`, `not_monotone_on_Ici`: outside the summability domain Lean's
@@ -57,7 +60,9 @@ theorem range_two :
 
 /-! ### 2. Part (a) on the paper range, with a non-nilpotent connected `A` -/
 
-/-- `A = !![1,1;1,1]`: connected support, spectral radius `2`. -/
+/-- `A = !![1,1;1,1]`: its support is connected (`A1_connected`) and its covariance series with
+`E = 1` diverges at `t = 1` (`not_summableAt_A1`). Its spectral radius, `2`, is not proved
+here. -/
 def A1 : Matrix (Fin 2) (Fin 2) ℝ := !![1, 1; 1, 1]
 
 theorem A1_connected : (supportGraph A1).Connected := by
@@ -146,7 +151,8 @@ theorem A1_pow_succ (j : ℕ) : A1 ^ (j + 1) = (2 : ℝ) ^ j • A1 := by
 theorem A1_transpose : A1ᵀ = A1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [A1]
 
-/-- The covariance series of `A1` diverges at `t = 1` (its `(0,0)` entries are `≥ 2`). -/
+/-- The covariance series of `A1` with `E = 1` diverges at `t = 1`: the `(0,0)` entry of its term
+`j` is `1` for `j = 0` and `2 · 4^(j-1) ≥ 2` for `j ≥ 1`, so the terms do not tend to `0`. -/
 theorem not_summableAt_A1 : ¬ SummableAt A1 1 1 := by
   intro hs
   set f : ℕ → Matrix (Fin 2) (Fin 2) ℝ :=

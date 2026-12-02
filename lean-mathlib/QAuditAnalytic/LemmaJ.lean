@@ -17,7 +17,10 @@ Formal setting.  A bipartition `π = {S, Sᶜ}` is represented by one block `S :
 with both blocks nonempty (`S` and `Sᶜ` represent the same `π`; every quantity is invariant
 under `S ↦ Sᶜ`, because `Crosses S i j ↔ Crosses Sᶜ i j`).  The inner minimum is an infimum
 (`sInf`) over `𝔅_π`; we prove that the set is nonempty and bounded below by `0`.  The outer
-minimum is the infimum over the finite nonempty type of bipartitions, which is attained.
+minimum is the infimum over the finite type of bipartitions, nonempty for `n ≥ 2`, where it is
+attained.  For `n ≤ 1` there is no bipartition and Lean's infimum over the empty type is `0`,
+so `J = wmin = 0` there, unlike Remark `rem:small` of the paper (`+∞` for one unit, undefined
+for the empty system); every theorem whose conclusion this would affect assumes `2 ≤ n`.
 -/
 
 open Matrix
@@ -65,9 +68,10 @@ noncomputable def objective (E P A B : Matrix (Fin n) (Fin n) ℝ) : ℝ :=
 noncomputable def Jcut (E P A : Matrix (Fin n) (Fin n) ℝ) (S : Finset (Fin n)) : ℝ :=
   sInf (objective E P A '' Bpi S)
 
-/-- `J(A, E) = min_π inf_{B ∈ 𝔅_π} ½ log (det (E + (A-B) P (A-B)ᵀ) / det E)`, with the
-covariance `P` given as data (the theorems assume `P ≻ 0` and, where the paper uses it,
-`P = A P Aᵀ + E`). -/
+/-- `J(A, E) = min_π inf_{B ∈ 𝔅_π} ½ log (det (E + (A-B) P (A-B)ᵀ) / det E)` for `n ≥ 2`, with
+the covariance `P` given as data (the theorems assume `P ≻ 0` and, where the paper uses it,
+`P = A P Aᵀ + E`). For `n ≤ 1` there is no bipartition and this infimum over an empty type is
+`0`, whereas Remark `rem:small` of the paper sets `J = +∞` for `n = 1`. -/
 noncomputable def J (E P A : Matrix (Fin n) (Fin n) ℝ) : ℝ :=
   ⨅ S : Bipartition n, Jcut E P A S.1
 
@@ -465,9 +469,11 @@ theorem posSemidef_P_sub_E (hP : P.PosSemidef) (hstat : P = A * P * Aᵀ + E) :
   rw [h]
   exact posSemidef_residual hP A
 
-/-- **Lemma J** with the paper's hypotheses: `E ≻ 0`, and `P` a positive definite solution of
-the stationarity equation `P = A P Aᵀ + E` (the stationarity equation is not needed for this
-statement). -/
+/-- **Lemma J**, equivalence clause, with the paper's hypotheses: `E ≻ 0`, and `P` a positive
+definite solution of the stationarity equation `P = A P Aᵀ + E` (the stationarity equation is not
+needed for this statement). For at least two units, `J > 0` iff the undirected graph of the
+off-diagonal support of `A` is connected. The other clauses of `lem:J`, attainment and
+`0 ≤ J`, are `exists_minimizer`, `exists_J_minimizer` and `J_nonneg`. -/
 theorem lemmaJ_stationary (hn : 2 ≤ n) (hE : E.PosDef) (hP : P.PosDef)
     (_hstat : P = A * P * Aᵀ + E) :
     0 < J E P A ↔ (supportGraph A).Connected :=
@@ -581,8 +587,10 @@ theorem isClosed_Bpi (S : Finset (Fin n)) : IsClosed (Bpi S) := by
     exact isClosed_eq (continuous_id.matrix_elem i j) continuous_const
   · simp [h]
 
-/-- **Attainment of the inner minimum** (paper: "it is attained, because the objective is
-coercive in `B`"): for every bipartition the infimum over `𝔅_π` is a minimum. -/
+/-- **Attainment of the inner minimum**: for every `S : Finset (Fin n)`, in particular for every
+bipartition, the infimum over `Bpi S` is a minimum (`n > 0`, `E ≻ 0`, `P ≻ 0`). The paper's
+argument in the proof of `lem:J`, paraphrased: the objective is continuous and coercive in `B`,
+so its infimum over `𝔅_π` is attained. -/
 theorem exists_minimizer (hn : 0 < n) (hE : E.PosDef) (hP : P.PosDef) (S : Finset (Fin n)) :
     ∃ B ∈ Bpi S, objective E P A B = Jcut E P A S := by
   haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩

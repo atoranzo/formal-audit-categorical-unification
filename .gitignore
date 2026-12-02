@@ -13,3 +13,5 @@ __pycache__/
 .venv/
 # verification outputs (the verify scripts write them to a temporary directory)
 out_*.txt
+# Lake writes this file when it builds lean-obligations/, which has no dependencies
+lean-obligations/lake-manifest.json

@@ -10,9 +10,10 @@ bridge law or attributes experience to any system.
 
 * `pairing_unique` : the joint projection into the product exists and is unique
   (universal property of the product: weak unification is free).
-* `nat_iff_functional` : a translation η : D₁ → D₂ with η ∘ F₁ = F₂ (a natural
-  transformation between the projections, viewed as functors into discrete
-  categories) exists iff F₂ is determined by F₁.
+* `nat_iff_functional` : a translation η : D₁ → D₂ with η ∘ F₁ = F₂ exists iff F₂ is
+  determined by F₁. With the projections viewed as functors into discrete categories,
+  η is a functor between their codomains, and the natural transformation η ∘ F₁ ⇒ F₂
+  is an identity.
 * `bridge_iff_agree` : a single phenomenal assignment through two bridge
   laws exists iff the bridge square commutes on every system.
 * `reconstruction_iff_injective` : the systems are recovered from their joint
@@ -82,12 +83,15 @@ theorem reconstruction_iff_injective {S D : Type} [Inhabited S] (F : S → D) :
 /-! ## A concrete example on four units
 
 Off-diagonal support of the coupling matrix A of a linear-Gaussian open system
-X_{t+1} = A X_t + ε (units i and j are coupled, A_ij ≠ 0 or A_ji ≠ 0, when `adj s i j`). For the residual
-integration functional J (minimum over bipartitions of
+X_{t+1} = A X_t + ε (units i and j are coupled, A_ij ≠ 0 or A_ji ≠ 0, when `adj s i j`).
+For the residual integration functional J (minimum over bipartitions of
 ½ log det(E + (A−B)P(A−B)ᵀ)/det E over block-disconnected B), J > 0 iff the
-undirected support graph is connected (proved on paper: Lemma "Gaussian
-integration and connectivity", Section 3 of the paper; checked numerically by
-`python/numeric/J_conectividad.py` of the archive that accompanies the paper).
+undirected support graph is connected (Lemma 29 of the paper, "Gaussian integration and
+connectivity", in its Section 3, labelled [A][M]: proved on paper and, for at least two
+units, checked in Lean with Mathlib by `QAudit.lemmaJ_stationary` and
+`QAudit.J_eq_zero_iff`, in `lean-mathlib/` of the archive that accompanies the paper;
+`python/numeric/J_conectividad.py` of that archive is a numerical illustration, not a
+certificate).
 Broadcast in the GNWT sense is modelled structurally by a
 hub of the undirected support graph (a unit coupled, in at least one direction, to
 every other unit); for the symmetric couplings of the example this is the same as
@@ -146,8 +150,12 @@ assignment exists there. -/
 theorem square_commutes_on_sub : ∀ s : Sys, (s = .star ∨ s = .split) → Ipos s = Bcast s := by
   intro s hs; rcases hs with h | h <;> subst h <;> decide
 
-/-- Blind spot: ring and path have the same joint projection (integration
-positivity, broadcast, blanket) but are not isomorphic (degree sequences differ). -/
+/-- Blind spot: ring and path have the same joint projection (integration positivity,
+broadcast, blanket), and their labelled degree lists, `degree` at units 0 to 3, differ
+(2, 2, 2, 2 and 1, 2, 2, 1). A labelled list is not an isomorphism invariant, so this does
+not show that ring and path are not isomorphic. Non-isomorphism is not formalized as such:
+it needs `blind_spot_multiset` and the invariance of the degree multiset, which is
+standard and not formalized here. -/
 def degree (s : Sys) (i : Fin 4) : Nat := ((List.finRange 4).filter (fun j => adj s i j)).length
 theorem blind_spot :
     (Ipos .ring, Bcast .ring, Blanket .ring) = (Ipos .path, Bcast .path, Blanket .path) ∧
@@ -171,7 +179,8 @@ theorem blind_spot_multiset :
     sortNat ((List.finRange 4).map (degree .path)) = [1, 1, 2, 2] := by
   decide
 
-/-- The blanket projection agrees with broadcast only where broadcast holds. -/
+/-- The blanket projection differs from broadcast on the ring: one instance, not a
+characterization of where the two agree. -/
 theorem blanket_vs_broadcast : Blanket .ring ≠ Bcast .ring := by decide
 
 end UnificacionCat

@@ -15,11 +15,16 @@ Main results
 * `saturated` : if they entail S_u, every generated class is a union of Φ-fibres.
 * `connected_forces_constant` : u factoring through κ, S_u, and a connected
   co-occurrence relation (same κ or same Φ) force u to be constant.
-* `oi_residual` : under OI and Adm, S_u ⟺ equality of u on the non-isomorphic
-  pairs with equal Φ (the cross-class residual).
+* `oi_residual` : under OI, S_u ⟺ equality of u on the non-isomorphic pairs with
+  equal Φ (the cross-class residual); Adm is not needed.
 * `robust_iff_relational` : S_u for every representation ψ of the coexperience
   structure (with an injective one available) ⟺ relational sufficiency.
-* Finite countermodels showing each hypothesis is needed.
+* Finite countermodels CM1-CM4. CM3 shows that the hypothesis `hconn` of
+  `connected_forces_constant` is needed, and CM2 that `hS` is (CM2's co-occurrence is
+  connected, which is true of the model but not stated in Lean). CM1 shows that OI with
+  Adm can fail to give S_u, and CM4 that relational sufficiency can fail, and with it
+  S_u for an injective ψ. No countermodel covers `hfac`, nor the hypotheses of
+  `oi_residual`, `robust_iff_relational` and `saturated`.
 -/
 
 namespace IntentoSu
@@ -124,8 +129,8 @@ theorem connected_forces_constant {D K V U : Type} (κ : D → K) (Φ : D → V)
 theorem constant_suff {D V U : Type} (Φ : D → V) (u : D → U)
     (hc : ∀ a b, u a = u b) : Suff Φ u := fun a b _ => hc a b
 
-/-- Under OI (isomorphic ⇒ equal u) and Adm (isomorphic ⇒ equal Φ), S_u is
-equivalent to equality of `u` on the non-isomorphic pairs with equal Φ. -/
+/-- Under OI (isomorphic ⇒ equal u), S_u is equivalent to equality of `u` on the
+non-isomorphic pairs with equal Φ. Adm is not assumed: the only hypothesis is `hOI`. -/
 theorem oi_residual {D V U : Type} (iso : D → D → Prop) (Φ : D → V) (u : D → U)
     (hOI : ∀ s t, iso s t → u s = u t) :
     Suff Φ u ↔ (∀ s t, Φ s = Φ t → ¬ iso s t → u s = u t) := by
@@ -149,7 +154,7 @@ theorem robust_iff_relational {D V H U : Type} (Φ : D → V) (𝔘 : D → H)
     show ψ (𝔘 s) = ψ (𝔘 t)
     rw [h s t hst]
 
-/-! ## Finite countermodels (kernel-checked by `decide`) -/
+/-! ## Finite countermodels (kernel-checked) -/
 
 /-- CM1. OI and Adm hold, S_u fails: two non-isomorphic realizations with equal
 Φ and different u. OI covers only isomorphism classes. -/

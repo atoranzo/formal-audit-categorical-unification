@@ -11,8 +11,8 @@ Main results (used in `QAuditAnalytic/LemmaJ.lean`):
 
 * `one_add_trace_le_det_one_add` : `1 + tr X ≤ det (1 + X)` for `X ⪰ 0`;
 * `log_det_one_add_le_trace` : `log det (1 + X) ≤ tr X` for `X ⪰ 0`;
-* `exists_whitening` : `E ≻ 0`, `M ⪰ 0` give `X = E^{-1/2} M E^{-1/2} ⪰ 0` with
-  `det (E + M) = det E · det (1 + X)`, `tr X = tr (E⁻¹ M)`, `tr (E X) = tr M`;
+* `exists_whitening` : `E ≻ 0`, `M ⪰ 0` give some `X ⪰ 0` (in the proof, `E^{-1/2} M E^{-1/2}`)
+  with `det (E + M) = det E · det (1 + X)`, `tr X = tr (E⁻¹ M)`, `tr (E X) = tr M`;
 * `det_mul_one_add_trace_le` : `det E · (1 + tr (E⁻¹ M)) ≤ det (E + M)`;
 * `log_det_add_sub_le` : `log det (E + M) - log det E ≤ tr (E⁻¹ M)`;
 * `trace_le_mul_trace_inv_mul`, `mul_trace_inv_mul_le_trace` : under `e₁ • 1 ≤ E ≤ e₂ • 1`,
@@ -133,8 +133,9 @@ theorem log_det_one_add_le_trace {X : Matrix (Fin n) (Fin n) ℝ} (hX : X.PosSem
   linarith
 
 /-- Whitening: for `E` positive definite and `M` positive semidefinite there is a positive
-semidefinite `X` (namely `E^{-1/2} M E^{-1/2}`) with `det (E + M) = det E * det (1 + X)`,
-`tr X = tr (E⁻¹ M)` and `tr (E X) = tr M`. -/
+semidefinite `X` with `det (E + M) = det E * det (1 + X)`, `tr X = tr (E⁻¹ M)` and
+`tr (E X) = tr M`. The statement does not say which `X`; the proof takes
+`E^{-1/2} M E^{-1/2}`. -/
 theorem exists_whitening {E M : Matrix (Fin n) (Fin n) ℝ} (hE : E.PosDef) (hM : M.PosSemidef) :
     ∃ X : Matrix (Fin n) (Fin n) ℝ, X.PosSemidef ∧ det (E + M) = det E * det (1 + X) ∧
       trace X = trace (E⁻¹ * M) ∧ trace (E * X) = trace M := by
