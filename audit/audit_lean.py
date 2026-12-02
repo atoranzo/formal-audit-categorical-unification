@@ -31,7 +31,8 @@ Files given with --extra are recorded by name and SHA-256 only, not by path.
 
 Exit code: 0 if everything that ran passed; 1 if something failed (a forbidden
 construct, a compilation error, a non-standard axiom, a theorem whose axioms were not
-printed, a failed archive check); 2 if nothing failed but a tool was missing.
+printed, a failed archive check), which includes a run without lean or lake, unless
+--no-compile is given: the report then names the missing tool.
 """
 
 import argparse

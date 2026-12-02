@@ -7,8 +7,8 @@ author's request; the author has not yet reviewed it.
 - **Axioms.** Of the 22 theorems, 14 use no axiom, 7 use `propext`, `Classical.choice`
   and `Quot.sound`, and one uses `Quot.sound` only.
 - **Expected outputs.** They are recorded in `expected/`.
-- **Scope.** Version 1.2 of the archive does not include this directory, and its labels
-  [L] and [M] do not cover it.
+- **Scope.** This directory is new in version 1.3 of the archive. The paper does not use
+  it, and its labels [L] and [M] do not cover it.
 
 `../audit/LEAN_AUDIT.md` reports the compilation.
 
@@ -115,8 +115,10 @@ runs three checks:
 - it runs `lake build`;
 - it compares the output of each file with `expected/`.
 
-The expected outputs in `expected/` are those of the first compilation with Lean 4.24.0,
-on 2 December 2026. If they are missing, the script ends with exit code 2 and says so.
+The expected outputs in `expected/` are those of the first successful compilation with Lean
+4.24.0, at commit `780b6b1` on 2 December 2026; an earlier compilation failed in one theorem
+(`../audit/LEAN_AUDIT.md`, section 3). If they are missing, the script ends with exit code 2
+and says so.
 
 `python3 ../audit/audit_lean.py` runs this check together with the checks of the rest
 of the archive, and prints the axioms of every theorem.

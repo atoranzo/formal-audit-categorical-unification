@@ -149,7 +149,8 @@ README.md                 this file
 CHANGES.md                changes from versions 1.0, 1.1 and 1.2
 LICENSE                   license of the archive (CC BY 4.0)
 SHA256SUMS                checksums of every other file
-verify_all.sh             runs every check below, in order, and prints a summary
+verify_all.sh             checks SHA256SUMS, then runs the four verify_*.sh scripts below
+                          and prints a summary
 Makefile                  make verify, make checksums, make verify-lean,
                           make verify-obligations, make verify-python, make verify-mathlib,
                           make pdf (make help lists them)
@@ -216,10 +217,14 @@ found in `paper/source/en/`: `lem:J` is Lemma 29 of the PDF (Gaussian integratio
 connectivity, which these comments call Lemma J), `thm:cheeger` is Theorem 36 (the min-cut
 sandwich), `prop:scaling` is Proposition 52 (monotonicity under scaling), and `thm:frontier`
 is Theorem 51 (the exact frontier of intervention monotonicity), in Section 6.2 (`sec:im`),
-whose display (13) is `eq:im`. The comments of `lean/CondicionalQ.lean` cite Theorems 15, 19
-and 23 and Definitions 3 and 5 by their printed numbers, which are those of versions 1.0 to
-1.3 alike. Every result numbered 26 or more in version 1.0 has a number one higher in
-versions 1.1 to 1.3, and every table numbered 3 or more as well (`CHANGES.md` lists them).
+whose display (13) is `eq:im`; `rem:small` is Remark 30, and `eq:resid-incr` and
+`eq:S-identity` are displays (14) and (15). The comments of the files of `lean/` cite the
+paper by its printed numbers: Theorems 15, 19 and 23 and Definitions 3 and 5 in
+`lean/CondicionalQ.lean`, which are those of versions 1.0 to 1.3 alike, and, new in version
+1.3, Proposition 17, Lemma 29, Remark 30, Theorems 36, 43 and 51, Proposition 50, Sections
+2.8 and 6.2 and Appendix A, which are those of versions 1.1 to 1.3. Every result numbered 26
+or more in version 1.0 has a number one higher in versions 1.1 to 1.3, and every table
+numbered 3 or more as well (`CHANGES.md` lists them).
 
 ## How to verify
 
@@ -241,9 +246,12 @@ dependencies and downloads their prebuilt cache (about 1 GB in all), and it need
 7 GB of free disk; to skip it, run `SKIP_MATHLIB=1 bash verify_all.sh` (or
 `make verify SKIP_MATHLIB=1`): the summary then says that the [M] statements were not
 checked, and the last line is `ALL CHECKS THAT RAN PASSED (skipped: Lean-with-Mathlib)`.
+The obligations of Q need `lake` as well, which elan installs with Lean, but need no
+download beyond the Lean toolchain.
 The exit code of `bash verify_all.sh` is 0 if every check that ran passed, 1 if one failed,
-and 2 if one could not run because a tool is missing; `make verify` exits with 0 when the
-script does and with make's own error code otherwise. `make help` lists the other targets.
+and 2 if one could not run (a tool is missing or, for the obligations of Q, an expected
+output); `make verify` exits with 0 when the script does and with make's own error code
+otherwise. `make help` lists the other targets.
 
 ### One check at a time
 
@@ -253,10 +261,11 @@ The same checks can be run one by one. First check the files:
 sha256sum -c SHA256SUMS
 ```
 
-Every line must end in `OK` (on macOS: `shasum -a 256 -c SHA256SUMS`). The three
+Every line must end in `OK` (on macOS: `shasum -a 256 -c SHA256SUMS`). The four
 verification scripts write their outputs to a temporary directory, never into the archive;
-only `lake` creates its build directory, `lean-mathlib/.lake/`, with the Mathlib checkout,
-which is not listed in `SHA256SUMS` and is ignored by git.
+only `lake` writes into it: its build directories, `lean-mathlib/.lake/`, with the Mathlib
+checkout, and `lean-obligations/.lake/`, and `lean-obligations/lake-manifest.json`. None of
+them is listed in `SHA256SUMS`, and git ignores them.
 
 ### Lean without Mathlib (about a minute)
 
@@ -292,8 +301,9 @@ python3 audit/audit_lean.py --out ../lean_audit
 The files print the axioms of their main theorems only. This script runs the three Lean
 checks and also prints the axioms of every theorem of the archive. It writes its report
 to the directory given with `--out`, outside the archive (`--skip-mathlib` leaves out
-the project with Mathlib). `audit/LEAN_AUDIT.md` reports its run of 2 December 2026: all
-381 theorems compile with Lean 4.24.0, with the standard axioms or none.
+the project with Mathlib). `audit/LEAN_AUDIT.md` reports its runs of 2 December 2026, the
+last on the candidate of version 1.3: all 381 theorems compile with Lean 4.24.0, with the
+standard axioms or none.
 
 ### Lean with Mathlib (a few minutes, after a download of about 1 GB; about 7 GB of disk)
 
@@ -408,13 +418,14 @@ Claude Code, in exploratory conversations; that material was treated as unverifi
 and no result of the paper depends on it. No AI system other than Anthropic's Claude was
 used.
 
-The changes of version 1.3 come from a reading audit of the Lean files by agents of the same
-assistant, each finding verified by another agent of it (`audit/LEAN_AUDIT.md`). Names,
-docstrings and file headers that promised more than, or something different from, the
-statements were corrected; two theorems were renamed, and no statement or proof changed. The
-same assistant wrote the two directories new in version 1.3, `lean-obligations/` and
-`audit/`, and applied the corrections. The author ran the compilation with Lean 4.24.0 on his
-machine. There has been no independent human review.
+The corrections of version 1.3 come from a reading audit, by agents of the same assistant,
+of the fifteen Lean files that the paper uses; another agent of it rechecked each finding and
+looked for missed ones (audit/LEAN_AUDIT.md). Docstrings and file headers that promised more
+than, or something different from, the statements were corrected, two theorems were renamed,
+and no statement or proof changed. The assistant applied the corrections and wrote the two
+directories that version 1.3 adds to the archive, lean-obligations and audit, and the author
+compiled the corrected Lean files with Lean 4.24.0 on his machine. There has been no
+independent human review.
 
 What is machine-checked is stated by the labels above: every [L] and [M] statement is checked
 by the Lean kernel, in its logical form only, and every [S] statement by exact computation.

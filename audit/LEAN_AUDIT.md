@@ -19,7 +19,7 @@ section 5. The script `audit/audit_lean.py` reproduces parts 1 to 3 (section 2).
 
 ## 1. What is audited
 
-The branch `claude/q-statements-audit` holds 19 Lean files and 381 theorems:
+Version 1.3 of the archive holds 19 Lean files and 381 theorems:
 - the seven files of `lean/`, core Lean without Mathlib: 102 theorems;
 - the eight modules of `lean-mathlib/` with Mathlib, plus their root file: 257 theorems;
 - the new project `lean-obligations/`, without Mathlib: 22 theorems.
@@ -58,8 +58,8 @@ out.
 **The run.**
 - **When and where.** `python3 audit/audit_lean.py` ran on 2 December 2026, from 11:19
   to 11:25 UTC, on the author's machine (Linux under WSL).
-- **What was compiled.** Commit `780b6b1` of this branch. The SHA-256 of every audited
-  file matches that commit.
+- **What was compiled.** Commit `780b6b1`, an ancestor of the commit tagged `v1.3`. The
+  SHA-256 of every audited file matches that commit.
 - **The worktree.** The script reported it as not clean. Lake writes
   `lean-obligations/lake-manifest.json`, which is not in the repository, and that is
   the likely cause.
@@ -73,7 +73,8 @@ This run is of the files as they were before the corrections of version 1.3 (sec
 which change comments and two theorem names. The author repeated it the same day, from 12:17
 to 12:25 UTC, on the candidate of version 1.3 (commit `90d60bf`), with the same versions:
 - `sha256sum -c SHA256SUMS` passed;
-- the three checks of the archive passed;
+- the archive's three Lean checks (`lean/verify_lean.sh`,
+  `lean-obligations/verify_obligations.sh` and `lean-mathlib/verify_mathlib.sh`) passed;
 - all 381 theorems compiled, with the same axioms as in the table below;
 - there was no error and no warning, and the worktree was clean.
 
@@ -164,7 +165,7 @@ No finding was rated important.
 | L-10 | `GaussConexion.lean` l. 2, header | Claims more connections than the file covers; (iii) and (iv) rest on theorems of other files |
 | L-11 | `PistasUnificacion.lean` l. 12, header | `n4_count` covers n = 4 only, and the theorems for every n ≥ 4 (l. 100–122) are not mentioned; Rob alone does not provide the pair of Proposition 17(i) |
 | L-12 | `CondicionalQ.lean` l. 595, `conditional_discharge_nonvacuous` | Does not record the descent premise `hinv`, so O is witnessed only for a trivial relation |
-| L-14 | `UnificacionCat.lean` l. 84–90, status comments | Out of date: the paper now labels Lemma 29 and Theorem 36 [A][M] |
+| L-14 | `UnificacionCat.lean` l. 84–90, `PistasUnificacion.lean` l. 6–8, `FiltracionCociente.lean` l. 5, status comments | Out of date: the paper now labels Lemma 29 and Theorem 36 [A][M] (`UnificacionCat.lean` cites Lemma 29 only) |
 | L-V01 | `IntentoSu.lean` l. 152, section heading | "Kernel-checked by decide": one of the eight countermodels uses `decide` |
 | L-V02 | `CondicionalQ.lean` l. 141, `Sq_pointed` | Proves only that the bridge gives S_q, with `hAdm` unused; the half of "exactly" that needs Adm is not stated |
 | L-V03 | `UnificacionCat.lean` l. 13, header | Calls η "a natural transformation between the projections"; it is a map between their codomains |
@@ -184,7 +185,7 @@ Two more findings did not survive as defects:
 | M1-03, M1-04 | `Scaling.lean` l. 1464, 1470, `wmin_smul`, `wmin_Acoup` | Cite a "remark" of Proposition 52; the claim is the proposition's last sentence |
 | M1-05 | `ExamplesScaling.lean` l. 61, `A1` | "Spectral radius 2" is stated in a comment and not proved |
 | M1-06 | `Scaling.lean` l. 52, header | Misstates the paper's convention for n ≤ 1 (Remark 30 uses +∞ for n = 1 only) |
-| M1-V01 | `Scaling.lean` l. 846, `Qb_mono` | Called "the finite-difference form of eq:S-identity"; the statement is its consequence Q′ ≻ 0 |
+| M1-V01 | `Scaling.lean` l. 846, `Qb_mono` | Called "the finite-difference form of eq:S-identity"; the statement, Q(c₂) − Q(c₁) ⪰ (c₂ − c₁)² E, is a finite-difference substitute for its consequence Q′ ≻ 0 |
 | M1-V02 | `ExamplesScaling.lean` l. 150, `not_summableAt_A1` | "(0,0) entries ≥ 2": the entry for j = 0 is 1 |
 | M2-01 | `Bridge.lean` l. 78, `Jt_pos_of_connected` | The docstring's range "[0, 1/spr(A))" includes t = 0, where the conclusion is false; the statement assumes t > 0 |
 | M2-03, M2-04 | `LemmaJ.lean` l. 471, `lemmaJ_stationary`; `Bridge.lean` l. 115, `lemmaJ_spr` | Labelled "Lemma J", but they state only its equivalence clause |
@@ -196,7 +197,7 @@ Two more findings did not survive as defects:
 | M2-12 | `FrontierReal.lean` l. 510, `succ3` | The docstring's "b = a + 1" reads with wrap-around in `Fin 3`; the definition has none |
 | M2-V01 | `ExamplesLemmaJ.lean` l. 97, an example | The docstring claims both bounds; only the lower one is stated |
 
-**`lean-obligations/`, new on this branch.** Two agents reviewed the two files, and the
+**`lean-obligations/`, new in version 1.3.** Two agents reviewed the two files, and the
 changes they found necessary are made:
 - **`Statements.lean`.** 18 findings, checked by a verifier: 14 confirmed and 4 in part.
   They covered faithfulness to the manuscript, coverage, citations and wording. None
