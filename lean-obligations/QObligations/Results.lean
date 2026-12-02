@@ -534,9 +534,7 @@ theorem conditionO_iff_objectDescent {D : Type} (Q : Data D) (sim : D → D → 
     refine ⟨Quot.lift Q.obj hO, fun s => rfl, ?_⟩
     intro Q₁ hQ₁
     funext z
-    refine Quot.ind ?_ z
-    intro s
-    exact hQ₁ s
+    exact @Quot.ind D sim (fun w => Q₁ w = Quot.lift Q.obj hO w) (fun s => hQ₁ s) z
   · intro hD s t hst
     obtain ⟨Q₀, hQ₀, _⟩ := hD
     rw [← hQ₀ s, ← hQ₀ t]
