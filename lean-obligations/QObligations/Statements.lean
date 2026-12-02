@@ -8,8 +8,9 @@ request; not yet reviewed by the author and not yet compiled.
 Lean 4 core (4.24.0), no Mathlib. This file contains definitions only: every
 obligation is a `def` whose value is a `Prop`. Nothing here is proved, assumed or
 adopted; the file declares no `theorem`, `lemma`, `example`, `instance` or `axiom` and
-leaves no proof open. Writing a statement down says nothing about whether it holds. The
-results proved about these statements, with their premises, are in `Results.lean`.
+leaves no proof open. Writing a statement down says nothing about whether it holds.
+Results about these statements, with their premises, are in `Results.lean`; their
+proofs are written but, like this file, not yet compiled.
 
 Source: the manuscript of Q, version 5.2.5, `Q_preprint_v5_2_5.tex`, SHA-256
 a622f56a05fb8badd3af241536ee7563dafcde88d37be934f52a9e1c988ddddf; "l. N" below is a
@@ -21,9 +22,11 @@ open as well (l. 9027–9028).
 What is fixed here and what is not.
 * Every statement is parametric. The type `D` stands for the original domain D_0,
   and the reduced inputs and the components are arbitrary maps on it. The author has
-  not chosen D_0, the grain γ, the instance of Φ_Q, the reading of 𝒞, the types of A
-  and R, the equivalence ∼_Δ or the set ℰ_adm (l. 12602–12631), and none of them is
-  chosen here.
+  not taken the decisions of l. 12602–12631, among them D_0, the grain γ, the instance
+  of Φ_Q, the reading of 𝒞, the specification of W_GW, the types of A and R, those on
+  unity in (7), the equivalence ∼_Δ and the set ℰ_adm. None is taken here, except that
+  S_u and B_< quantify over the whole domain: the literal reading of one bridge for all
+  bearers (l. 12491–12493), which decision (7) leaves to the author (l. 12624).
 * The manuscript states S and B_< for real-valued Φ and u (l. 8755). Here the order
   relations are arbitrary (`LT`, `LE`), so the real case is an instance, with the
   real numbers of Mathlib.
@@ -32,12 +35,26 @@ What is fixed here and what is not.
 
 Not formalized here:
 * the relations R_op between parallel physical paths, the presented category P̄_Δ
-  and the induced functor (l. 9481–9518), which need the path category of a quotient
-  graph;
-* the adequacy of the quotient and of the junction, and process sufficiency, for
-  which the manuscript declares no descriptor;
-* the conceptual premises UT, B_ψ^pres and N of the threshold analysis
-  (l. 13231–13236), which concern the coexperience structure.
+  and the induced functor (l. 9481–9534; also l. 9017–9023), which need the path
+  category of a quotient graph;
+* two obligations with a precise form, which could be stated with their maps as
+  parameters: the junction requirement `ker b ⊆ ≈` for a junction-state map `b`
+  (l. 9886–9889, 9920–9923, 10327–10329), and process-level sufficiency
+  `a(T) = a(U) ⟹ ρ_T = ρ_U` for a process descriptor `a` (l. 3169–3172); the
+  manuscript supplies no original junction object, output or process descriptor
+  (l. 10308–10313);
+* the adequacy of the quotient and of the original junction states and outputs
+  (l. 1592–1593, 10329–10330), which are not properties of given maps;
+* requirements on how some data are chosen, which are not properties of given maps
+  either: ∼_Δ defined independently of Q (l. 556) and with a physically adequate
+  interpretation (l. 9433–9436), ℰ_adm defended independently and not filled from the
+  desired bridge (l. 4044–4045), and R_op selected independently (l. 9010–9011);
+* the joint admissibility of the process images, "correctly typed jointly admissible
+  arrows" (l. 9003–9004): `CatData` carries no admissibility;
+* the nonemptiness of the domain (l. 4008, 9401);
+* A14–U, whose content is not available (l. 1689, 1973–1974);
+* the conceptual premises UT, B_ψ^pres and N of the threshold analysis, and CP of the
+  analysis without N (l. 13231–13234), which concern the coexperience structure.
 
 Lean checks logical form only, never the physical or phenomenal premises
 (l. 12639–12640, 13308).
@@ -45,7 +62,8 @@ Lean checks logical form only, never the physical or phenomenal premises
 
 namespace QObligations
 
-/-! ## 1. Notions used by the statements (l. 11931–11937) -/
+/-! ## 1. Notions used by the statements (l. 11931–11937); `Eqv` is used only in
+`Results.lean` -/
 
 /-- Sufficiency of an input `d` for an output `x`: equal values of `d` give equal values
 of `x`. This is the schema `d_j(s) = d_j(t) ⟹ e_j(s) = e_j(t)` of the component
@@ -72,7 +90,9 @@ inductive Eqv {D : Type} (R : D → D → Prop) : D → D → Prop
 9400–9417): the five reduced inputs `d_j` and the five components of the original
 object `e(s) = (c(s), q(s), u(s), τ(s), σ(s))`, each with its own type of values.
 In the manuscript `d_c = (W_GW, R_QD)`, `d_q = (Φ, 𝒞)`, `d_u = Φ`, `d_τ = 𝒟^Δ` and
-`d_σ = (A, R)`; here each input is any map, because the author has not fixed them. -/
+`d_σ = (A, R)`; here each input is any map, because the author has not specified W_GW,
+R_QD, Φ_Q, 𝒞, 𝒟^Δ, A or R (l. 12602–12631). One fixed feature is stated separately:
+`d_u` is a coordinate of `d_q` (`UnityInputInQualityInput`). -/
 structure Data (D : Type) where
   /-- values of the content input `d_c = (W_GW, R_QD)` -/
   InC : Type
@@ -115,13 +135,22 @@ structure Data (D : Type) where
   /-- the subjectivity (perspective) `σ` -/
   σ : D → OutS
 
-/-- The type of original objects, the tuples `(c, q, u, τ, σ)`. -/
+/-- The type of tuples `(c, q, u, τ, σ)` of component values. It contains the original
+objects, the values of `Data.obj`, but does not single out the admissible ones: the
+formal product does not certify every tuple as an admissible original experience
+(l. 4031–4035). -/
 abbrev Data.Obj {D : Type} (Q : Data D) : Type :=
   Q.OutC × Q.OutQ × Q.OutU × Q.OutT × Q.OutS
 
 /-- The original object `e(s) = (c(s), q(s), u(s), τ(s), σ(s))` (l. 9406–9407). -/
 def Data.obj {D : Type} (Q : Data D) (s : D) : Q.Obj :=
   (Q.c s, Q.q s, Q.u s, Q.τ s, Q.σ s)
+
+/-- `d_u = Φ` is a coordinate of `d_q = (Φ, 𝒞)` (l. 548–552, 1544), so `d_u` is a
+function of `d_q`. It is fixed data of the manuscript, not an obligation; a statement
+that needs it takes it as a premise. -/
+def UnityInputInQualityInput {D : Type} (Q : Data D) : Prop :=
+  Sufficient Q.dQ Q.dU
 
 /-! ## 3. The five component sufficiencies (l. 1548–1550, 8961–8962, 9418–9423) -/
 
@@ -146,6 +175,13 @@ def S_σ {D : Type} (Q : Data D) : Prop := Sufficient Q.dS Q.σ
 (l. 1552). -/
 def ConditionP {D : Type} (Q : Data D) : Prop :=
   S_c Q ∧ S_q Q ∧ S_u Q ∧ S_τ Q ∧ S_σ Q
+
+/-- Full-invariant sufficiency: equal values of the whole input tuple give the same
+original object (clause (vi) of Theorem `thm:v400-arrows`, l. 13271). P implies it and
+it does not imply P (l. 1552, 12414–12416); O along every equivalence with F is
+equivalent to it (l. 12413–12415). The manuscript lists it as open (l. 13302). -/
+def FullInvariantSufficiency {D : Type} (Q : Data D) : Prop :=
+  Sufficient (fun s : D => (Q.dC s, Q.dQ s, Q.dU s, Q.dT s, Q.dS s)) Q.obj
 
 /-! ## 4. The unity bridge A9–U (l. 8753–8765, 12491–12494) -/
 
@@ -176,9 +212,13 @@ def A9U_of {D : Type} (Q : Data D) [LT Q.InU] [LE Q.OutU] : Prop :=
 
 /-! ## 5. The object obligations (l. 8970–8987, 9400–9443, 12408–12489) -/
 
-/-- The physical equivalence ∼_Δ is an equivalence relation on the domain, specified
-independently of the components (l. 9401–9402). Which equivalence it is, is an open
-decision of the author (l. 12628–12629). -/
+/-- ∼_Δ is an equivalence relation on the domain (l. 9401–9402). This is the only part
+of the obligations on ∼_Δ stated here. It is not trivial, since tolerance matching is not
+transitive (l. 8970–8971), and it is not sufficient (l. 8972–8974). That ∼_Δ is defined
+independently of Q and supports morphism classes compatible with composition (l. 556),
+and that it has a physically adequate interpretation (l. 9433–9436), are not properties
+of `sim` and are not stated. Which equivalence it is, is an open decision of the author
+(l. 12488–12489, 12628–12629). -/
 def PhysicalEquivalence {D : Type} (sim : D → D → Prop) : Prop :=
   Equivalence sim
 
@@ -203,15 +243,20 @@ def ObjectDescent {D : Type} (Q : Data D) (sim : D → D → Prop) : Prop :=
 
 /-- Joint admissibility of the actual assignment: the original object of each
 realization lies in `ℰ_adm(s)`, the independently defended restrictions on joint tuples
-for that realization (l. 4034–4041; for the actual assignment, l. 12486–12488).
-Introducing `ℰ_adm` neither supplies its original meaning nor proves it nonempty
-(l. 4043–4044). -/
+for that realization (l. 4035–4037; "the actual tuple of every realization is jointly
+admissible", l. 12431–12433). For the fixed original assignment, admissibility is
+inherited from the data (l. 8966–8967, 9460–9462), and without an independently defended
+`ℰ_adm` it is automatic (l. 12486–12488); what is open is that defence, which no
+proposition about a given `Eadm` expresses. Introducing `ℰ_adm` neither supplies its
+original meaning nor proves it nonempty (l. 4043–4044). -/
 def JointAdmissibility {D : Type} (Q : Data D) (Eadm : D → Q.Obj → Prop) : Prop :=
   ∀ s : D, Eadm s (Q.obj s)
 
-/-- The restrictions between realizations that the manuscript also requires
-(l. 4043), as a relation between the objects of two realizations. The manuscript
-specifies none. -/
+/-- Restrictions between realizations, in pairwise form, for the assignment recorded in
+`Q`. The manuscript requires "applicable restrictions between realizations" of a
+candidate (l. 4037–4043), that is, of the instance of `Q` whose components are the
+candidate factors applied to the inputs; it specifies none and does not fix their arity,
+so the pairwise form is a choice made here. -/
 def JointAdmissibilityBetween {D : Type} (Q : Data D)
     (Erel : D → D → Q.Obj → Q.Obj → Prop) : Prop :=
   ∀ s t : D, Erel s t (Q.obj s) (Q.obj t)
@@ -247,7 +292,10 @@ structure CatData (Obj : Type) where
 /-- Identities: the image of the physical identity of `s` is the identity of `e(s)`
 (equation `\widehat{id_s} = id_{e(s)}`, l. 9484). The images `img T : e(s) → e(t)` of
 the original physical transformations `T : s → t` are fixed data with their original
-meaning (l. 9474–9480, 9495–9496); typing is part of the type of `img`. -/
+meaning (l. 9474–9480, 9495–9496); typing is part of the type of `img`. Here `e` is any
+map; for Q it is the original object map `e(s) = (c(s), q(s), u(s), τ(s), σ(s))`
+(l. 9405–9407), that is, `Q.obj`. That the images are jointly admissible arrows
+(l. 9003–9004) is not stated. -/
 def PreservesIdentities {D Obj : Type} (P : CatData D) (E : CatData Obj) (e : D → Obj)
     (img : (s t : D) → P.Hom s t → E.Hom (e s) (e t)) : Prop :=
   ∀ s : D, img s s (P.id s) = E.id (e s)
@@ -259,10 +307,13 @@ def PreservesComposites {D Obj : Type} (P : CatData D) (E : CatData Obj) (e : D 
   ∀ (s t r : D) (T₁ : P.Hom s t) (T₂ : P.Hom t r),
     img s r (P.comp T₁ T₂) = E.comp (img s t T₁) (img t r T₂)
 
-/-! ## 7. Hypotheses that are not obligations of Q
+/-! ## 7. Hypotheses used by the conditional results
 
-The conditional results of the manuscript use the following hypotheses. They are
-independent of Q and contested (l. 11938–11941), and none is adopted. -/
+None of them is among the open obligations of l. 12632–12635. LSS_Δ and OI_γ are
+independent of Q and contested (l. 11938–11941). Adm is the condition of Definition
+`def:v400-adm`: the register writes Φ_Q as "the admissible descriptor" (l. 11931) and
+classes Adm with Rob as a physical hypothesis (l. 12581–12582); the manuscript does not
+call it contested. -/
 
 /-- Admissibility (Adm) of a descriptor: it depends only on the isomorphism class of
 the pointed causal model (Definition `def:v400-adm`, l. 13155–13157). The relation `iso`
@@ -270,31 +321,45 @@ stands for organizational isomorphism at grain γ, which is not chosen. -/
 def Admissible {D V : Type} (iso : D → D → Prop) (Φ : D → V) : Prop :=
   Respects iso Φ
 
-/-- LSS_Δ applied to a component `x`: it respects `ker h`, where `h(s)` is the bearer's
-intrinsic history over the window (l. 11938–11939; Hypothesis `hyp:v400-lss`,
-l. 13175–13177). -/
+/-- LSS_Δ applied to a component `x` under a common declaration of aspects
+(l. 11937–11938): it respects `ker h`, where `h(s)` is the bearer's intrinsic history
+over the window (l. 11938–11939; Hypothesis `hyp:v400-lss`, l. 13175–13177). -/
 def LSS {D H X : Type} (h : D → H) (x : D → X) : Prop :=
   Sufficient h x
 
-/-- OI_γ applied to a component `x`: it respects `≅_γ` on pairs with a conscious
-member (l. 11939–11940; Hypothesis `hyp:v400-oi`, l. 13194–13196). -/
+/-- OI_γ applied to a component `x` under a common declaration of aspects
+(l. 11937–11938): it respects `≅_γ`, isomorphism at a grain fine enough to capture
+functional organization (l. 13195), on pairs with a conscious member (l. 11939–11940;
+Hypothesis `hyp:v400-oi`, l. 13194–13196). -/
 def OI {D X : Type} (iso : D → D → Prop) (conscious : D → Prop) (x : D → X) : Prop :=
   ∀ s t : D, iso s t → (conscious s ∨ conscious t) → x s = x t
 
-/-! ## 8. The setting of the threshold reduction (Theorem `thm:v400-threshold`,
-l. 13242–13244)
+/-! ## 8. The threshold reduction (Theorem `thm:v400-threshold`, l. 13242–13244): a
+two-valued degree and the notions of its parts
 
-The reduction needs a two-valued degree, hence N, and an absence anchor
-`u_⊥ < u_max`; none of these is adopted (l. 13248, 13317). -/
+The theorem assumes a degree equal to `u_max` on conscious and to `u_⊥ < u_max` on
+non-conscious realizations, and a strict total order on descriptor values (l. 13243).
+Reading A9–U through it needs UT, B_ψ^pres and N, which make the degree two-valued, and
+`u_⊥ < u_max`, which amounts to the absence anchor (l. 13248, 13317); N and the anchor
+are not adopted (l. 13234, 13248, 13315, 13452). -/
 
-/-- A two-valued degree: `u = u_max` on conscious realizations and `u = u_⊥` on the
-others (l. 13243). -/
+/-- The degree equals `uMax` on conscious realizations and `uBot` on the others
+(l. 13243). The theorem also assumes `u_⊥ < u_max` (l. 13243), which this definition
+does not contain: with `uBot = uMax` it holds for a constant degree. `Results.lean`
+adds the order premises explicitly. -/
 def TwoValued {D U : Type} (u : D → U) (conscious : D → Prop) (uMax uBot : U) : Prop :=
   ∀ s : D, (conscious s → u s = uMax) ∧ (¬ conscious s → u s = uBot)
 
-/-- The threshold law TL: every conscious realization has a larger descriptor value
-than every non-conscious one; consciousness is then a threshold property of Φ
-(l. 13243, part (iii)). -/
+/-- The absence anchor: every non-conscious realization has a smaller degree than every
+conscious one (Proposition `prop:v410a-anchor`, l. 13447). The manuscript does not adopt
+it (l. 13452). -/
+def AbsenceAnchor {D U : Type} [LT U] (u : D → U) (conscious : D → Prop) : Prop :=
+  ∀ s t : D, conscious s → ¬ conscious t → u t < u s
+
+/-- The threshold law: every conscious realization has a larger descriptor value than
+every non-conscious one; consciousness is then a threshold property of Φ (l. 13243,
+part (iii)), "a threshold law for the presence of consciousness in Φ" (l. 13248). The
+name TL is that of `ReduccionQ.lean`, not of the manuscript. -/
 def ThresholdLaw {D V : Type} [LT V] (Φ : D → V) (conscious : D → Prop) : Prop :=
   ∀ s t : D, conscious s → ¬ conscious t → Φ t < Φ s
 

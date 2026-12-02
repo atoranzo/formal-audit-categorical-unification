@@ -322,7 +322,7 @@ the anchor (l. 13452). -/
 theorem threshold_refuting_direction {D V U : Type} [LT V] [LT U] [LE U] (Φ : D → V)
     (u : D → U) (cons : D → Prop) (htri : ∀ a b : V, a < b ∨ a = b ∨ b < a)
     (hirrU : ∀ x : U, ¬ x < x) (hleU : ∀ x y : U, x ≤ y → ¬ y < x)
-    (hanchor : ∀ s t : D, cons s → ¬ cons t → u t < u s) :
+    (hanchor : AbsenceAnchor u cons) :
     A9U Φ u → ThresholdLaw Φ cons := by
   intro hA s t hs ht
   obtain ⟨hS, hB⟩ := hA

@@ -32,6 +32,7 @@ or phenomenal premises (l. 12639–12640).
 |---|---|---|
 | `S_c`, `S_q`, `S_u`, `S_τ`, `S_σ` | the five component sufficiencies `d_j(s) = d_j(t) ⟹ e_j(s) = e_j(t)` | l. 1548–1550, 8961–8962, 9418–9423 |
 | `ConditionP` | all five together (hypotheses P) | l. 9418–9423 |
+| `FullInvariantSufficiency` | equal values of the whole input tuple give the same object; implied by P, not equivalent to it | l. 13271, 13302, 1552 |
 | `OrderClause`, `B_lt` | the order clause B_<: `Φ(s) < Φ(t) ⟹ u(s) ≤ u(t)` | l. 8758–8759 |
 | `A9U`, `A9U_of` | A9–U: S_u with B_< | l. 12493 |
 | `A9UNonStrict` | the non-strict implication `Φ(s) ≤ Φ(t) ⟹ u(s) ≤ u(t)` | l. 8761–8763, 12493–12494 |
@@ -42,19 +43,31 @@ or phenomenal premises (l. 12639–12640).
 | `JointAdmissibility`, `JointAdmissibilityBetween`, `CandidateAdmissibility` | the tuples lie in ℰ_adm | l. 4034–4044 |
 | `JointSatisfiability` | one structure satisfies all restrictions at once | l. 4047–4057 |
 | `PreservesIdentities`, `PreservesComposites` | the process equations for identities and composites | l. 9484–9488 |
-| `Admissible`, `LSS`, `OI` | hypotheses of the conditional results, independent of Q and contested; not obligations of Q | l. 11937–11941, 13155–13196 |
-| `TwoValued`, `ThresholdLaw`, `MixedFibre` | the setting and the conclusion of the threshold reduction | l. 13242–13244 |
+| `Admissible`, `LSS`, `OI` | hypotheses of the conditional results, not obligations of Q; LSS and OI are independent of Q and contested | l. 11937–11941, 12581–12582, 13155–13196 |
+| `UnityInputInQualityInput` | `d_u = Φ` is a coordinate of `d_q = (Φ, 𝒞)`: fixed data, not an obligation | l. 548–552, 1544 |
+| `TwoValued`, `ThresholdLaw`, `MixedFibre` | the two-valued degree of the threshold reduction and the notions of its parts | l. 13242–13244, 13248 |
+| `AbsenceAnchor` | every non-conscious realization has a smaller degree than every conscious one; not adopted | l. 13447, 13452 |
 
 The domain D_0 is the type `D`, and every input and component is an arbitrary map. The
-author has not chosen D_0, the grain γ, the instance of Φ_Q, the reading of 𝒞, the types
-of A and R, ∼_Δ or ℰ_adm (l. 12602–12631), and none of them is chosen here.
+author has not taken the decisions of l. 12602–12631, among them D_0, the grain γ, the
+instance of Φ_Q, the reading of 𝒞, the specification of W_GW, the types of A and R, ∼_Δ
+and ℰ_adm. None is taken here, except that S_u and B_< quantify over the whole domain:
+the manuscript's literal reading of one bridge for all bearers (l. 12491–12493), which
+decision (7) leaves to the author (l. 12624).
 
 **Not formalized:**
 - the relations R_op between parallel physical paths, the presented category and the
-  induced functor (l. 9481–9518);
-- the adequacy of the quotient and of the junction;
-- process sufficiency;
-- the conceptual premises UT, B_ψ^pres and N.
+  induced functor (l. 9481–9534);
+- the junction requirement `ker b ⊆ ≈` and process-level sufficiency, which have a
+  precise form but whose maps the manuscript does not supply (l. 9886–9889, 3169–3172,
+  10308–10313);
+- the adequacy of the quotient and of the original junction states and outputs;
+- requirements on how ∼_Δ, ℰ_adm and R_op are chosen, which are not properties of given
+  maps;
+- the joint admissibility of the process images;
+- the nonemptiness of the domain;
+- A14–U, whose content is not available;
+- the conceptual premises UT, B_ψ^pres, N and CP.
 
 ## The results
 

@@ -19,8 +19,7 @@ Parts 3 and 4 are done (sections 3 and 4). Parts 1 and 2 are pending; the script
 
 ## 1. What is audited
 
-The archive at commit `2560988` of the branch `claude/q-statements-audit` holds
-19 Lean files and 381 theorems:
+The branch `claude/q-statements-audit` holds 19 Lean files and 381 theorems:
 - the seven files of `lean/`, core Lean without Mathlib: 102 theorems;
 - the eight modules of `lean-mathlib/` with Mathlib, plus their root file: 257 theorems;
 - the new project `lean-obligations/`, without Mathlib: 22 theorems.
@@ -69,8 +68,98 @@ It scans the code with comments and string literals removed. It found, in all 19
 
 ## 4. Do the theorems say what their names and comments promise?
 
-In progress, 2 December 2026: the reading of the fifteen files of the archive and of
-`lean-obligations/` is under way, and this section will report it.
+**Method.** Three agents read every declaration of the fifteen files of the archive, 493
+in all: 174 in `lean/` and 319 in `lean-mathlib/`. For each one they compared the name,
+the docstring and the file header with the formal statement. They also checked against
+the source of the paper every result that a comment cites; the paper's environments
+share one counter, which they checked against Appendix A and the README. An adversarial
+verifier then rechecked each finding and looked for missed ones. Severities below are
+the verified ones:
+- **minor:** a name or comment that would mislead a reader about what is proved;
+- **nit:** an imprecision.
+
+No finding was rated important.
+
+**Result.**
+- **Statements against the paper.** Every paper result that a Lean comment cites matches
+  its Lean statement within the scope the paper states. The one qualification is
+  `seg_is_Su` (L-01).
+- **Hypotheses.** No theorem has hypotheses that cannot hold together.
+- **Expected outputs.** In all fifteen files they match the `#print axioms` lines in
+  names and order: 196 printed theorems, all with standard axioms or none, as
+  Appendix B says.
+- **Theorems without a `#print axioms` line.** 163 theorems have none (17 in `lean/`, 146
+  in `lean-mathlib/`), so their axioms are not recorded. `audit/audit_lean.py` prints
+  them.
+- **The defects** are names, docstrings and headers that promise more than, or something
+  different from, the statement. They are not corrected here: correcting them would
+  change files of the published version 1.2 and their SHA-256 sums. They are proposals
+  for a later version.
+
+**`lean/`: 5 minor, 10 nits.**
+
+| Id | Where | Finding |
+|---|---|---|
+| L-01 (minor) | `FiltracionCociente.lean` l. 100, `seg_is_Su` | Proved by `Iff.rfl`: its left side is S_u written out. The name and docstring say "SEG is S_u", which is false for the SEG predicate of the same file (l. 106). Theorem 43(c) of the paper discloses the `Iff.rfl`, but Appendices A and B list the theorem as a compiled check |
+| L-02 (minor) | `FiltracionCociente.lean` l. 55, `strong_monoidal_zero` | The docstring names two of its six hypotheses. `hFne` is necessary: on (ℕ, +, 0) with `F 1 = none` every other hypothesis holds and the conclusion fails |
+| L-04 (minor) | `UnificacionCat.lean` l. 152, `blind_spot` | The docstring claims non-isomorphism; the statement compares labelled degree lists, which are not isomorphism invariants |
+| L-06 (minor) | `IntentoSu.lean` l. 22, header | "Countermodels showing each hypothesis is needed": CM3 shows that `hconn` is needed and CM2 that `hS` is; no countermodel covers `hfac` |
+| L-07 (minor) | `ViaFutura.lean` l. 17, header | Calls `equality_on_fibre_steps_collapses`, a one-directional sufficient condition, "the exact frontier", and omits the theorems of Theorem 51 (l. 119–169) |
+| L-03 | `CondicionalQ.lean` l. 17, header | Calls `aligned_cover_iff` "Theorem 15"; per component that also needs `coverage_iff`, and Appendix A labels Theorem 15 a paper proof |
+| L-05 | `UnificacionCat.lean` l. 175, `blanket_vs_broadcast` | The docstring reads as a characterization; the statement is one instance, as Appendix A says |
+| L-08 | `IntentoSu.lean` l. 129, `oi_residual` | The docstring mentions Adm, which is not a hypothesis; the statement is stronger than the comment |
+| L-10 | `GaussConexion.lean` l. 2, header | Claims more connections than the file covers; (iii) and (iv) rest on theorems of other files |
+| L-11 | `PistasUnificacion.lean` l. 12, header | `n4_count` covers n = 4 only, and the theorems for every n ≥ 4 (l. 100–122) are not mentioned; Rob alone does not provide the pair of Proposition 17(i) |
+| L-12 | `CondicionalQ.lean` l. 595, `conditional_discharge_nonvacuous` | Does not record the descent premise `hinv`, so O is witnessed only for a trivial relation |
+| L-14 | `UnificacionCat.lean` l. 84–90, status comments | Out of date: the paper now labels Lemma 29 and Theorem 36 [A][M] |
+| L-V01 | `IntentoSu.lean` l. 152, section heading | "Kernel-checked by decide": one of the eight countermodels uses `decide` |
+| L-V02 | `CondicionalQ.lean` l. 141, `Sq_pointed` | Proves only that the bridge gives S_q, with `hAdm` unused; the half of "exactly" that needs Adm is not stated |
+| L-V03 | `UnificacionCat.lean` l. 13, header | Calls η "a natural transformation between the projections"; it is a map between their codomains |
+
+Two more findings did not survive as defects:
+- **L-09** is informational. With equality as the isomorphism relation, `cm1_OI` and
+  `cm1_Adm` hold for every function; the docstring and the paper describe that model.
+- **L-13** was refuted.
+
+**`lean-mathlib/`: 1 minor, 20 nits.**
+
+| Id | Where | Finding |
+|---|---|---|
+| M2-02 (minor) | `FrontierReal.lean` l. 375, `b_needs_transitivity` | The statement exhibits one reflexive, antisymmetric, non-transitive relation for which (b) fails. Read as "transitivity is necessary", the name contradicts `b_holds_succ3` (l. 532) |
+| M1-01 | `Scaling.lean` l. 218, `JS` | A factor-2 clash between the docstring's notation and the paper's f |
+| M1-02 | `Scaling.lean` l. 626, `Jt_strictMono`; l. 460, `resid_incr` | The docstrings state a range without the convergence premise; on [0, ∞) the claims are false for Lean's `Jt` and `Rt` (`not_monotone_on_Ici`) |
+| M1-03, M1-04 | `Scaling.lean` l. 1464, 1470, `wmin_smul`, `wmin_Acoup` | Cite a "remark" of Proposition 52; the claim is the proposition's last sentence |
+| M1-05 | `ExamplesScaling.lean` l. 61, `A1` | "Spectral radius 2" is stated in a comment and not proved |
+| M1-06 | `Scaling.lean` l. 52, header | Misstates the paper's convention for n ≤ 1 (Remark 30 uses +∞ for n = 1 only) |
+| M1-V01 | `Scaling.lean` l. 846, `Qb_mono` | Called "the finite-difference form of eq:S-identity"; the statement is its consequence Q′ ≻ 0 |
+| M1-V02 | `ExamplesScaling.lean` l. 150, `not_summableAt_A1` | "(0,0) entries ≥ 2": the entry for j = 0 is 1 |
+| M2-01 | `Bridge.lean` l. 78, `Jt_pos_of_connected` | The docstring's range "[0, 1/spr(A))" includes t = 0, where the conclusion is false; the statement assumes t > 0 |
+| M2-03, M2-04 | `LemmaJ.lean` l. 471, `lemmaJ_stationary`; `Bridge.lean` l. 115, `lemmaJ_spr` | Labelled "Lemma J", but they state only its equivalence clause |
+| M2-05 | `LemmaJ.lean` l. 20 and 71, `J` | J = w_min = 0 for n ≤ 1 (an empty infimum) is not mentioned; Remark 30 uses +∞ for n = 1. Every affected theorem assumes n ≥ 2 |
+| M2-06 | `LemmaJ.lean` l. 586, `exists_minimizer` | Quotes as the paper's a sentence the paper does not contain; the statement is faithful and more general |
+| M2-07, M2-08, M2-09 | `Core.lean` l. 138, `exists_whitening`; `FrontierReal.lean` l. 124, 242 | The docstrings describe a witness that the statement does not specify |
+| M2-10 | `FrontierReal.lean` l. 328, `empty_domain_convention` | Stated only for D = Empty and K = Unit |
+| M2-11 | `FrontierReal.lean` l. 342, `mono_pos` | "Nonempty paths": the statement covers every chain, including the empty one |
+| M2-12 | `FrontierReal.lean` l. 510, `succ3` | The docstring's "b = a + 1" reads with wrap-around in `Fin 3`; the definition has none |
+| M2-V01 | `ExamplesLemmaJ.lean` l. 97, an example | The docstring claims both bounds; only the lower one is stated |
+
+**`lean-obligations/`, new on this branch.** Two agents reviewed the two files, and the
+changes they found necessary are made:
+- **`Statements.lean`.** 18 findings, checked by a verifier: 14 confirmed and 4 in part.
+  They covered faithfulness to the manuscript, coverage, citations and wording. None
+  concerned compilation. As a result:
+  - three statements were added: full-invariant sufficiency, the absence anchor, and
+    `d_u` as a coordinate of `d_q`;
+  - the list of what is not formalized was completed;
+  - several docstrings were corrected.
+- **`Results.lean`.** 19 findings: 6 minor, 13 nits.
+  - **Compilation.** Two constructs had no precedent among the files of the archive that
+    compile with Lean 4.24.0: `Quot.inductionOn` and `xor`. The reviewer judged a failure
+    unlikely, but both were replaced.
+  - **Other changes.** Several cross-references were reworded, three citations corrected,
+    and one countermodel made non-vacuous.
+  - **Additions.** Two results of the manuscript proved there on paper only were added:
+    `threshold_refuting_direction` and `threshold_converse_fails`.
 
 ## 5. Lean files of the author outside the archive
 
