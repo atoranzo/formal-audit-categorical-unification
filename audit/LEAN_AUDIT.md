@@ -70,7 +70,14 @@ out.
   - Mathlib v4.24.0, as pinned by `lean-mathlib/lake-manifest.json`.
 
 This run is of the files as they were before the corrections of version 1.3 (section 5),
-which change comments and two theorem names. The check of version 1.3 repeats it.
+which change comments and two theorem names. The author repeated it the same day, from 12:17
+to 12:25 UTC, on the candidate of version 1.3 (commit `90d60bf`), with the same versions:
+- `sha256sum -c SHA256SUMS` passed;
+- the three checks of the archive passed;
+- all 381 theorems compiled, with the same axioms as in the table below;
+- there was no error and no warning, and the worktree was clean.
+
+The Lean files of version 1.3 are those of that commit.
 
 The first compilation of `lean-obligations`, earlier the same day, failed in one theorem,
 `conditionO_iff_objectDescent`: Lean could not infer the motive of a quotient induction.
