@@ -3,9 +3,9 @@
 **Status, 2 December 2026.** An AI assistant (Claude Code) wrote this report at the
 author's request; the author has not yet reviewed it. Separate agents of the same
 assistant did the reading and verified it, so their agreement is not an independent
-validation. **Nothing was compiled for this report**, because no Lean toolchain could be
-installed where it was written. Section 2 says how to compile everything with Lean
-4.24.0 and what the compilation adds.
+validation. The assistant could not install a Lean toolchain where it worked. The
+author therefore ran the compilation on his own machine with Lean 4.24.0, using the
+script of section 2, and section 3 reports it.
 
 The audit has four parts, as the author asked:
 1. compile every file from its sources with the pinned version, Lean 4.24.0;
@@ -14,8 +14,8 @@ The audit has four parts, as the author asked:
    than it seems;
 4. check that each theorem says what its name and its comment promise.
 
-Parts 3 and 4 are done (sections 3 and 4). Parts 1 and 2 are pending; the script
-`audit/audit_lean.py` does them (section 2).
+All four are done: parts 1 and 2 in section 3, part 3 in section 4 and part 4 in
+section 5. The script `audit/audit_lean.py` reproduces parts 1 to 3 (section 2).
 
 ## 1. What is audited
 
@@ -24,7 +24,7 @@ The branch `claude/q-statements-audit` holds 19 Lean files and 381 theorems:
 - the eight modules of `lean-mathlib/` with Mathlib, plus their root file: 257 theorems;
 - the new project `lean-obligations/`, without Mathlib: 22 theorems.
 
-Section 5 covers Lean files of the author outside the archive.
+Section 6 covers Lean files of the author outside the archive.
 
 ## 2. How to compile and print every axiom
 
@@ -53,10 +53,48 @@ directory, and Lake writes its build outputs to `.lake/`, which git ignores. Its
 The Mathlib step downloads Mathlib and its cache, about 1 GB. `--skip-mathlib` leaves it
 out.
 
-## 3. Static scan
+## 3. Compilation and axioms
 
-`python3 audit/audit_lean.py --no-compile` ran on 2 December 2026 at commit `2560988`.
-It scans the code with comments and string literals removed. It found, in all 19 files:
+**The run.**
+- **When and where.** `python3 audit/audit_lean.py` ran on 2 December 2026, from 11:19
+  to 11:25 UTC, on the author's machine (Linux under WSL).
+- **What was compiled.** Commit `780b6b1` of this branch. The SHA-256 of every audited
+  file matches that commit.
+- **The worktree.** The script reported it as not clean. Lake writes
+  `lean-obligations/lake-manifest.json`, which is not in the repository, and that is
+  the likely cause.
+- **Versions.**
+  - Lean 4.24.0, commit `797c613eb9b6d4ec95db23e3e00af9ac6657f24b`, in all three
+    projects;
+  - Lake 5.0.0;
+  - Mathlib v4.24.0, as pinned by `lean-mathlib/lake-manifest.json`.
+
+The first compilation of `lean-obligations`, earlier the same day, failed in one theorem,
+`conditionO_iff_objectDescent`: Lean could not infer the motive of a quotient induction.
+Commit `780b6b1` corrected it.
+
+**The archive's own checks.**
+- **`lean/verify_lean.sh`:** all seven files, exit 0, axioms as expected.
+- **`lean-mathlib/verify_mathlib.sh`:** all eight modules, exit 0, axioms as expected.
+- **`lean-obligations/verify_obligations.sh`:** both files exit 0. Their outputs are
+  now in `lean-obligations/expected/`.
+
+**The axioms of every theorem.** All 381 theorems compiled, and the axioms of each one
+were printed. None depends on an axiom other than `propext`, `Classical.choice` and
+`Quot.sound`, so none depends on `sorryAx`. The runs produced no error and no warning.
+
+| Target | Theorems | No axiom | `propext`, `Classical.choice`, `Quot.sound` | Other subsets of the three |
+|---|---|---|---|---|
+| `lean/` (7 files) | 102 | 58 | 23 | 21 (`propext` 16; `propext`, `Quot.sound` 3; `Quot.sound` 2) |
+| `lean-mathlib/` (8 modules) | 257 | 14 | 238 | 5 (`propext`, `Quot.sound` 3; `propext` 2) |
+| `lean-obligations/` (2 files) | 22 | 14 | 7 | 1 (`Quot.sound`) |
+| **Total** | **381** | **86** | **268** | **27** |
+
+## 4. Static scan
+
+`python3 audit/audit_lean.py --no-compile` ran on 2 December 2026 at commit `2560988`,
+and the full run repeated the scan at commit `780b6b1`. It scans the code with comments
+and string literals removed. It found, in all 19 files:
 - no `sorry`, `admit` or `native_decide`;
 - no `axiom` or `opaque` declaration;
 - no `unsafe`, `implemented_by` or `@[extern]`;
@@ -66,7 +104,7 @@ It scans the code with comments and string literals removed. It found, in all 19
 
 `Statements.lean` declares no theorem, lemma, example or instance.
 
-## 4. Do the theorems say what their names and comments promise?
+## 5. Do the theorems say what their names and comments promise?
 
 **Method.** Three agents read every declaration of the fifteen files of the archive, 493
 in all: 174 in `lean/` and 319 in `lean-mathlib/`. For each one they compared the name,
@@ -155,21 +193,24 @@ changes they found necessary are made:
 - **`Results.lean`.** 19 findings: 6 minor, 13 nits.
   - **Compilation.** Two constructs had no precedent among the files of the archive that
     compile with Lean 4.24.0: `Quot.inductionOn` and `xor`. The reviewer judged a failure
-    unlikely, but both were replaced.
+    unlikely, but both were replaced. The replacement of the first failed at the first
+    compilation, and the motive is now passed explicitly to `@Quot.ind` (section 3).
   - **Other changes.** Several cross-references were reworded, three citations corrected,
     and one countermodel made non-vacuous.
   - **Additions.** Two results of the manuscript proved there on paper only were added:
     `threshold_refuting_direction` and `threshold_converse_fails`.
 
-## 5. Lean files of the author outside the archive
+## 6. Lean files of the author outside the archive
 
-These files are not in the archive, and nothing in this section was compiled for this
-report. Each was read in full against the manuscript of Q v5.2.5.
+These files are not in the archive. Each was read in full against the manuscript of Q
+v5.2.5. The run of section 3 also compiled them, with Lean 4.24.0, as extra files
+recorded by name and SHA-256 only.
 
 **`ReduccionQ.lean`.** 130 lines, SHA-256 `92191735…9a68`. It is the file of the
 author's local commit `c282913` ("v1.3: binary reduction of A9-U to TL"), which is not
 on GitHub. The author compiled it with Lean 4.36.0: exit code 0, no `sorry`, only
-standard axioms. Its header names Lean 4.24.0.
+standard axioms. Its header names Lean 4.24.0, and it also compiles with Lean 4.24.0
+(section 3): exit 0, and its four theorems use standard axioms only.
 - **`A9U_iff_Su_and_B`.** Correct: the non-strict implication is S ∧ B, as the
   manuscript says (l. 8761–8763). There the name `A9U` denotes the non-strict form.
 - **`A9U_iff_TL_binary`.** Correct, but only part (iii) of Theorem `thm:v400-threshold`,
@@ -189,7 +230,8 @@ standard axioms. Its header names Lean 4.24.0.
 
 **`QBridge.lean`.** 247 lines, SHA-256 `0f902d8f…1d2`. It was written for preprint v3.8
 of Q. The author's log says it compiled on 22 October 2026 with Lean 4.35.0: exit code 0,
-no `sorry`, standard axioms or none.
+no `sorry`, standard axioms or none. It also compiles with Lean 4.24.0 (section 3): exit
+0, and of its 15 theorems 10 use no axiom and 5 use standard axioms.
 - **`factors_iff_fiberConstant`** and **`no_entailment_if_insensitive`.** Correct.
   `Results.lean` restates both.
 - **`bridge_independent`.** Correct for its four-state model. The comment calls its three
@@ -204,8 +246,14 @@ no `sorry`, standard axioms or none.
   a comment is that of v3.8; in v5.2.5 the bound is η + L·δ_Φ.
 - **Scope.** The file formalizes S_u, not B, which in v5.2.5 is part of A9–U.
 
-**`QBridgePhysicalRoutes.lean`.** 446 lines, SHA-256 `3a5858bf…`. It imports Mathlib, and
-its own header says it was not compiled. Nothing since says it was.
+**`QBridgePhysicalRoutes.lean`.** 446 lines, SHA-256 `3a5858bf…a97c`. It imports
+Mathlib, and its own header says it was not compiled. **It does not compile with Lean
+4.24.0 and Mathlib v4.24.0** (section 3). There are 27 errors:
+- universe constraints that cannot be solved, in the categorical part (l. 209–240);
+- instances that cannot be synthesized and unknown identifiers (l. 240–305);
+- induction alternatives with the wrong number of variables (l. 337 and 346).
+
+Lines 1–208, which contain the kernel of version 3.9.1, raise no error.
 - The mathematics read is correct, and agrees with the manuscript (l. 8761–8763; the
   reversal of Proposition `prop:v391-reversal`, l. 1651).
 - The physical routes are conditional. That the chains cover the fibres
@@ -230,7 +278,7 @@ claimed" (l. 12637–12667): `ContenidoSc.lean`, `CorreccionesSc.lean`,
 `VerifObjetosCore.lean`, `VerifTolAdmisible.lean`, `UnidadObligacion.lean` and
 `VerifUnidad.lean`. None of them was available for this audit, and none is audited here.
 
-## 6. What this audit does not establish
+## 7. What this audit does not establish
 
 A compilation checks that each proof proves its statement. Section 4 checks that each
 statement is what its name and comment say. Neither checks that a premise holds: Lean

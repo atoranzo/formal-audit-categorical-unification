@@ -1,0 +1,23 @@
+'QObligations.sufficient_iff_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QObligations.factor_unique_on_image' does not depend on any axioms
+'QObligations.A9U_iff_nonStrict' does not depend on any axioms
+'QObligations.A9U_of_iff_nonStrict' does not depend on any axioms
+'QObligations.threshold_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QObligations.threshold_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QObligations.threshold_iii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QObligations.threshold_iv' does not depend on any axioms
+'QObligations.threshold_iv_attained' does not depend on any axioms
+'QObligations.binary_reduction_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QObligations.threshold_refuting_direction' does not depend on any axioms
+'QObligations.threshold_converse_fails' does not depend on any axioms
+'QObligations.respects_eqv' does not depend on any axioms
+'QObligations.coverage_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QObligations.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QObligations.no_entailment_if_insensitive' does not depend on any axioms
+'QObligations.bridge_independent_of_three_premises' does not depend on any axioms
+'QObligations.adm_and_oi_do_not_give_Su' does not depend on any axioms
+'QObligations.conditionO_of_P_F' does not depend on any axioms
+'QObligations.conditionO_iff_objectDescent' depends on axioms: [Quot.sound]
+'QObligations.jointAdmissibility_of_assignment' does not depend on any axioms
+'QObligations.separate_nonemptiness_insufficient' does not depend on any axioms
+exit 0

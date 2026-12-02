@@ -1,10 +1,16 @@
 # lean-obligations: the open obligations of original Q as named Lean statements
 
-**Status, 2 December 2026.** Written by an AI assistant (Claude Code) at the author's
-request. The author has not yet reviewed it, and it has **not yet been compiled**,
-because no Lean toolchain could be installed where it was written. Until it is compiled,
-nothing below is machine-checked. Version 1.2 of the archive does not include this
-directory, and its labels [L] and [M] do not cover it.
+**Status.** Written on 2 December 2026 by an AI assistant (Claude Code) at the
+author's request; the author has not yet reviewed it.
+- **Compilation.** The same day both files compiled with Lean 4.24.0 on the author's
+  machine, with no error and no warning.
+- **Axioms.** Of the 22 theorems, 14 use no axiom, 7 use `propext`, `Classical.choice`
+  and `Quot.sound`, and one uses `Quot.sound` only.
+- **Expected outputs.** They are recorded in `expected/`.
+- **Scope.** Version 1.2 of the archive does not include this directory, and its labels
+  [L] and [M] do not cover it.
+
+`../audit/LEAN_AUDIT.md` reports the compilation.
 
 ## What it is
 
@@ -109,8 +115,8 @@ runs three checks:
 - it runs `lake build`;
 - it compares the output of each file with `expected/`.
 
-The expected outputs are recorded after the first compilation. Until then the script
-ends with exit code 2 and the message that no expected output is recorded yet.
+The expected outputs in `expected/` are those of the first compilation with Lean 4.24.0,
+on 2 December 2026. If they are missing, the script ends with exit code 2 and says so.
 
 `python3 ../audit/audit_lean.py` runs this check together with the checks of the rest
 of the archive, and prints the axioms of every theorem.

@@ -4,8 +4,9 @@ import QObligations.Statements
 # Results.lean — what is proved about the statements of `Statements.lean`, with every
 # premise in the statement
 
-Status, 2 December 2026: written by an AI assistant (Claude Code) at the author's
-request; not yet reviewed by the author and not yet compiled.
+Status: written on 2 December 2026 by an AI assistant (Claude Code) at the author's
+request, and not yet reviewed by the author. Compiled the same day with Lean 4.24.0 on
+the author's machine (`audit/LEAN_AUDIT.md` of this archive).
 
 Lean 4 core (4.24.0), no Mathlib. Every theorem here is a logical consequence of the
 premises written in its statement. No physical or phenomenal premise is justified here,

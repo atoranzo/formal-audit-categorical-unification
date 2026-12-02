@@ -2,15 +2,15 @@
 # Statements.lean — the open obligations of original Q, version 5.2.5, as named
 # propositions
 
-Status, 2 December 2026: written by an AI assistant (Claude Code) at the author's
-request; not yet reviewed by the author and not yet compiled.
+Status: written on 2 December 2026 by an AI assistant (Claude Code) at the author's
+request, and not yet reviewed by the author. Compiled the same day with Lean 4.24.0 on
+the author's machine (`audit/LEAN_AUDIT.md` of this archive).
 
 Lean 4 core (4.24.0), no Mathlib. This file contains definitions only: every
 obligation is a `def` whose value is a `Prop`. Nothing here is proved, assumed or
 adopted; the file declares no `theorem`, `lemma`, `example`, `instance` or `axiom` and
 leaves no proof open. Writing a statement down says nothing about whether it holds.
-Results about these statements, with their premises, are in `Results.lean`; their
-proofs are written but, like this file, not yet compiled.
+Results about these statements, with their premises, are in `Results.lean`.
 
 Source: the manuscript of Q, version 5.2.5, `Q_preprint_v5_2_5.tex`, SHA-256
 a622f56a05fb8badd3af241536ee7563dafcde88d37be934f52a9e1c988ddddf; "l. N" below is a
