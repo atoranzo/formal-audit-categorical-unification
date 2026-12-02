@@ -77,7 +77,9 @@ Commit `780b6b1` corrected it.
 - **`lean/verify_lean.sh`:** all seven files, exit 0, axioms as expected.
 - **`lean-mathlib/verify_mathlib.sh`:** all eight modules, exit 0, axioms as expected.
 - **`lean-obligations/verify_obligations.sh`:** both files exit 0. Their outputs are
-  now in `lean-obligations/expected/`.
+  now in `lean-obligations/expected/`. Only comments of the two files changed afterwards,
+  in commit `a1f8302`. The author ran the script again on that commit the same day:
+  both files exit 0, with the output as expected.
 
 **The axioms of every theorem.** All 381 theorems compiled, and the axioms of each one
 were printed. None depends on an axiom other than `propext`, `Classical.choice` and
