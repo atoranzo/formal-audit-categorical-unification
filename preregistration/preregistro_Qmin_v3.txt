@@ -1,0 +1,50 @@
+PREREGISTRO Q_min (v3, 2026-12-11) - redactado antes de leer ninguna senal EEG ni calcular ningun J
+
+0. HISTORIA Y DIVULGACION
+v2 se redacto sin abrir datos. Despues se inspeccionaron SOLO metadatos: datainfo.mat (aciertos, propofol, tiempos de reaccion)
+y las cabeceras y la geometria de canales de los .set. No se ha leido ninguna serie (.fdt) ni se ha calculado J, d_eff ni ningun
+estadistico de senal. v3 corrige v2 con lo aprendido de esos metadatos:
+ (a) la regla de decision (v2 podia dar NO FALSADO sin poner a prueba la regla);
+ (b) los ejes de coordenadas (EEGLAB: X anterior, Y izquierda; v2 los tenia al reves);
+ (c) el numero de muestras por condicion.
+
+1. DATOS
+Chennu et al. 2016, Cambridge Data Repository (handle 1810/252736), archivo sedation-restingstate.zip.
+80 archivos (20 participantes x 4 niveles), 91 canales, 250 Hz, epocas de 2500 muestras (10 s), 25 a 43 epocas por archivo.
+Mismo conjunto de 91 etiquetas y coordenadas identicas en los 80 archivos, con distinto orden de canales: se reordena por etiqueta.
+Participante = bloque de 4 filas consecutivas de datainfo con niveles 1,2,3,4 (20 bloques verificados).
+
+2. ARISTAS INFORMATIVAS (fijadas solo con la columna de aciertos, p de Fisher unilateral < 0.01/60)
+Participante (indice 1..20 por orden de bloque) y arista (nivel origen->nivel destino):
+ 2: 2->3, 1->3 | 4: 2->3, 1->3 | 5: 1->2, 1->3 | 6: 2->3, 1->3 | 8: 1->2, 1->3 | 10: 2->3, 1->3 | 17: 1->3
+Total 13 aristas en 7 participantes. El analisis primario abre SOLO las senales de esos 7 participantes y de los niveles que
+intervienen. Ninguna otra arista ni participante forma parte del veredicto.
+
+3. SERIES
+Regiones por archivo, solo con coordenadas: excluir canales con |Y| <= 0.1 x max|Y| (linea media; en este montaje 9 canales:
+E6, Fz, E15, E16, E55, Pz, E72, Oz, Cz); hemisferio por signo de Y (izquierdo Y>0); dentro de cada hemisferio, terciles de X
+(posterior, central, anterior); n = 6 series = promedio de canales de cada region (14/13/14 por hemisferio).
+Remuestreo 250 -> 25 Hz con scipy.signal.decimate (q=10, FIR, fase cero) aplicado por epoca; se descartan 2 muestras en cada extremo
+(246 muestras por epoca). VAR(1) ajustado dentro de cada epoca, sin pares que crucen limites. Muestras por condicion: entre
+6150 y 10578. Si la covarianza de las 6 series tiene numero de condicion > 1e8, el estado es inviable.
+
+4. DESCRIPTOR Y CERTIFICADO
+J gaussiano exacto: minimo sobre las 31 biparticiones de n=6 y sobre B, a partir del VAR(1) de cada condicion.
+Certificado M: autocorrelacion residual de lag 1 (estadistico matricial N*sum(M^2)); umbral = percentil 95 de 200 replicas de un
+VAR(1) simulado con la misma ley de lag 1, el mismo numero de epocas y la misma segmentacion. Un estado que falla M no es testable.
+
+5. MARGEN
+epsilon = 0.005 nats, derivado de simulacion sin datos reales (sd de J estimado 0.0035 a T=2000, 0.0019 a T=6000; 2*sqrt(2)*sd).
+Para las condiciones con pocas epocas (6150 muestras) la regla da ~0.0053; se mantiene 0.005.
+
+6. REGLA DE DECISION
+Una arista informativa es TESTABLE si sus dos estados pasan M. Sobre aristas testables:
+ FALSADO: en alguna, J(destino) > J(origen) + epsilon.
+ NO FALSADO: al menos 5 aristas testables y ninguna con J(destino) > J(origen) + epsilon.
+ NO CONCLUYENTE: menos de 5 aristas testables y ninguna falsada. NO se interpreta como apoyo a Q.
+El resto de aristas y participantes puede analizarse despues solo de forma descriptiva y exploratoria.
+
+7. EJECUCION
+Una sola ejecucion de analysis_qmin.py, semilla 20261211, sin ajustes. Cualquier desviacion se registra como exploratoria.
+Si el remuestreo o la segmentacion hacen inviable el VAR(1), se declara no realizable y no se prueba otra frecuencia con estos datos.
+Alcance: el resultado, sea cual sea, es un resultado sobre esta instancia del protocolo. No demuestra Q.
