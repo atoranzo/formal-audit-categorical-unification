@@ -350,4 +350,86 @@ theorem F_min_not_integrated (prior lik : A × B → ℝ) (pa la : A → ℝ) (p
 
 end Integration
 
+
+/-! ## Correlacion total de n bloques (caso discreto) -/
+section TotalCorrelation
+
+set_option linter.unusedSectionVars false
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+variable {X : ι → Type*} [∀ i, Fintype (X i)] [∀ i, DecidableEq (X i)] [∀ i, Nonempty (X i)]
+
+/-- Marginal del bloque i. -/
+noncomputable def marg (q : (∀ j, X j) → ℝ) (i : ι) (x : X i) : ℝ :=
+  ∑ y : (∀ j, X j), if y i = x then q y else 0
+
+/-- Producto de marginales. -/
+noncomputable def prodN (q : (∀ j, X j) → ℝ) : (∀ j, X j) → ℝ :=
+  fun y => ∏ i, marg q i (y i)
+
+/-- Correlacion total: TC(q) = KL(q || producto de marginales). -/
+noncomputable def TC (q : (∀ j, X j) → ℝ) : ℝ := KL q (prodN q)
+
+theorem marg_pos (q : (∀ j, X j) → ℝ) (hq : ∀ y, 0 < q y) (i : ι) (x : X i) :
+    0 < marg q i x := by
+  unfold marg
+  set y0 : ∀ j, X j := Function.update (fun j => Classical.arbitrary (X j)) i x with hy0def
+  have hy0 : y0 i = x := by simp [hy0def]
+  apply Finset.sum_pos'
+  · intro y _
+    by_cases h : y i = x <;> simp [h, (hq y).le]
+  · exact ⟨y0, Finset.mem_univ _, by rw [if_pos hy0]; exact hq y0⟩
+
+theorem marg_sum (q : (∀ j, X j) → ℝ) (hq1 : ∑ y, q y = 1) (i : ι) :
+    ∑ x, marg q i x = 1 := by
+  unfold marg
+  rw [Finset.sum_comm]
+  have : ∀ y : (∀ j, X j), (∑ x : X i, if y i = x then q y else 0) = q y := by
+    intro y; simp
+  simp only [this]
+  exact hq1
+
+theorem prodN_pos (q : (∀ j, X j) → ℝ) (hq : ∀ y, 0 < q y) :
+    ∀ y, 0 < prodN q y :=
+  fun y => Finset.prod_pos (fun i _ => marg_pos q hq i (y i))
+
+theorem prodN_sum (q : (∀ j, X j) → ℝ) (hq1 : ∑ y, q y = 1) :
+    ∑ y, prodN q y = 1 := by
+  have h := Finset.prod_univ_sum (fun i => (Finset.univ : Finset (X i)))
+    (fun i x => marg q i x)
+  rw [Fintype.piFinset_univ] at h
+  unfold prodN
+  rw [← h]
+  simp [marg_sum q hq1]
+
+theorem TC_nonneg (q : (∀ j, X j) → ℝ) (hq : ∀ y, 0 < q y) (hq1 : ∑ y, q y = 1) :
+    0 ≤ TC q :=
+  KL_nonneg q (prodN q) hq (prodN_pos q hq) hq1 (prodN_sum q hq1)
+
+/-- TC = 0  <->  q es producto de sus marginales (todos los bloques independientes). -/
+theorem TC_eq_zero_iff (q : (∀ j, X j) → ℝ) (hq : ∀ y, 0 < q y) (hq1 : ∑ y, q y = 1) :
+    TC q = 0 ↔ q = prodN q := by
+  constructor
+  · intro h
+    exact eq_of_KL_eq_zero q (prodN q) hq (prodN_pos q hq) hq1 (prodN_sum q hq1) h
+  · intro h
+    unfold TC
+    calc KL q (prodN q) = KL q q := by rw [← h]
+      _ = 0 := KL_self q hq
+
+/-- Puente B1 sobre TC (HIPOTESIS: u = h(TC), h monotona). -/
+structure BridgeB1TC (X : ι → Type*) [∀ i, Fintype (X i)] [∀ i, DecidableEq (X i)]
+    [∀ i, Nonempty (X i)] where
+  u      : ((∀ j, X j) → ℝ) → ℝ
+  h      : ℝ → ℝ
+  hMono  : Monotone h
+  u_eq   : ∀ q, u q = h (TC q)
+
+theorem B1TC_lower_bound (br : BridgeB1TC X) (q : (∀ j, X j) → ℝ)
+    (hq : ∀ y, 0 < q y) (hq1 : ∑ y, q y = 1) : br.h 0 ≤ br.u q := by
+  rw [br.u_eq]
+  exact br.hMono (TC_nonneg q hq hq1)
+
+end TotalCorrelation
+
 end QFEP
