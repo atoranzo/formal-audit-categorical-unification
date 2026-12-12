@@ -1,0 +1,8 @@
+calibracion pmax=4: 0.000 certificadas de 52
+calibracion pmax=8: 0.000 certificadas de 52
+calibracion pmax=12: 0.000 certificadas de 52
+NO REALIZABLE: ningun pmax de (4, 8, 12) certifica >= 0.5 de la calibracion. No se abren senales informativas.
+
+real	21m5.375s
+user	155m4.301s
+sys	0m7.396s
