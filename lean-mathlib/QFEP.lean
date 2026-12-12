@@ -271,6 +271,83 @@ theorem B1_factorized (br : BridgeB1MI A B) (q : A × B → ℝ)
     br.u q = br.h 0 := by
   rw [br.u_eq, (MI_eq_zero_iff q hq hq1).mpr hfac]
 
+
+/-! ## Contraejemplo: F minima con integracion nula -/
+
+/-- Si q factoriza como f(a)·g(b) con f, g normalizadas, entonces q = prodDist q (I = 0). -/
+theorem factorized_prod (f : A → ℝ) (g : B → ℝ)
+    (hf1 : ∑ a, f a = 1) (hg1 : ∑ b, g b = 1)
+    (q : A × B → ℝ) (hfg : ∀ x, q x = f x.1 * g x.2) : q = prodDist q := by
+  funext x
+  obtain ⟨a, b⟩ := x
+  have hA : marginalA q a = f a := by
+    unfold marginalA
+    simp only [hfg]
+    rw [← Finset.mul_sum, hg1, mul_one]
+  have hB : marginalB q b = g b := by
+    unfold marginalB
+    simp only [hfg]
+    rw [← Finset.sum_mul, hf1, one_mul]
+  simp only [prodDist, hA, hB]
+  exact hfg (a, b)
+
+/-- Z factoriza si prior y lik factorizan. -/
+theorem Z_factorizes (prior lik : A × B → ℝ) (pa la : A → ℝ) (pb lb : B → ℝ)
+    (hprior : ∀ x, prior x = pa x.1 * pb x.2) (hlik : ∀ x, lik x = la x.1 * lb x.2) :
+    Z prior lik = (∑ a, pa a * la a) * ∑ b, pb b * lb b := by
+  unfold Z
+  rw [Fintype.sum_prod_type]
+  calc ∑ a, ∑ b, prior (a, b) * lik (a, b)
+      = ∑ a, (pa a * la a) * ∑ b, pb b * lb b := by
+        apply Finset.sum_congr rfl
+        intro a _
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro b _
+        simp only [hprior, hlik]
+        ring
+    _ = (∑ a, pa a * la a) * ∑ b, pb b * lb b := by rw [Finset.sum_mul]
+
+/-- La posterior factoriza si prior y lik factorizan. -/
+theorem post_factorizes (prior lik : A × B → ℝ) (pa la : A → ℝ) (pb lb : B → ℝ)
+    (hprior : ∀ x, prior x = pa x.1 * pb x.2) (hlik : ∀ x, lik x = la x.1 * lb x.2) :
+    ∀ x, post prior lik x
+      = (pa x.1 * la x.1 / ∑ a, pa a * la a) * (pb x.2 * lb x.2 / ∑ b, pb b * lb b) := by
+  rintro ⟨a, b⟩
+  unfold post
+  rw [Z_factorizes prior lik pa la pb lb hprior hlik, hprior, hlik, div_mul_div_comm]
+  congr 1
+  ring
+
+/-- CONTRAEJEMPLO: con prior y verosimilitud factorizadas, q = posterior alcanza el
+    minimo F = -log Z y, a la vez, I = 0. F minima NO implica integracion. -/
+theorem F_min_not_integrated (prior lik : A × B → ℝ) (pa la : A → ℝ) (pb lb : B → ℝ)
+    (hpa : ∀ a, 0 < pa a) (hla : ∀ a, 0 < la a)
+    (hpb : ∀ b, 0 < pb b) (hlb : ∀ b, 0 < lb b)
+    (hprior : ∀ x, prior x = pa x.1 * pb x.2) (hlik : ∀ x, lik x = la x.1 * lb x.2) :
+    F (post prior lik) prior lik = -Real.log (Z prior lik) ∧ MI (post prior lik) = 0 := by
+  have hpr : ∀ x, 0 < prior x := fun x => by
+    rw [hprior]; exact mul_pos (hpa _) (hpb _)
+  have hli : ∀ x, 0 < lik x := fun x => by
+    rw [hlik]; exact mul_pos (hla _) (hlb _)
+  have hZ : 0 < Z prior lik :=
+    Finset.sum_pos (fun x _ => mul_pos (hpr x) (hli x)) Finset.univ_nonempty
+  have hpo : ∀ x, 0 < post prior lik x :=
+    fun x => div_pos (mul_pos (hpr x) (hli x)) hZ
+  have hps := post_sum prior lik hZ
+  have hZA : 0 < ∑ a, pa a * la a :=
+    Finset.sum_pos (fun a _ => mul_pos (hpa a) (hla a)) Finset.univ_nonempty
+  have hZB : 0 < ∑ b, pb b * lb b :=
+    Finset.sum_pos (fun b _ => mul_pos (hpb b) (hlb b)) Finset.univ_nonempty
+  have hf1 : ∑ a, (pa a * la a / ∑ a', pa a' * la a') = 1 := by
+    rw [← Finset.sum_div]; exact div_self (ne_of_gt hZA)
+  have hg1 : ∑ b, (pb b * lb b / ∑ b', pb b' * lb b') = 1 := by
+    rw [← Finset.sum_div]; exact div_self (ne_of_gt hZB)
+  constructor
+  · exact (F_eq_surprisal_iff (post prior lik) prior lik hpo hpr hli hZ hps).mpr rfl
+  · exact (MI_eq_zero_iff _ hpo hps).mpr
+      (factorized_prod _ _ hf1 hg1 _ (post_factorizes prior lik pa la pb lb hprior hlik))
+
 end Integration
 
 end QFEP
