@@ -182,4 +182,95 @@ theorem F_eq_surprisal_iff (q prior lik : Ψ → ℝ)
       rw [h]; exact KL_self _ hpo
     linarith
 
+
+/-! ## Integracion: informacion mutua bipartita I(q) = KL(q || qA ⊗ qB) -/
+section Integration
+set_option linter.unusedSectionVars false
+
+variable {A B : Type*} [Fintype A] [Fintype B] [Nonempty A] [Nonempty B]
+
+noncomputable def marginalA (q : A × B → ℝ) (a : A) : ℝ := ∑ b, q (a, b)
+noncomputable def marginalB (q : A × B → ℝ) (b : B) : ℝ := ∑ a, q (a, b)
+noncomputable def prodDist (q : A × B → ℝ) : A × B → ℝ :=
+  fun x => marginalA q x.1 * marginalB q x.2
+
+/-- Medida de integracion (candidato, caso bipartito). -/
+noncomputable def MI (q : A × B → ℝ) : ℝ := KL q (prodDist q)
+
+theorem marginalA_pos (q : A × B → ℝ) (hq : ∀ x, 0 < q x) (a : A) :
+    0 < marginalA q a :=
+  Finset.sum_pos (fun b _ => hq (a, b)) Finset.univ_nonempty
+
+theorem marginalB_pos (q : A × B → ℝ) (hq : ∀ x, 0 < q x) (b : B) :
+    0 < marginalB q b :=
+  Finset.sum_pos (fun a _ => hq (a, b)) Finset.univ_nonempty
+
+theorem prodDist_pos (q : A × B → ℝ) (hq : ∀ x, 0 < q x) :
+    ∀ x, 0 < prodDist q x :=
+  fun x => mul_pos (marginalA_pos q hq x.1) (marginalB_pos q hq x.2)
+
+theorem marginalA_sum (q : A × B → ℝ) (hq1 : ∑ x, q x = 1) :
+    ∑ a, marginalA q a = 1 := by
+  unfold marginalA
+  rw [← Fintype.sum_prod_type (f := fun x : A × B => q x)]
+  exact hq1
+
+theorem marginalB_sum (q : A × B → ℝ) (hq1 : ∑ x, q x = 1) :
+    ∑ b, marginalB q b = 1 := by
+  unfold marginalB
+  rw [← Fintype.sum_prod_type_right (f := fun x : A × B => q x)]
+  exact hq1
+
+theorem prodDist_sum (q : A × B → ℝ) (hq1 : ∑ x, q x = 1) :
+    ∑ x, prodDist q x = 1 := by
+  unfold prodDist
+  rw [Fintype.sum_prod_type]
+  have hA := marginalA_sum q hq1
+  have hB := marginalB_sum q hq1
+  calc ∑ a, ∑ b, marginalA q (a, b).1 * marginalB q (a, b).2
+      = ∑ a, marginalA q a * ∑ b, marginalB q b := by
+        apply Finset.sum_congr rfl
+        intro a _
+        rw [Finset.mul_sum]
+    _ = (∑ a, marginalA q a) * ∑ b, marginalB q b := by rw [Finset.sum_mul]
+    _ = 1 := by rw [hA, hB, one_mul]
+
+/-- I(q) >= 0. -/
+theorem MI_nonneg (q : A × B → ℝ) (hq : ∀ x, 0 < q x) (hq1 : ∑ x, q x = 1) :
+    0 ≤ MI q :=
+  KL_nonneg q (prodDist q) hq (prodDist_pos q hq) hq1 (prodDist_sum q hq1)
+
+/-- I(q) = 0  <->  q factoriza como producto de marginales. -/
+theorem MI_eq_zero_iff (q : A × B → ℝ) (hq : ∀ x, 0 < q x) (hq1 : ∑ x, q x = 1) :
+    MI q = 0 ↔ q = prodDist q := by
+  constructor
+  · intro h
+    exact eq_of_KL_eq_zero q (prodDist q) hq (prodDist_pos q hq) hq1
+      (prodDist_sum q hq1) h
+  · intro h
+    unfold MI
+    calc KL q (prodDist q) = KL q q := by rw [← h]
+      _ = 0 := KL_self q hq
+
+/-- Puente B1 sobre I (HIPOTESIS: u = h(I), h monotona). -/
+structure BridgeB1MI (A B : Type*) [Fintype A] [Fintype B] [Nonempty A] [Nonempty B] where
+  u      : (A × B → ℝ) → ℝ
+  h      : ℝ → ℝ
+  hMono  : Monotone h
+  u_eq   : ∀ q, u q = h (MI q)
+
+/-- Condicional: bajo B1, toda unidad >= la de un sistema factorizado. -/
+theorem B1_lower_bound (br : BridgeB1MI A B) (q : A × B → ℝ)
+    (hq : ∀ x, 0 < q x) (hq1 : ∑ x, q x = 1) : br.h 0 ≤ br.u q := by
+  rw [br.u_eq]
+  exact br.hMono (MI_nonneg q hq hq1)
+
+/-- Condicional: bajo B1, un modelo factorizado tiene unidad base h(0). -/
+theorem B1_factorized (br : BridgeB1MI A B) (q : A × B → ℝ)
+    (hq : ∀ x, 0 < q x) (hq1 : ∑ x, q x = 1) (hfac : q = prodDist q) :
+    br.u q = br.h 0 := by
+  rw [br.u_eq, (MI_eq_zero_iff q hq hq1).mpr hfac]
+
+end Integration
+
 end QFEP
