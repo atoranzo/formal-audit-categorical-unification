@@ -11,3 +11,4 @@ epoch0.1   | 200 | 0.065 (0.031-0.099) | 0.88 | (dosis-respuesta)
 epoch0.2   | 200 | 0.055 (0.023-0.087) | 0.88 | (dosis-respuesta)
 epoch0.4   | 200 | 0.030 (0.006-0.054) | 0.88 | (dosis-respuesta)
 VEREDICTO: NO VALIDADA (ver escenarios que fallan)
+
