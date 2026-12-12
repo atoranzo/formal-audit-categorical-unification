@@ -1,0 +1,13 @@
+QSTAT = fgls31
+escenario | n | rechazo (IC 95%) | cociente mediano | criterio
+gauss      | 200 | 0.095 (0.054-0.136) | 0.90 | 0.025-0.075
+t3         | 200 | 0.055 (0.023-0.087) | 0.88 | <=0.10
+garch      | 200 | 0.105 (0.063-0.147) | 0.90 | <=0.10
+epoch0.6   | 200 | 0.065 (0.031-0.099) | 0.90 | <=0.10
+burst      | 200 | 0.105 (0.063-0.147) | 0.90 | <=0.10
+violacion  | 200 | 1.000 (1.000-1.000) | 3.11 | >=0.80
+viol_epoch | 200 | 1.000 (1.000-1.000) | 3.16 | >=0.80
+epoch0.1   | 200 | 0.065 (0.031-0.099) | 0.88 | (dosis-respuesta)
+epoch0.2   | 200 | 0.055 (0.023-0.087) | 0.88 | (dosis-respuesta)
+epoch0.4   | 200 | 0.030 (0.006-0.054) | 0.88 | (dosis-respuesta)
+VEREDICTO: NO VALIDADA (ver escenarios que fallan)
