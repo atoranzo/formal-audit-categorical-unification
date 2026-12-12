@@ -1,0 +1,12 @@
+escenario | n | rechazo (IC 95%) | cociente mediano | inestables | criterio
+gauss     | 200 | 0.055 (0.023-0.087) | 0.89 | 0 | 0.025-0.075
+t3        | 200 | 0.090 (0.050-0.130) | 0.88 | 0 | <=0.10
+garch     | 200 | 0.470 (0.401-0.539) | 1.00 | 0 | <=0.10
+epoch     | 200 | 1.000 (1.000-1.000) | 2.30 | 0 | <=0.10
+burst     | 200 | 1.000 (1.000-1.000) | 2.03 | 0 | <=0.10
+violacion | 200 | 1.000 (1.000-1.000) | 3.36 | 0 | >=0.80
+VEREDICTO: NO VALIDADA (ver escenarios que fallan)
+
+real	9m53.939s
+user	78m25.567s
+sys	0m14.695s
