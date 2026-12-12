@@ -1,0 +1,56 @@
+PREREGISTRO Q_min (v4, 2026-12-12) - certificado de orden superior en lugar de Markov de orden 1
+
+0. HISTORIA Y DIVULGACION (leer antes que nada)
+v3 (SHA-256 01d1881231ac1eae68a0e3d620c9e14cd236e3414c97dca3cf27c42c27bdf483) se ejecuto una vez sobre los 7 participantes
+informativos. Resultado: NO CONCLUYENTE, 0 de 13 aristas testables, porque todos los estados fallaron el certificado VAR(1).
+Esa ejecucion no tuvo sello de tiempo externo (commit local sin push). Se conocen por tanto, antes de v4:
+ - los 13 valores de DeltaJ con VAR(1) en las aristas informativas (11 negativos, 2 positivos, ambos del participante 5);
+ - que la senal a 25 Hz de esos 7 participantes no es VAR(1).
+Consecuencia: v4 aplicado a esos 7 participantes es una CONFIRMACION PARCIAL, no una prueba independiente. Cualquier veredicto de v4
+se informara con esta salvedad. v4 no corrige el resultado de v3: lo complementa.
+Los 13 participantes no informativos (1,3,7,9,11,12,13,14,15,16,18,19,20) no tienen ninguna arista con caida conductual: sus senales
+no pueden falsar nada. Sus senales no se han abierto antes de este preregistro.
+
+1. QUE CAMBIA Y QUE NO
+No cambia: datos, aristas informativas, regiones, remuestreo, segmentacion, regla de decision, minimo epsilon (0.005 nats).
+Cambia: (a) el modelo pasa de VAR(1) a VAR(p) con p elegido por BIC; (b) el certificado pasa de autocorrelacion residual de
+lag 1 a un estadistico de blancura con lags 1..10; (c) epsilon se calcula por arista con bootstrap parametrico; (d) hay una fase
+previa de calibracion con los 13 participantes no informativos.
+
+2. MODELO Y DESCRIPTOR
+VAR(p) por condicion, ajustado dentro de cada epoca sin cruzar limites. Orden p* = argmin BIC en p=1..PMAX, con las mismas muestras
+(t >= PMAX) para todos los p. J_p: J gaussiano exacto, minimo sobre las 31 biparticiones de las 6 series; la biparticion asigna a cada
+serie y a todos sus retardos el mismo lado; el pasado es el vector de retardos apilados 1..p. Para p=1 coincide con el J de v3 salvo
+que la covarianza P se estima desde los regresores. AVISO TEORICO: los teoremas de Lean cubren el caso de un paso (p=1); J_p con p>1
+es una extension natural, no un resultado formalizado.
+Una arista usa un orden comun p_e = max(p* de sus dos estados); ambos estados se reajustan con p_e.
+
+3. CERTIFICADO
+Estadistico de blancura: N * suma_{h=1..10} ||L^-1 S_h L^-T||_F^2 sobre los residuos (L Cholesky de la covarianza residual, S_h
+autocovarianza residual de lag h dentro de epoca). Umbral: percentil 95 de NULL_REPS=200 replicas de un VAR(p_e) simulado con los
+mismos parametros ajustados, el mismo numero de epocas y la misma segmentacion, reajustado con el mismo p_e (sin reseleccionar
+orden en las replicas). Un estado inestable (radio espectral >= 1) o con numero de condicion > 1e8 no pasa. Una arista es TESTABLE
+si sus dos estados pasan el certificado con p_e.
+
+4. CALIBRACION (fase 1, solo participantes no informativos)
+Para PMAX en (4, 8, 12), en ese orden: con los 52 estados de los 13 participantes no informativos se selecciona p* por BIC y se
+aplica el certificado (100 replicas). Se elige el primer PMAX con tasa de estados certificados >= 0.5. Si ninguno lo alcanza, el
+resultado es NO REALIZABLE: se declara que el certificado de orden superior tampoco es aplicable a esta senal, no se abren las
+senales informativas y no se prueba nada mas con estos datos. No se calcula J en la calibracion.
+
+5. MARGEN
+epsilon_arista = max(0.005, 2 * sqrt(sd_a^2 + sd_b^2)), con sd de J_p por bootstrap parametrico (30 replicas del VAR(p_e) ajustado)
+para cada estado. En v3 epsilon era 2*sqrt(2)*sd con sd=0.0035 en T=2000 y 0.0019 en T=6000.
+
+6. REGLA DE DECISION (igual que v3)
+ FALSADO: en alguna arista testable, J(destino) > J(origen) + epsilon_arista.
+ NO FALSADO: al menos 5 aristas testables y ninguna falsada.
+ NO CONCLUYENTE: menos de 5 aristas testables y ninguna falsada. NO se interpreta como apoyo a Q.
+Se imprime tambien, solo como descripcion, DeltaJ con VAR(1) para las 13 aristas; no entra en el veredicto.
+
+7. EJECUCION
+Una sola ejecucion de analysis_qmin_v4.py, semilla 20261212, sin ajustes. Cualquier desviacion se registra como exploratoria.
+Si este preregistro se ejecuta sin sello de tiempo externo previo, el informe lo declarara. Si el remuestreo o la segmentacion hacen
+inviable el ajuste, se declara no realizable y no se prueba otra frecuencia con estos datos.
+Alcance: el resultado, sea cual sea, es un resultado sobre esta instancia del protocolo. No demuestra Q. Un resultado FALSADO
+refutaria la regla P1 tal como esta formulada para el descriptor J_p; no refuta Q en general.
