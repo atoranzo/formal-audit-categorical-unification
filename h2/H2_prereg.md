@@ -38,3 +38,10 @@ resta del valor con barajado temporal independiente por ROI.
 - LZ y TC son medidas de senal/EEG, no del modelo generativo; no estiman D_KL[q||p] del agente.
 - Un aporte incremental de TC puede deberse a que corrige confusion en LZ; no prueba que TC sea la medida de unidad.
 - La definicion de y (experiencia presente) depende del reporte y debe fijarse antes del analisis.
+
+## Datos y definiciones (fijadas antes del analisis)
+- Conjunto: DREAM set 13 (despertares seriados, N2). Datos ya explorados con otras medidas (J); no son ciegos a la etiqueta.
+- y primaria: CE (experiencia con contenido) = 1 frente a NE = 0. CEWR excluido.
+- Sensibilidad: CEWR como E (epochs_sens_CEWR.npz).
+- ROIs: 4 regiones (frontal, central, parietal, occipital; 3 canales 10-20 cada una), 250 Hz, epocas de 10 s,
+  >=5 epocas validas por despertar. Agrupacion de validacion cruzada: sujeto.
