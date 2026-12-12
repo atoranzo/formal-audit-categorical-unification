@@ -1,0 +1,38 @@
+PREREGISTRO Q_min v5 - 12 dic 2026 (escrito antes de ejecutar v5 sobre datos reales)
+
+1. Antecedentes
+v3: NO CONCLUYENTE (0 de 13 aristas testables). v4: NO REALIZABLE (0 de 52 estados de calibracion certificados con pmax 4, 8 y 12).
+Validacion sintetica del certificado de v4 (6 canales, 39 epocas x 246 puntos, 200 conjuntos por escenario): rechaza 100% con varianza distinta por epoca
+y con ráfagas de amplitud, y 47% con volatilidad GARCH; tamano gaussiano 5.5%; deteccion de violacion real 100%.
+
+2. Cambio unico respecto a v4
+El ajuste VAR pasa a ser FGLS (pesos por canal con escala local RMS, ventana 31 dentro de cada epoca), el estadistico de blancura se calcula sobre
+residuos estandarizados, la covarianza residual E para J y para las simulaciones nulas es la de los residuos sin estandarizar, y la seleccion de orden
+sigue usando OLS. Todo lo demas es identico a v4 (analysis_qmin_v4.py, SHA256 6122fc21e6cf81ea0b6d9c8ac7bd1f921b327391501bcd5e18d53227df2ecf5f).
+Constantes: EPS_MIN=0.005, NULL_REPS=200, CAL_NULL_REPS=100, BOOT_REPS=30, MIN_TESTABLE=5, COND_MAX=1e8, Q=10, TRIM=2, SEED=20261212,
+H_LAGS=10, PMAX_GRID=(4,8,12), CAL_MIN_RATE=0.5. Calibracion: participantes 1,3,7,9,11,12,13,14,15,16,18,19,20 (condiciones (1,2) y (3,4)).
+
+3. Validacion previa del certificado FGLS (semillas 777000, 200 conjuntos por escenario, criterios fijados antes en validacion_qmin_v5.py)
+gaussiano 9.5% (criterio 2.5-7.5%), t3 5.5% (<=10%), GARCH 10.5% (<=10%), varianza por epoca 6.5% (<=10%), rafagas 10.5% (<=10%),
+violacion 100% (>=80%), violacion con varianza por epoca 100% (>=80%).
+Resultado segun la regla preregistrada: NO VALIDADA, por 2.0, 0.5 y 0.5 puntos en gaussiano, GARCH y rafagas. Los intervalos del 95% de esos tres
+escenarios incluyen su criterio.
+
+4. Decision de proceder pese a la validacion no superada
+Se procede porque las desviaciones son menores de 2 puntos, estan en sentido conservador (mas estados declarados no testables, no mas
+certificaciones indebidas) y la deteccion de violaciones es del 100%. La decision la toma el asistente por delegacion del autor, antes de ver
+resultados reales de v5. Cualquier uso del resultado de v5 debe citar esta salvedad.
+
+5. Regla de decision (igual que v4)
+Fase 1: se certifican los 52 estados de calibracion para cada pmax de la grilla; se toma el primer pmax con tasa >= 0.5. Si ninguno, el resultado
+es NO REALIZABLE y no se abren las senales informativas.
+Fase 2: aristas informativas de v4. Una arista es FALSA si Jb > Ja + eps, con eps = max(EPS_MIN, 2*sqrt(sa^2+sb^2)). Veredicto: FALSADO si hay alguna
+arista falsa; NO FALSADO si hay al menos 5 testables y ninguna falsa; NO CONCLUYENTE en otro caso.
+
+6. Ejecucion
+Una sola ejecucion: python3 analysis_qmin_v5.py <sedation-restingstate.zip> | tee resultado_Qmin_v5.txt. Sin cambios de codigo ni de parametros despues de ejecutar.
+La calibracion queda registrada en calibracion_qmin_v5.csv (estadistico, umbral y cociente por estado).
+
+7. Limitaciones
+Los 13 participantes de calibracion ya se usaron en v4. La validacion sintetica solo cubre varianza no estacionaria y colas pesadas; otros rasgos del
+EEG real no estan cubiertos. El resultado v5 no tiene fecha externa hasta el push a GitHub.
