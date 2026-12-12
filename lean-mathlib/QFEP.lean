@@ -432,4 +432,47 @@ theorem B1TC_lower_bound (br : BridgeB1TC X) (q : (∀ j, X j) → ℝ)
 
 end TotalCorrelation
 
+
+/-! ## Correlacion total de n bloques (caso continuo, via klDiv de Mathlib) -/
+section TotalCorrelationContinuous
+
+variable {ι : Type*} [Fintype ι]
+variable {E : ι → Type*} [∀ i, MeasurableSpace (E i)]
+
+/-- Producto de las marginales de μ. -/
+noncomputable def margProd (μ : MeasureTheory.Measure (∀ i, E i)) :
+    MeasureTheory.Measure (∀ i, E i) :=
+  MeasureTheory.Measure.pi (fun i => μ.map (fun x : (∀ j, E j) => x i))
+
+/-- Correlacion total continua, con valores en ℝ≥0∞ (∞ = dependencia singular). -/
+noncomputable def TCc (μ : MeasureTheory.Measure (∀ i, E i)) : ENNReal :=
+  InformationTheory.klDiv μ (margProd μ)
+
+/-- TCc = 0  <->  μ es el producto de sus marginales. -/
+theorem TCc_eq_zero_iff (μ : MeasureTheory.Measure (∀ i, E i))
+    [MeasureTheory.IsProbabilityMeasure μ] :
+    TCc μ = 0 ↔ μ = margProd μ := by
+  haveI : ∀ i, MeasureTheory.IsProbabilityMeasure (μ.map (fun x : (∀ j, E j) => x i)) :=
+    fun i => MeasureTheory.Measure.isProbabilityMeasure_map
+      (measurable_pi_apply i).aemeasurable
+  haveI : MeasureTheory.IsProbabilityMeasure (margProd μ) := by
+    unfold margProd; infer_instance
+  unfold TCc
+  exact InformationTheory.klDiv_eq_zero_iff
+
+/-- Puente B1 continuo (HIPOTESIS): u = h(TCc), h monotona desde ℝ≥0∞. -/
+structure BridgeB1TCc (E : ι → Type*) [∀ i, MeasurableSpace (E i)] where
+  u      : MeasureTheory.Measure (∀ i, E i) → ℝ
+  h      : ENNReal → ℝ
+  hMono  : Monotone h
+  u_eq   : ∀ μ, u μ = h (TCc μ)
+
+/-- Condicional: bajo B1, la unidad nunca baja de la de un sistema desacoplado. -/
+theorem B1TCc_lower_bound (br : BridgeB1TCc E)
+    (μ : MeasureTheory.Measure (∀ i, E i)) : br.h 0 ≤ br.u μ := by
+  rw [br.u_eq]
+  exact br.hMono (zero_le _)
+
+end TotalCorrelationContinuous
+
 end QFEP
