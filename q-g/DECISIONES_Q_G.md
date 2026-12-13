@@ -14,8 +14,8 @@ Las decisiones definen un fragmento, llamado Q_G (fragmento gaussiano de Q). No 
 | D2 | Phi_Q y grano gamma | Phi_Q^G := J, el funcional gaussiano de integración geométrica del archivo. El grano gamma es el de las unidades observadas. Es una estipulación, no una derivación: el paper dice que usar J en lugar de Phi_Q no está justificado. |
 | D3 | Comparación del grado | Grado en un orden total. En lugar de S_u estricta se adopta la monotonía por intervención (Teorema 51, `FrontierReal.lean`) como cláusula de orden. |
 | D4 | ~_Delta | Isomorfismo por permutación de unidades: A' = P A P^T y Sigma' = P Sigma P^T. Se define sin usar J. |
-| D5 | E_adm | Forma de Lyapunov: E y P definidas positivas y P = A P Aᵀ + E. La condición de radio espectral de A < 1 no se usa; su equivalencia con la forma de Lyapunov no está formalizada. Se justifica por la dinámica, no por el puente que se quiere obtener. |
-| D6 | No vacuidad | Testigo explícito de 2 unidades acopladas: A = [[1/2, 1/4], [1/4, 1/2]] (autovalores 3/4 y 1/4) y Sigma = I. Su soporte es conexo. La prueba en Lean de que cumple D1 y D5 requiere Mathlib y queda pendiente. |
+| D5 | E_adm | Forma de Lyapunov: E y P definidas positivas y P = A P Aᵀ + E. La condición de radio espectral de A < 1 no se usa en la definición; su equivalencia con la forma de Lyapunov está demostrada en Lean (`lyapunov_iff_spectrum`, para n >= 1 y E definida positiva). Se justifica por la dinámica, no por el puente que se quiere obtener. |
+| D6 | No vacuidad | Testigo explícito de 2 unidades acopladas: A = [[1/2, 1/4], [1/4, 1/2]] (autovalores 3/4 y 1/4) y Sigma = I. Su soporte es conexo. La prueba en Lean de que cumple D1 y D5 está en `QGWitness.lean` (`witness`, `GSys_nonempty`). |
 | D7 | R_op y funtor inducido | Fuera de alcance de Q_G. Solo el grupoide de isomorfismos de D4. |
 | D8 | UT, B_psi^pres, N, CP | No se adoptan. El manuscrito tampoco adopta N ni el ancla de ausencia, y Q_G no las necesita. |
 
@@ -28,8 +28,7 @@ Las decisiones definen un fragmento, llamado Q_G (fragmento gaussiano de Q). No 
 ## Qué queda demostrable con D1-D6
 
 - `Decisions.lean` demuestra, sin Mathlib y con valores en un tipo arbitrario, que el isomorfismo por permutación es una relación de equivalencia y que cualquier descriptor invariante por permutaciones respeta ese isomorfismo (`Admissible`).
-- Falta probar que J es invariante por permutaciones. Es un enunciado sobre J y pertenece al proyecto `lean-mathlib`.
-- Falta el testigo de D6 con números reales y las condiciones de D1 y D5.
+- La invarianza de J por permutaciones (`GSys.J_respects_iso`) y el testigo de D6 con números reales (`witness`) están demostrados en `lean-mathlib`; ver las actualizaciones del 13 de diciembre.
 - S_u para J en Q_G sigue siendo una pregunta abierta, no un resultado. Su cierre exigiría una de las cinco jugadas del paper.
 
 ## Contraste empírico posible (borrador, no preregistrado)
@@ -58,7 +57,7 @@ lean Decisions.lean   # Lean 4.24.0, sin Mathlib
 
 **Salvedades.**
 
-- D5 se formaliza como forma de Lyapunov (E y P definidas positivas, P = A P Aᵀ + E), no como radio espectral menor que 1; no se ha probado su equivalencia.
+- D5 se formaliza como forma de Lyapunov (E y P definidas positivas, P = A P Aᵀ + E), no como radio espectral menor que 1; su equivalencia se demostró después (`lyapunov_iff_spectrum`).
 - S_u para J en Q_G sigue abierta; nada de lo anterior la cierra.
 - Un resultado sobre Q_G no se traslada a Q.
 
