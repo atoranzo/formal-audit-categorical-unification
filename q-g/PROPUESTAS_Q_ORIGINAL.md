@@ -44,3 +44,11 @@ Límites que no se pueden quitar:
 - PCI como marcador de nivel y no de contenido (Neuroscience of Consciousness, 2023): https://academic.oup.com/nc/article/2023/1/niad016/7202202
 - Cross-matching como evidencia en tercera persona de desunidad introspectiva: https://philosophymindscience.org/index.php/phimisci/article/view/11812/12129
 - Experimentos split-brain con respuestas disociadas por mano: https://source.washu.edu/2018/05/splitting-the-difference-one-person-two-minds/
+
+## 3. Validación sintética del canal (13 de diciembre de 2026)
+
+Script y tabla: `q-g/validacion_canal_sintetica.py`. Simulación de la co-introspección por pares con 6 aspectos, kappa en {1, 2, 3}, T ensayos por par, acierto p_hi dentro de la misma unidad y 0,5 más una fuga entre unidades distintas, con Bonferroni al 0,05 y 2000 repeticiones por condición. Dos estimadores: E1 (contraste frente al azar) y E2 (contraste frente al punto medio entre el azar y el acierto de un control).
+
+Criterio fijado antes de mirar los resultados: recuperar kappa con al menos 90 % de acierto para los tres valores de kappa a la vez. Lo cumplen 7 de 72 condiciones. E1 solo sin fuga (con p_hi >= 0,75 y T = 160, o p_hi = 0,85 y T >= 40) y se hunde con fuga (con p_hi = 0,75 y T = 160, el acierto de kappa = 3 baja de 0,96 a 0,45 con fuga 0,05 y a 0,00 con fuga 0,10). E2 resiste la fuga hasta 0,10 pero solo cumple con p_hi = 0,85 y T = 160. Con p_hi = 0,65 ninguna condición pasa.
+
+Condiciones mínimas del canal que se desprenden: acierto dentro de la unidad de al menos 0,85, unos 160 ensayos por par y estimador de punto medio salvo que se haya verificado fuga nula. La simulación supone unidad transitiva, ensayos independientes, fuga constante y control medido con ruido. No valida nada contra una verdad independiente.

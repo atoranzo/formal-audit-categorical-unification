@@ -182,3 +182,18 @@ lean Decisions.lean   # Lean 4.24.0, sin Mathlib
 - `GSys.coexp_of_connected`, `no_graded_psi_on_connected`: los sistemas conexos comparten familia de coexperiencia y ningún ψ sobre ella los distingue.
 
 **Límites declarados.** u_g es J reparametrizado, así que S_u y B son triviales por construcción y no son evidencia. El manuscrito advierte que esto es S_u con otro nombre. No está formalizado en Lean que J tome dos valores distintos sobre sistemas conexos; el manuscrito lo da en el banco gaussiano F_0 (verificación exacta con SymPy). Nada de esto se traslada a Q.
+
+## D12: número de unidades kappa y psi_kappa para Q_G (13 de diciembre de 2026)
+
+**Estado.** Redactada por un asistente de IA (Perplexity), por delegación del autor, sin revisión del autor ni de terceros. Es una estipulación, no una derivación.
+
+**Decisión D12.** kappa(x) es el número de componentes conexas del grafo de soporte de A, y psi_kappa(x) = 1/kappa(x). En el modelo D10 las componentes son las unidades de experiencia. Que kappa coincide con el número de cobertura de la familia de coexperiencia (el mínimo de miembros que cubren todas las unidades) está comprobado en papel y no formalizado.
+
+**Demostrado en Lean** (`lean-mathlib/QAuditAnalytic/QGKappa.lean`, diecinueve módulos en `verify_qg.sh`, solo `propext`, `Classical.choice` y `Quot.sound`).
+
+- `GSys.kappa_eq_one_iff`: kappa = 1 equivale a que el soporte sea conexo (n >= 1).
+- `GSys.psiK_eq_of_kappa_eq`: un descriptor que determina kappa determina psi_kappa, de modo que S_u se cumple con Phi = (kappa, J).
+- `J_not_determines_kappa`: con n = 3 hay dos sistemas con J = 0 y distinto kappa (tres unidades sin acoplamiento frente a dos acopladas y una aislada).
+- `psiK_Su_fails_for_J`: por tanto S_u para psi_kappa no se cumple con Phi = J.
+
+**Alcance.** Un Phi_Q compatible con psi_kappa tiene que incluir kappa, y entonces S_u se cumple casi por construcción: es el mismo círculo que con D11. S_u para la componente fenomenológica de Q sigue abierta, y nada de esto se traslada a Q.
