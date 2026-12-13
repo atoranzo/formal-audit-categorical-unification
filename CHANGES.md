@@ -947,3 +947,9 @@ Every Lean file and module uses only the standard axioms `propext`, `Classical.c
   integer values, and their transcription to real values is not formalized. The statements that
   Section 6.5 lists for formalization remain to be formalized.
 - There has been no independent human review of version 1.0 or of version 1.1.
+
+## 2026-12-13 — Q_G preprint v1.2
+- Added Section 1.7 (office-building example) to the Q_G unit-count preprint.
+- Results 1 and 2 updated: converse Lyapunov direction (lyapunov_iff_spectrum), spectrum_transpose and geom_bound_of_spectrum are checked by the Lean kernel.
+- verify_qg.sh: ALL Q_G CHECKS PASSED (23 modules). verify_all.sh: integrity, Lean and Mathlib steps passed; the Python step could not run (missing tool).
+- Q remains open and conditional on the bridge BR; no human data.
