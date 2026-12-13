@@ -20,3 +20,11 @@
 ## Predicción contrastable
 
 Para cada sujeto de D_0, el kappa calculado desde las señales (PhiSpec, vía P y A P) y el kappa_hat estimado con R_cm son dos mediciones independientes. La predicción es que coincidan. Si no coinciden de forma sistemática, el puente D12 falla en esa clase de modelo. El umbral de concordancia no está fijado y debe fijarse antes de mirar datos. Requiere aprobación ética y datos humanos; no hay calibración independiente.
+
+## Cierre condicional para la Q original (13 de diciembre de 2026)
+
+**Estado.** Redactado por un asistente de IA (Perplexity), por delegación del autor, sin revisión del autor ni de terceros. No es una demostración de Q.
+
+`orig_A9U_of_band` (`lean-mathlib/QAuditAnalytic/QGOrig.lean`) prueba, para realizaciones, descriptor y grado abstractos, que S_u y la cláusula de orden B se siguen de dos premisas: H1, u = 1/kappa con kappa >= 1 (B_psi con psi_kappa), y H2, Phi segrega por número de unidades, Phi en [-kappa, -kappa+1) (condición (ii) de SEG). Es la forma de `seg_implies_Su` con B añadida: no aporta fuerza lógica nueva.
+
+**Decisiones que solo puede tomar el autor.** (1) Adoptar psi_kappa como comparación del grado de la Q original (H1). (2) Seleccionar un Phi_Q físico, con su frontera, unidades, estado, dinámica y escala temporal, que segregue por número de unidades (H2). Esto exige un puente psicofísico que equipare el recuento de unidades de coexperiencia con una cantidad computable desde M_gamma(s), que no se puede demostrar y es la versión original de D12.
