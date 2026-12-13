@@ -1,0 +1,12 @@
+{
+ "fecha": "2026-12-13",
+ "estado": "umbrales fijados antes de abrir datos; ningun dato humano analizado",
+ "script": "q-g/analisis_final.py",
+ "sha256_script": "1d15ea8f369de003e54718b5a3187e25cb2a80b8a02eb832d54d5195a0beaca7",
+ "umbral_acuerdo": 0.9,
+ "umbral_cohen_kappa": 0.6,
+ "alpha": 0.05,
+ "minimo_sujetos_kappa_mayor_1": 8,
+ "regla": "Si hay menos de 8 sujetos con kappa>1 en algun canal, el resultado se declara no informativo.",
+ "nota": "Decisiones tomadas por un asistente de IA por delegacion del autor; el autor debe confirmarlas antes de registrar."
+}
