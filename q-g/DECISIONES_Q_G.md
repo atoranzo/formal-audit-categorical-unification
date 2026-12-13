@@ -61,3 +61,16 @@ lean Decisions.lean   # Lean 4.24.0, sin Mathlib
 - D5 se formaliza como forma de Lyapunov (E y P definidas positivas, P = A P Aᵀ + E), no como radio espectral menor que 1; no se ha probado su equivalencia.
 - S_u para J en Q_G sigue abierta; nada de lo anterior la cierra.
 - Un resultado sobre Q_G no se traslada a Q.
+
+## Actualización posterior del 13 de diciembre de 2026
+
+**Estado.** Redactada por un asistente de IA (Perplexity), por delegación del autor, sin revisión del autor ni de terceros.
+
+**Demostrado en Lean** (`lean-mathlib/QAuditAnalytic/QGTensor.lean`, `verify_qg.sh`, siete módulos, solo `propext`, `Classical.choice` y `Quot.sound`).
+
+- `J_eq_zero_of_noCross`: si una bipartición no tiene ningún coeficiente de `A` cruzándola, entonces `J = 0`.
+- `J_tensor_eq_zero`: si `A` es la suma directa de dos bloques no vacíos, `J = 0`, para cualquier `E` y `P` definidas positivas.
+
+**Alcance.** Es un resultado sobre `J` y la estructura por bloques de `A`. No dice nada sobre Q ni cierra S_u para J. La no monoidalidad de J hacia el monoide aditivo es un enunciado categórico (sección 3 del artículo) que sigue en papel.
+
+**Decisión pendiente de aplicar.** D5 se define por la forma de Lyapunov y no por el radio espectral, porque es lo que formaliza `GSys`. El texto de D1 y D5 de este fichero aún menciona el radio espectral.
