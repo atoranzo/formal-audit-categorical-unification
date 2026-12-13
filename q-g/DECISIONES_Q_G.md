@@ -96,3 +96,17 @@ lean Decisions.lean   # Lean 4.24.0, sin Mathlib
 - Pasos intermedios: `lyapPartial_succ` y `lyapPartial_quad_ge` (sumas parciales de ∑ A^k E (Aᵀ)^k), `exists_lyapunov_of_summable` (la suma de la serie resuelve la ecuación y es definida positiva), `summable_of_geom_bound` (decaimiento geométrico de las entradas de A^k implica sumabilidad) y `geom_bound_of_spectrum` (fórmula de Gelfand de Mathlib).
 
 **Alcance.** `stable_of_lyapunov` concluye sobre los autovalores de Aᵀ, y esta dirección parte de los de A. La equivalencia completa entre forma de Lyapunov y radio espectral menor que 1 requiere además que A y Aᵀ tengan el mismo espectro, que no está formalizado. El caso n = 0 queda fuera (el enunciado exige n ≥ 1; Q_G trabaja con n ≥ 2).
+
+## Estabilidad: equivalencia entre forma de Lyapunov y radio espectral (13 de diciembre de 2026)
+
+**Estado.** Redactada por un asistente de IA (Perplexity), por delegación del autor, sin revisión del autor ni de terceros. Sustituye el apartado «No está formalizado» de la entrada anterior sobre `QGStable`.
+
+**Demostrado en Lean** (`QGLyapunov5.lean` y `QGLyapunov6.lean`, catorce módulos en `verify_qg.sh`, solo `propext`, `Classical.choice` y `Quot.sound`).
+
+- `spectrum_transpose`: una matriz compleja y su traspuesta tienen el mismo espectro.
+- `spectrum_lt_one_of_lyapunov`: si E y P son definidas positivas y P = A P Aᵀ + E, todo μ del espectro de la complexificación de Aᵀ cumple ‖μ‖ < 1. Se apoya en un autovector complejo no nulo (`exists_eigvec_of_mem_spectrum`) y en `stable_of_lyapunov`.
+- `lyapunov_iff_spectrum`: para n ≥ 1 y E definida positiva, existe P definida positiva con P = A P Aᵀ + E si y solo si todo autovalor complejo de A tiene módulo menor que 1.
+
+**Consecuencia.** La forma de Lyapunov de D1 y D5 es equivalente a la condición de radio espectral menor que 1, no solo más restrictiva. Esto no cambia ninguna decisión de Q_G.
+
+**Alcance.** El enunciado exige n ≥ 1 y E definida positiva (Q_G trabaja con n ≥ 2 y ruido definido positivo). La hipótesis espectral se formula sobre la complexificación `(algebraMap ℝ ℂ).mapMatrix A`.

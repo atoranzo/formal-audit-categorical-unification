@@ -1,0 +1,3 @@
+'QAudit.spectrum_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.exists_lyapunov_of_spectrum_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
