@@ -74,3 +74,14 @@ lean Decisions.lean   # Lean 4.24.0, sin Mathlib
 **Alcance.** Es un resultado sobre `J` y la estructura por bloques de `A`. No dice nada sobre Q ni cierra S_u para J. La no monoidalidad de J hacia el monoide aditivo es un enunciado categórico (sección 3 del artículo) que sigue en papel.
 
 **Decisión aplicada.** D5 se define por la forma de Lyapunov y no por el radio espectral, porque es lo que formaliza `GSys`. D1 y D5 se corrigieron en este fichero en consecuencia.
+
+## Estabilidad: forma de Lyapunov implica radio espectral < 1 (13 de diciembre de 2026)
+
+**Estado.** Redactada por un asistente de IA (Perplexity), por delegación del autor, sin revisión del autor ni de terceros.
+
+**Demostrado en Lean** (`lean-mathlib/QAuditAnalytic/QGStable.lean`, ocho módulos en `verify_qg.sh`, solo `propext`, `Classical.choice` y `Quot.sound`).
+
+- `stable_of_lyapunov`: si E y P son definidas positivas y P = A P Aᵀ + E, todo autovalor complejo de Aᵀ tiene módulo menor que 1. Se enuncia en reales: Aᵀx = a·x − b·y y Aᵀy = b·x + a·y, con x o y no nulo, implican a² + b² < 1.
+- `GSys.eigen_lt_one`: el mismo enunciado para todo sistema de Q_G.
+
+**No está formalizado.** Que A y Aᵀ tienen el mismo espectro, y la dirección contraria (radio espectral menor que 1 y E definida positiva implican que existe P definida positiva con P = A P Aᵀ + E). Nada de lo demostrado depende de ellas, porque `GSys` parte de P. La forma de Lyapunov de D1 y D5 es, por tanto, al menos tan restrictiva como la condición de radio espectral.

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Verify the Q_G fragment (QGPerm, QGAdmissible, QGWitness, QGWitnessJ, QGFrontier, QGDeff, QGTensor), which depends only on Core and LemmaJ.
+# Verify the Q_G fragment (QGPerm, QGAdmissible, QGWitness, QGWitnessJ, QGFrontier, QGDeff, QGTensor, QGStable), which depends only on Core and LemmaJ.
 # Per file: no forbidden construct, compilation with exit code 0, and the printed axioms equal to expected/salida_<file>.txt.
 # Usage: bash verify_qg.sh   (needs `lake`, installed with elan)
 set -u
 cd "$(dirname "$0")"
 command -v lake > /dev/null 2>&1 || { echo "lake not found. Install elan (https://github.com/leanprover/elan)." >&2; exit 2; }
-MODS="QGPerm QGAdmissible QGWitness QGWitnessJ QGFrontier QGDeff QGTensor"
+MODS="QGPerm QGAdmissible QGWitness QGWitnessJ QGFrontier QGDeff QGTensor QGStable"
 OUT=$(mktemp -d "${TMPDIR:-/tmp}/verify_qg.XXXXXX")
 status=0
 for f in $MODS; do
@@ -15,7 +15,7 @@ for f in $MODS; do
 done
 [ "$status" -eq 0 ] || { echo "SOME Q_G CHECKS FAILED"; exit 1; }
 lake exe cache get > "$OUT/cache.txt" 2>&1 || { echo "FAIL  lake exe cache get (see $OUT/cache.txt)"; exit 1; }
-lake build QAuditAnalytic.QGPerm QAuditAnalytic.QGAdmissible QAuditAnalytic.QGWitness QAuditAnalytic.QGWitnessJ QAuditAnalytic.QGFrontier QAuditAnalytic.QGDeff QAuditAnalytic.QGTensor > "$OUT/build.txt" 2>&1 || { echo "FAIL  lake build (see $OUT/build.txt)"; exit 1; }
+lake build QAuditAnalytic.QGPerm QAuditAnalytic.QGAdmissible QAuditAnalytic.QGWitness QAuditAnalytic.QGWitnessJ QAuditAnalytic.QGFrontier QAuditAnalytic.QGDeff QAuditAnalytic.QGTensor QAuditAnalytic.QGStable > "$OUT/build.txt" 2>&1 || { echo "FAIL  lake build (see $OUT/build.txt)"; exit 1; }
 for f in $MODS; do
   out=$(lake env lean "QAuditAnalytic/$f.lean" 2>&1); rc=$?
   printf '%s\nexit %s\n' "$out" "$rc" > "$OUT/out_$f.txt"
