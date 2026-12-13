@@ -957,3 +957,8 @@ Every Lean file and module uses only the standard axioms `propext`, `Classical.c
 ## 2026-12-13 — QGRecode (24th Q_G module)
 - New module QGRecode: kappa_not_recoding_invariant. For n = 2, a diagonal (disconnected) real matrix is conjugate by an invertible matrix to one with connected support, so the number of connected components is not invariant under invertible linear recodings. Axioms: propext, Classical.choice, Quot.sound.
 - verify_qg.sh now covers 24 modules: ALL Q_G CHECKS PASSED.
+
+## 2026-12-13 — Q_G preprint v1.3
+- Added result 10 (kappa_not_recoding_invariant, module QGRecode): the number of connected components of the support graph is not invariant under invertible linear recodings (n = 2 counterexample).
+- Updated the specification row for gamma, Sections 8 and 9, the abstract and the office example; the Q_G archive now has 24 modules.
+- Lean archive state described in the paper: commit 69fe75f. verify_qg.sh: ALL Q_G CHECKS PASSED (24 modules). Q remains open and conditional on the bridge BR; no human data.
