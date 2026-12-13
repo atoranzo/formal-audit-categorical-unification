@@ -1,12 +1,28 @@
 {
  "fecha": "2026-12-13",
- "estado": "umbrales fijados antes de abrir datos; ningun dato humano analizado",
+ "estado": "umbrales revisados el 2026-12-13 antes de abrir ningun dato; sustituyen 0.90 y minimo de 8 sujetos, que no eran adecuados (con 8 sujetos informativos ningun test exacto rechaza H0 de acuerdo 0.70 al 5%)",
  "script": "q-g/analisis_final.py",
- "sha256_script": "1d15ea8f369de003e54718b5a3187e25cb2a80b8a02eb832d54d5195a0beaca7",
- "umbral_acuerdo": 0.9,
+ "sha256_script": "7db3759d27ec0338938a91f16082e16ba5604b44fb7b74591bff7df29417c3c0",
  "umbral_cohen_kappa": 0.6,
  "alpha": 0.05,
- "minimo_sujetos_kappa_mayor_1": 8,
- "regla": "Si hay menos de 8 sujetos con kappa>1 en algun canal, el resultado se declara no informativo.",
- "nota": "Decisiones tomadas por un asistente de IA por delegacion del autor; el autor debe confirmarlas antes de registrar."
+ "nota": "Decisiones tomadas por un asistente de IA por delegacion del autor; el autor debe confirmarlas antes de registrar.",
+ "p0_acuerdo_H0": 0.7,
+ "min_informativos": 16,
+ "test_primario": "binomial exacto unilateral, alpha 0.05, H0 acuerdo <= 0.70, solo sobre sujetos informativos (kappa>1 en algun canal)",
+ "criterio_secundario": "kappa de Cohen >= 0.60",
+ "potencia_test_primario": {
+  "n=16, 15 aciertos": {
+   "0.95": 0.81,
+   "0.90": 0.52
+  },
+  "n=20, 18 aciertos": {
+   "0.95": 0.93,
+   "0.90": 0.68
+  },
+  "n=30, 26 aciertos": {
+   "0.95": 0.98,
+   "0.90": 0.83
+  }
+ },
+ "regla": "Con menos de 16 sujetos informativos el resultado se declara no informativo."
 }
