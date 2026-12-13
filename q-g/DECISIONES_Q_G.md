@@ -125,3 +125,24 @@ lean Decisions.lean   # Lean 4.24.0, sin Mathlib
 - `Su_not_forced_by_iso`: existe un u constante en las clases de isomorfismo con J igual y u distinto en ese par. Por tanto, la admisibilidad y la invarianza por isomorfismo no implican S_u en Q_G.
 
 **Alcance.** Es la especialización a Q_G del teorema de cobertura relacional del artículo (demostración en papel). No cierra ni refuta S_u, no dice nada a favor ni en contra de Q, y no se traslada a Q. Sin un u declarado, la pregunta sigue abierta.
+
+## D9: grado de unidad estructural u para Q_G (13 de diciembre de 2026)
+
+**Estado.** Redactada por un asistente de IA (Perplexity), por delegación del autor, sin revisión del autor ni de terceros. Es una estipulación adoptada para poder enunciar S_u en Q_G, no una derivación.
+
+**Decisión D9.** Para un sistema x de Q_G, u(x) = 1 si el grafo de soporte fuera de la diagonal de A es conexo y u(x) = 0 en caso contrario. Es un grado binario definido solo a partir de A. No es la componente fenomenológica u de Q, que el manuscrito define con significado fenomenológico y no a partir de entradas físicas.
+
+**Demostrado en Lean** (`lean-mathlib/QAuditAnalytic/QGUnity.lean`, dieciséis módulos en `verify_qg.sh`, solo `propext`, `Classical.choice` y `Quot.sound`). Todos los enunciados exigen n ≥ 2.
+
+- `GSys.u_eq_step`: u vale 1 si J > 0 y 0 en caso contrario. Es el Lema J (`lemmaJ_stationary`) reescrito.
+- `GSys.Su`: J(x) = J(y) implica u(x) = u(y). Es S_u para J con este u.
+- `GSys.B`: J(x) < J(y) implica u(x) ≤ u(y). Es la cláusula de orden B.
+- `GSys.u_factors`: existe una función h monótona con u = h ∘ J, la forma A9-U.
+- `GSys.u_respects_iso`: u es invariante por el isomorfismo de D4.
+- `u_not_constant`: u toma los dos valores en Q_G (el testigo conexo da 1, un sistema desacoplado da 0).
+
+**Alcance y límites.**
+
+- Como u = h ∘ J por construcción, S_u y B se deducen del Lema J. No son evidencia en ningún sentido. El artículo señala que un observable que es función de Φ_Q es constante en las fibras de Φ_Q, por lo que no puede someter S_u a prueba.
+- Todo u que cumpla S_u para J es función de J, y J = 0 en todos los sistemas desacoplados. Por tanto ningún u compatible con S_u puede graduar cuánto está desacoplado un sistema.
+- S_u para la componente fenomenológica de Q sigue abierta. Nada de esto se traslada a Q.

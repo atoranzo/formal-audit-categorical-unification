@@ -1,0 +1,5 @@
+'QAudit.GSys.Su' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.GSys.B' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.GSys.u_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.u_not_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
