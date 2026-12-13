@@ -145,3 +145,21 @@ lean Decisions.lean   # Lean 4.24.0, sin Mathlib
 - Como u = h ∘ J por construcción, S_u y B se deducen del Lema J. No son evidencia en ningún sentido. El artículo señala que un observable que es función de Φ_Q es constante en las fibras de Φ_Q, por lo que no puede someter S_u a prueba.
 - Todo u que cumpla S_u para J es función de J, y J = 0 en todos los sistemas desacoplados. Por tanto ningún u compatible con S_u puede graduar cuánto está desacoplado un sistema.
 - S_u para la componente fenomenológica de Q sigue abierta. Nada de esto se traslada a Q.
+
+## D10: D9 dentro del marco de coexperiencia del manuscrito (13 de diciembre de 2026)
+
+**Estado.** Redactada por un asistente de IA (Perplexity), por delegación del autor, sin revisión del autor ni de terceros. El puente entre conectividad causal y coexperiencia es una estipulación, no una derivación.
+
+**Modelo.** Los aspectos son las unidades. La familia de coexperiencia de un sistema x es el conjunto de subconjuntos no vacíos de unidades que están en una misma componente conexa del grafo de soporte de A. Es cerrada hacia abajo y contiene todos los singletones, de modo que todos los aspectos están presentes. ψ es el indicador de coexperiencia total (el conjunto de todas las unidades pertenece a la familia).
+
+**Demostrado en Lean** (`lean-mathlib/QAuditAnalytic/QGCoexp.lean`, diecisiete módulos en `verify_qg.sh`, solo `propext`, `Classical.choice` y `Quot.sound`).
+
+- `GSys.coexp_downward`, `GSys.singleton_mem_coexp`: la familia es cerrada hacia abajo y contiene los singletones.
+- `GSys.UT_iff_connected`: la tesis de unidad (todos los aspectos en una sola experiencia) vale exactamente cuando el soporte es conexo.
+- `GSys.u_eq_psi`: el u de D9 es ψ aplicado a la familia de coexperiencia. Es la premisa B_ψ del manuscrito en este modelo.
+- `GSys.UT_iff_J_pos`: para n >= 2, la tesis de unidad vale exactamente donde J > 0. Los sistemas desacoplados tienen varias unidades de experiencia en el sentido del manuscrito (dos unidades de Schechter), no una.
+- `GSys.u_const_of_J_pos`: u es constante sobre los sistemas con J > 0.
+
+**Límite declarado.** D9 es el caso degenerado que el manuscrito anticipa: el grado es el indicador de presencia de unidad total y no varía con el valor de J entre sistemas conectados. No gradúa la unidad. El resultado de constancia condicional del banco gaussiano (con IPS_K y S_J, u es constante en la familia de acoplamiento positivo) es la misma degeneración vista desde otro lado.
+
+**Alcance.** La componente fenomenológica de Q sigue sin decidirse: ψ, las correspondencias de aspectos, Φ_Q, D_0 y γ son decisiones de especificación del autor. No hay canal de observación calibrado para u. Nada de esto se traslada a Q.

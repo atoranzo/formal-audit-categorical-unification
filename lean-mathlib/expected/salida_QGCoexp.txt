@@ -1,0 +1,4 @@
+'QAudit.GSys.u_eq_psi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.GSys.UT_iff_J_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.GSys.u_const_of_J_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
