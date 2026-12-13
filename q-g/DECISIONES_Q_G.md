@@ -10,11 +10,11 @@ Las decisiones definen un fragmento, llamado Q_G (fragmento gaussiano de Q). No 
 
 | # | Pendiente | Decisión para Q_G |
 |---|---|---|
-| D1 | Dominio D_0 | Sistemas lineales gaussianos estacionarios de n >= 2 unidades: matriz de acoplamiento A con radio espectral < 1 y covarianza de ruido Sigma definida positiva, con ventana Delta declarada. |
+| D1 | Dominio D_0 | Sistemas lineales gaussianos estacionarios de n >= 2 unidades: matriz de acoplamiento A, ruido E definido positivo y covarianza estacionaria P definida positiva con P = A P Aᵀ + E (forma de Lyapunov, como en `GSys`), con ventana Delta declarada. |
 | D2 | Phi_Q y grano gamma | Phi_Q^G := J, el funcional gaussiano de integración geométrica del archivo. El grano gamma es el de las unidades observadas. Es una estipulación, no una derivación: el paper dice que usar J en lugar de Phi_Q no está justificado. |
 | D3 | Comparación del grado | Grado en un orden total. En lugar de S_u estricta se adopta la monotonía por intervención (Teorema 51, `FrontierReal.lean`) como cláusula de orden. |
 | D4 | ~_Delta | Isomorfismo por permutación de unidades: A' = P A P^T y Sigma' = P Sigma P^T. Se define sin usar J. |
-| D5 | E_adm | Estacionariedad (radio espectral de A < 1) y Sigma definida positiva. Se justifica por la dinámica, no por el puente que se quiere obtener. |
+| D5 | E_adm | Forma de Lyapunov: E y P definidas positivas y P = A P Aᵀ + E. La condición de radio espectral de A < 1 no se usa; su equivalencia con la forma de Lyapunov no está formalizada. Se justifica por la dinámica, no por el puente que se quiere obtener. |
 | D6 | No vacuidad | Testigo explícito de 2 unidades acopladas: A = [[1/2, 1/4], [1/4, 1/2]] (autovalores 3/4 y 1/4) y Sigma = I. Su soporte es conexo. La prueba en Lean de que cumple D1 y D5 requiere Mathlib y queda pendiente. |
 | D7 | R_op y funtor inducido | Fuera de alcance de Q_G. Solo el grupoide de isomorfismos de D4. |
 | D8 | UT, B_psi^pres, N, CP | No se adoptan. El manuscrito tampoco adopta N ni el ancla de ausencia, y Q_G no las necesita. |
@@ -73,4 +73,4 @@ lean Decisions.lean   # Lean 4.24.0, sin Mathlib
 
 **Alcance.** Es un resultado sobre `J` y la estructura por bloques de `A`. No dice nada sobre Q ni cierra S_u para J. La no monoidalidad de J hacia el monoide aditivo es un enunciado categórico (sección 3 del artículo) que sigue en papel.
 
-**Decisión pendiente de aplicar.** D5 se define por la forma de Lyapunov y no por el radio espectral, porque es lo que formaliza `GSys`. El texto de D1 y D5 de este fichero aún menciona el radio espectral.
+**Decisión aplicada.** D5 se define por la forma de Lyapunov y no por el radio espectral, porque es lo que formaliza `GSys`. D1 y D5 se corrigieron en este fichero en consecuencia.
