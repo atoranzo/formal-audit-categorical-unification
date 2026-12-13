@@ -1,0 +1,4 @@
+'QAudit.hub_cutWeight_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.hub_wmin_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.hub_J_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

@@ -1,0 +1,6 @@
+'QAudit.deff_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.deff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.deff_nonneg_of_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.PhiQ_le_antisymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.monotone_PhiQ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

@@ -1,0 +1,6 @@
+'QAudit.Ipred_eq_Icut_add_J' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.Ipred_eq_half_log_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.det_blockDiagSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.Ipred_add_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.Ipred_add_tensor_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

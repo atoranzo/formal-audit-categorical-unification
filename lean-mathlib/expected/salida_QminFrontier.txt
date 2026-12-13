@@ -1,0 +1,6 @@
+'QAudit.not_IM_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.IM_mono_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.IM_const_scc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.reachInd_IM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.IM_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

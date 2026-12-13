@@ -1,0 +1,5 @@
+'QAudit.IMg_const_scc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.IMg_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.IMg_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.IMg_zero_vacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
