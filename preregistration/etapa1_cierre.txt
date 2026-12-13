@@ -9,3 +9,5 @@ Resultado: NO REALIZABLE para estos datos. No se abre la etapa 2.
 No se repite la validacion con otras replicas ni otra semilla: el preregistro no lo preve. Reabrir exige datos nuevos y una clase de modelo declarada de antemano.
 Observacion de diseno para un preregistro futuro: con 200 conjuntos el intervalo del 95 % de una tasa de 5-10 % mide unos 8 puntos, mas ancho que las bandas de los criterios. Las replicas deben dimensionarse con el intervalo binomial antes de fijar los criterios.
 Este resultado no es evidencia a favor ni en contra de Q.
+
+Nota sobre los ficheros de filas (13 de diciembre de 2026): etapa1_validacion.py escribe sus filas siempre en validacion_qmin_v5_fgls31_filas.csv, de modo que cada ejecucion sobrescribio la anterior. Solo se conservan las filas de la ultima (C1, T=121, pmax=12), publicadas como etapa1_val_T121_p12_filas.csv. Las filas de las otras cinco ejecuciones no existen; su resumen por escenario esta en resultado_etapa1_val_T*_p*.txt, que es lo que aplica la regla del preregistro. Para un preregistro futuro, el nombre del fichero de filas debe incluir clase y pmax.
