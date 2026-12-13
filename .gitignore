@@ -15,3 +15,5 @@ __pycache__/
 out_*.txt
 # Lake writes this file when it builds lean-obligations/, which has no dependencies
 lean-obligations/lake-manifest.json
+h2/*.npz
+h2/*.npy
