@@ -962,3 +962,6 @@ Every Lean file and module uses only the standard axioms `propext`, `Classical.c
 - Added result 10 (kappa_not_recoding_invariant, module QGRecode): the number of connected components of the support graph is not invariant under invertible linear recodings (n = 2 counterexample).
 - Updated the specification row for gamma, Sections 8 and 9, the abstract and the office example; the Q_G archive now has 24 modules.
 - Lean archive state described in the paper: commit 69fe75f. verify_qg.sh: ALL Q_G CHECKS PASSED (24 modules). Q remains open and conditional on the bridge BR; no human data.
+
+## 2026-12-13 — Zenodo deposit of v1.3
+- Q_G preprint v1.3 deposited at Zenodo: DOI 10.5281/zenodo.25165422 (concept DOI unchanged: 10.5281/zenodo.24349943).
