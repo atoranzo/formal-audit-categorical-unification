@@ -5,8 +5,8 @@ type: software
 version: "1.3"
 date-released: "2026-12-02"
 license: CC-BY-4.0
-# Version 1.3 receives its own DOI when it is released. Until then the DOI given for the
-# current version is the concept DOI, which resolves to the latest version.
+# Version 1.3 has its own DOI (10.5281/zenodo.25165422). The DOI given below is the
+# concept DOI, which resolves to the latest version.
 doi: "10.5281/zenodo.24349943"
 identifiers:
   - type: doi
@@ -21,6 +21,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24374078"
     description: "Version 1.2"
+  - type: doi
+    value: "10.5281/zenodo.25165422"
+    description: "Version 1.3"
 repository-code: "https://github.com/atoranzo/formal-audit-categorical-unification"
 authors:
   - family-names: "Toranzo Portela"

@@ -5,7 +5,7 @@
 **Ángel José Toranzo Portela** · Independent Researcher in Theoretical Physics and Cognitive Science\
 Preprint and verification archive · version 1.3 · 2 December 2026 · not peer reviewed\
 Repository: <https://github.com/atoranzo/formal-audit-categorical-unification>\
-Zenodo: all versions (concept DOI, which resolves to the latest version), DOI [10.5281/zenodo.24349943](https://doi.org/10.5281/zenodo.24349943); version 1.0, DOI [10.5281/zenodo.24349944](https://doi.org/10.5281/zenodo.24349944); version 1.1, DOI [10.5281/zenodo.24361411](https://doi.org/10.5281/zenodo.24361411); version 1.2, DOI [10.5281/zenodo.24374078](https://doi.org/10.5281/zenodo.24374078); the DOI of version 1.3 is assigned when it is released\
+Zenodo: all versions (concept DOI, which resolves to the latest version), DOI [10.5281/zenodo.24349943](https://doi.org/10.5281/zenodo.24349943); version 1.0, DOI [10.5281/zenodo.24349944](https://doi.org/10.5281/zenodo.24349944); version 1.1, DOI [10.5281/zenodo.24361411](https://doi.org/10.5281/zenodo.24361411); version 1.2, DOI [10.5281/zenodo.24374078](https://doi.org/10.5281/zenodo.24374078); version 1.3, DOI [10.5281/zenodo.25165422](https://doi.org/10.5281/zenodo.25165422)\
 Changes from versions 1.0, 1.1 and 1.2: [`CHANGES.md`](CHANGES.md)
 
 This archive contains the paper and everything needed to check its machine-verified
@@ -443,7 +443,7 @@ Consciousness Theories: Structural Proxies, Formal Obstructions and a Positive R
 (version 1.3). Preprint and verification archive, Zenodo. https://doi.org/10.5281/zenodo.24349943
 
 The DOI above is the concept DOI, which always resolves to the latest version. Version 1.3
-receives its own DOI when it is released; version 1.0 has the DOI
+has the DOI [https://doi.org/10.5281/zenodo.25165422](https://doi.org/10.5281/zenodo.25165422); version 1.0 has the DOI
 https://doi.org/10.5281/zenodo.24349944, version 1.1 the DOI
 https://doi.org/10.5281/zenodo.24361411, and version 1.2 the DOI
 https://doi.org/10.5281/zenodo.24374078.
@@ -536,4 +536,4 @@ cambios respecto de las versiones 1.0, 1.1 y 1.2 están en `CHANGES.md`. Licenci
 `paper/source/compositionalityarticle.cls`, que conserva la LPPL 1.3c. DOI de todas las
 versiones (DOI conceptual, que resuelve a la última): 10.5281/zenodo.24349943; DOI de la
 versión 1.0: 10.5281/zenodo.24349944; DOI de la versión 1.1: 10.5281/zenodo.24361411; DOI
-de la versión 1.2: 10.5281/zenodo.24374078; el DOI de la versión 1.3 se asigna al publicarla.
+de la versión 1.2: 10.5281/zenodo.24374078; DOI de la versión 1.3: 10.5281/zenodo.25165422.

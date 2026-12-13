@@ -53,6 +53,6 @@ category theory; applied category theory; consciousness; unity of consciousness;
 
 | Field | Value |
 |---|---|
-| Notes | Preprint, not peer reviewed. Version 1.3; the changes from versions 1.0, 1.1 and 1.2 are listed in `CHANGES.md`. Version 1.0 has the DOI 10.5281/zenodo.24349944, version 1.1 the DOI 10.5281/zenodo.24361411 and version 1.2 the DOI 10.5281/zenodo.24374078; version 1.3 receives its own DOI on release, within the concept DOI 10.5281/zenodo.24349943. Intended for submission to Compositionality. Not accepted there, so the journal masthead and the class's acceptance mode are switched off. |
-| Related works | Relation: is new version of; identifier: 10.5281/zenodo.24374078 (the DOI of version 1.2); scheme: DOI; resource type: Publication → Preprint. The DOI of version 1.3 is assigned by Zenodo on release. |
+| Notes | Preprint, not peer reviewed. Version 1.3; the changes from versions 1.0, 1.1 and 1.2 are listed in `CHANGES.md`. Version 1.0 has the DOI 10.5281/zenodo.24349944, version 1.1 the DOI 10.5281/zenodo.24361411 and version 1.2 the DOI 10.5281/zenodo.24374078; version 1.3 has the DOI 10.5281/zenodo.25165422, within the concept DOI 10.5281/zenodo.24349943. Intended for submission to Compositionality. Not accepted there, so the journal masthead and the class's acceptance mode are switched off. |
+| Related works | Relation: is new version of; identifier: 10.5281/zenodo.24374078 (the DOI of version 1.2); scheme: DOI; resource type: Publication → Preprint. The DOI of version 1.3 is 10.5281/zenodo.25165422. |
 | Software | Lean 4.24.0; Mathlib v4.24.0; Python 3.13; NumPy 2.5; SciPy 1.18; SymPy 1.14; mpmath 1.3 |
