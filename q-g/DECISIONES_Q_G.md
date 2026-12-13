@@ -189,7 +189,7 @@ lean Decisions.lean   # Lean 4.24.0, sin Mathlib
 
 **Decisión D12.** kappa(x) es el número de componentes conexas del grafo de soporte de A, y psi_kappa(x) = 1/kappa(x). En el modelo D10 las componentes son las unidades de experiencia. Que kappa coincide con el número de cobertura de la familia de coexperiencia (el mínimo de miembros que cubren todas las unidades) está comprobado en papel y no formalizado.
 
-**Demostrado en Lean** (`lean-mathlib/QAuditAnalytic/QGKappa.lean`, diecinueve módulos en `verify_qg.sh`, solo `propext`, `Classical.choice` y `Quot.sound`).
+**Demostrado en Lean** (`lean-mathlib/QAuditAnalytic/QGKappa.lean`, veinte módulos en `verify_qg.sh`, solo `propext`, `Classical.choice` y `Quot.sound`).
 
 - `GSys.kappa_eq_one_iff`: kappa = 1 equivale a que el soporte sea conexo (n >= 1).
 - `GSys.psiK_eq_of_kappa_eq`: un descriptor que determina kappa determina psi_kappa, de modo que S_u se cumple con Phi = (kappa, J).
@@ -199,3 +199,11 @@ lean Decisions.lean   # Lean 4.24.0, sin Mathlib
 **Dominio.** n >= 2. Para n = 0, `kappa` vale 0 y `psiK` vale 1/0 = 0 por la convención de Lean, sin significado; no se afirma nada fuera de n >= 2.
 
 **Alcance.** Un Phi_Q compatible con psi_kappa tiene que incluir kappa, y entonces S_u se cumple casi por construcción: es el mismo círculo que con D11. S_u para la componente fenomenológica de Q sigue abierta, y nada de esto se traslada a Q.
+
+## D13: descriptor observable para psi_kappa en Q_G (13 de diciembre de 2026)
+
+**Estado.** Redactada por un asistente de IA (Perplexity), por delegación del autor, sin revisión del autor ni de terceros. Es un resultado de identificabilidad, no una estipulación nueva.
+
+**Resultado** (`lean-mathlib/QAuditAnalytic/QGObs.lean`). Con la covarianza con retardo 1, lagCov = A P, y P definida positiva, A = lagCov P^{-1}. Por tanto el par (P, lagCov) determina A, kappa y psi_kappa: S_u se cumple para psi_kappa con Phi_obs = (P, A P) (`GSys.psiK_eq_of_obs`). La covarianza simultánea sola no basta: con n = 2 existe un sistema desacoplado (kappa = 2) y otro acoplado (kappa = 1) con la misma P = 1 (`zeroLag_not_determines_kappa`).
+
+**Alcance.** Phi_obs contiene toda la información de segundo orden (determina también E = P - A P A^T), de modo que S_u aquí es identificabilidad del modelo autorregresivo de primer orden, un hecho estadístico, no un resultado sobre la conciencia. La parte fenomenológica sigue siendo la estipulación D12 (unidad de experiencia = componente conexa). Nada de esto se traslada a Q, y S_u para la componente fenomenológica de Q sigue abierta.

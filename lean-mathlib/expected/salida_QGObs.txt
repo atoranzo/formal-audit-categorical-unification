@@ -1,0 +1,3 @@
+'QAudit.GSys.psiK_eq_of_obs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.zeroLag_not_determines_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
