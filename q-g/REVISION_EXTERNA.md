@@ -11,9 +11,9 @@
 
 El Lean prueba lo que dice, no que lo que dice sea lo que se quería. Conviene leer con ojo crítico:
 
-- `GSys` (D1, D5), `J` y `Jcut` (ínfimo sobre bipartición y sobre B; para n <= 1 el ínfimo es 0, no +infinito), `supportGraph`, `GSys.Iso` (D4).
+- `GSys` (D1, D5), `J` y `Jcut` (ínfimo sobre bipartición y sobre B), `supportGraph`, `GSys.Iso` (D4).
 - `GSys.u` (D9), `GSys.coexp` y `coexpPsi` (D10), `GSys.ug` (D11), `GSys.kappa` y `GSys.psiK` (D12).
-- Los enunciados con J exigen n >= 2; los de estabilidad, n >= 1 y E definida positiva.
+- Dominio de Q_G: n >= 2. Algunos lemas de Lean se enuncian con hipótesis más débiles (por ejemplo `GSys.kappa_eq_one_iff`, con `0 < n`), pero nada se afirma para n = 0 ni n = 1. En n = 0, `kappa` vale 0 y `psiK` vale 1/0 = 0 por la convención de división de Lean, un artefacto sin significado.
 
 ## 3. Estipulaciones, no resultados
 

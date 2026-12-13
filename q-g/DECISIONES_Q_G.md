@@ -196,4 +196,6 @@ lean Decisions.lean   # Lean 4.24.0, sin Mathlib
 - `J_not_determines_kappa`: con n = 3 hay dos sistemas con J = 0 y distinto kappa (tres unidades sin acoplamiento frente a dos acopladas y una aislada).
 - `psiK_Su_fails_for_J`: por tanto S_u para psi_kappa no se cumple con Phi = J.
 
+**Dominio.** n >= 2. Para n = 0, `kappa` vale 0 y `psiK` vale 1/0 = 0 por la convención de Lean, sin significado; no se afirma nada fuera de n >= 2.
+
 **Alcance.** Un Phi_Q compatible con psi_kappa tiene que incluir kappa, y entonces S_u se cumple casi por construcción: es el mismo círculo que con D11. S_u para la componente fenomenológica de Q sigue abierta, y nada de esto se traslada a Q.
