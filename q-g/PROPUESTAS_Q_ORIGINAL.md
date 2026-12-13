@@ -29,6 +29,8 @@ Pasos:
 4. Control positivo: sujetos split-brain, que responden de forma disociada según el hemicampo. Son muy escasos.
 5. Validación sintética previa: simular estructuras con kappa conocido, ruido y número de ensayos, y exigir recuperación de kappa con umbrales fijados antes de cualquier dato real.
 
+Precisión sobre la tarea. La medida es el cross-matching (juicio de igual o distinto entre dos estímulos, con ensayos dentro de un mismo campo como control y ensayos entre campos como prueba). No debe usarse el cross-responding: en sujetos split-brain se recupera con el tiempo sin que se recupere el cross-matching, y una respuesta cruzada puede explicarse por integración motora sin unidad de experiencia (Schechter, 2025, `Action unity of consciousness`).
+
 Límites que no se pueden quitar:
 
 - Hay que distinguir unidad de agencia y unidad de experiencia: la conducta unificada no establece que la experiencia lo sea. Este canal mide co-informe, un proxy operativo, no la componente fenomenológica.
