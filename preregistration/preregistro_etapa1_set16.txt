@@ -1,0 +1,23 @@
+PREREGISTRO ETAPA 1 (calibracion) - set 16 DREAM (DATA1, Noreika) - 13 dic 2026
+Escrito por un asistente de IA (Perplexity) por delegacion del autor, sin revision del autor ni de terceros, antes de ejecutar nada sobre senales reales de este conjunto.
+
+1. Objetivo y alcance
+Reabrir la calibracion de la clase VAR gaussiana con datos nuevos (condicion de reapertura de CIERRE_Qmin_v5.md). Solo calibracion: no se leen etiquetas de experiencia ni se filtra por estadio. El resultado no dice nada a favor ni en contra de Q ni de Q_G. El contraste con etiquetas (etapa 2) requiere otro preregistro con su hash y solo se abre si esta etapa PASA.
+
+2. Datos
+sets/set16/psg: 90 EDF de 60 s, 2000 Hz, 29 canales, 10 sujetos (token S# del nombre; ID_### identifica el despertar). Estados: 1 por EDF (ultimos 60 s antes del despertar). Los 90 estados no son independientes (10 sujetos); se reporta tasa por sujeto. Sets 18 y 19 no se descargan ni se tocan. Antes de este preregistro solo se ejecuto etapa1_set16.py --dry, que imprime formas de arrays de 2 EDF y no certifica ni calcula nada. Los metadatos de DREAM (Datasets.csv, Data records.csv) no se han usado para seleccionar estados; la columna de experiencia no se carga.
+
+3. Preprocesado (etapa1_set16.py)
+ROI = media de 3 canales: frontal F3,Fz,F4; central C3,Cz,C4; parietal P3,Pz,P4; occipital O1,Oz,O2 (referencia tal como esta en el EDF). Sin rechazo de artefactos. Decimacion FIR de fase cero: 2000->250 Hz (q=8), luego 6 epocas de 10 s, luego q=10 (25 Hz) y recorte TRIM=2: X de forma (6,246,4). Clase C0 = analisis_qmin_v5.py sin cambios (FGLS ventana 31, H_LAGS=10, CAL_NULL_REPS=100, COND_MAX=1e8, CAL_MIN_RATE=0.5). Clase C1 = C0 con un paso extra de decimacion q=2 (12.5 Hz): X de forma (6,121,4). Semilla de calibracion 20261213. Las clases las elige el asistente; son un conjunto finito y cerrado.
+
+4. Validacion sintetica previa (etapa1_validacion.py = validacion_qmin_v5.py con N=4 y PMAX por entorno)
+Para cada clase (T=246 para C0, T=121 para C1) y cada pmax en (4,8,12): 200 conjuntos por escenario, NULL_REPS=100, NE=6, semilla 777000, QSTAT=fgls31. Criterios identicos a v5, sin tolerancia: tamano gaussiano 2.5-7.5%; t3, garch, epoch0.6 y burst <=10%; violacion y viol_epoch >=80%. Una pareja (clase,pmax) solo cuenta si cumple todos. La calibracion se ejecuta con la rejilla de pmax validada de cada clase; una clase sin ningun pmax validado no se ejecuta.
+
+5. Regla de decision
+Para cada clase ejecutada, el primer pmax de su rejilla validada con tasa de estados certificados >=0.5. Si ninguna clase lo logra: NO REALIZABLE para estos datos y no se abre la etapa 2. Si alguna lo logra: PASA con la clase de mayor tasa (empate: C0). Elegir la mejor de dos clases favorece algo el paso; se declara como limitacion. PASA no implica que la clase describa bien las senales de otros estados o conjuntos.
+
+6. Ejecucion
+Una sola ejecucion de etapa1_set16.py con las rejillas validadas como argumentos (formato C0:4,8 C1:4), con salida a resultado_etapa1_set16.txt. Sin cambios de codigo ni de parametros despues de ejecutar. Ficheros de calibracion: calibracion_etapa1_C0.csv, calibracion_etapa1_C1.csv.
+
+7. Limitaciones
+10 sujetos y 60 s por despertar; despertares provocados; sin filtro de estadio (N1, N2, N3 y REM juntos); la validacion sintetica solo cubre los escenarios de v5; el resultado no tiene fecha externa hasta el push a GitHub.
