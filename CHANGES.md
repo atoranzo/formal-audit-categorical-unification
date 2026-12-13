@@ -953,3 +953,7 @@ Every Lean file and module uses only the standard axioms `propext`, `Classical.c
 - Results 1 and 2 updated: converse Lyapunov direction (lyapunov_iff_spectrum), spectrum_transpose and geom_bound_of_spectrum are checked by the Lean kernel.
 - verify_qg.sh: ALL Q_G CHECKS PASSED (23 modules). verify_all.sh: integrity, Lean and Mathlib steps passed; the Python step could not run (missing tool).
 - Q remains open and conditional on the bridge BR; no human data.
+
+## 2026-12-13 — QGRecode (24th Q_G module)
+- New module QGRecode: kappa_not_recoding_invariant. For n = 2, a diagonal (disconnected) real matrix is conjugate by an invertible matrix to one with connected support, so the number of connected components is not invariant under invertible linear recodings. Axioms: propext, Classical.choice, Quot.sound.
+- verify_qg.sh now covers 24 modules: ALL Q_G CHECKS PASSED.
