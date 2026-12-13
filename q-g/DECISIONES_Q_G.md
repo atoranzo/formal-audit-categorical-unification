@@ -85,3 +85,14 @@ lean Decisions.lean   # Lean 4.24.0, sin Mathlib
 - `GSys.eigen_lt_one`: el mismo enunciado para todo sistema de Q_G.
 
 **No está formalizado.** Que A y Aᵀ tienen el mismo espectro, y la dirección contraria (radio espectral menor que 1 y E definida positiva implican que existe P definida positiva con P = A P Aᵀ + E). Nada de lo demostrado depende de ellas, porque `GSys` parte de P. La forma de Lyapunov de D1 y D5 es, por tanto, al menos tan restrictiva como la condición de radio espectral.
+
+## Estabilidad: radio espectral < 1 implica existencia de P (13 de diciembre de 2026)
+
+**Estado.** Redactada por un asistente de IA (Perplexity), por delegación del autor, sin revisión del autor ni de terceros.
+
+**Demostrado en Lean** (`QGLyapunov.lean` a `QGLyapunov4.lean`, doce módulos en `verify_qg.sh`, solo `propext`, `Classical.choice` y `Quot.sound`).
+
+- `exists_lyapunov_of_spectrum`: para n ≥ 1, E definida positiva y todo autovalor complejo de A con módulo menor que 1 (espectro de la complexificación `(algebraMap ℝ ℂ).mapMatrix A`), existe P definida positiva con P = A P Aᵀ + E.
+- Pasos intermedios: `lyapPartial_succ` y `lyapPartial_quad_ge` (sumas parciales de ∑ A^k E (Aᵀ)^k), `exists_lyapunov_of_summable` (la suma de la serie resuelve la ecuación y es definida positiva), `summable_of_geom_bound` (decaimiento geométrico de las entradas de A^k implica sumabilidad) y `geom_bound_of_spectrum` (fórmula de Gelfand de Mathlib).
+
+**Alcance.** `stable_of_lyapunov` concluye sobre los autovalores de Aᵀ, y esta dirección parte de los de A. La equivalencia completa entre forma de Lyapunov y radio espectral menor que 1 requiere además que A y Aᵀ tengan el mismo espectro, que no está formalizado. El caso n = 0 queda fuera (el enunciado exige n ≥ 1; Q_G trabaja con n ≥ 2).

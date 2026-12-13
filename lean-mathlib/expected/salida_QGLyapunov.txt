@@ -1,0 +1,3 @@
+'QAudit.lyapPartial_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.lyapPartial_quad_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

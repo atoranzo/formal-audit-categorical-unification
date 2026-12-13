@@ -1,0 +1,2 @@
+'QAudit.exists_lyapunov_of_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

@@ -1,0 +1,3 @@
+'QAudit.geom_bound_of_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.exists_lyapunov_of_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
