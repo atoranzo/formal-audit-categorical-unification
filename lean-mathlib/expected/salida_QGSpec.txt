@@ -1,0 +1,4 @@
+'QAudit.GSys.PhiSpec_respects_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.GSys.A9U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.GSys.PhiSpec_of_obs' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
