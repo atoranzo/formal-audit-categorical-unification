@@ -1,0 +1,44 @@
+# Decisiones D1-D8 para el fragmento gaussiano Q_G
+
+**Estado.** Redactado por un asistente de IA (Perplexity) el 12 de diciembre de 2026, a petición del autor, que adopta D1-D8 tal cual. No ha sido revisado por el autor ni por terceros. `Decisions.lean` no se ha compilado todavía. Estos ficheros no están en `SHA256SUMS`, viven en la rama `q-g-decisions` y no forman parte del archivo verificado de la versión 1.3. Las etiquetas [L], [M], [A], [S] y [N] del README no les aplican.
+
+## Alcance
+
+Las decisiones definen un fragmento, llamado Q_G (fragmento gaussiano de Q). No cumplen ninguna obligación de Q: S_c, S_q, S_u, S_tau, S_sigma, la cláusula de orden B_<, F, O y la admisibilidad conjunta siguen abiertas para la Q original (manuscrito v5.2.5, l. 12632-12635). Un resultado sobre Q_G no se traslada a Q. Restringir el dominio es una de las cinco jugadas que el paper identifica al intentar cerrar S_u; aquí se declara como restricción y no como cierre.
+
+## Decisiones
+
+| # | Pendiente | Decisión para Q_G |
+|---|---|---|
+| D1 | Dominio D_0 | Sistemas lineales gaussianos estacionarios de n >= 2 unidades: matriz de acoplamiento A con radio espectral < 1 y covarianza de ruido Sigma definida positiva, con ventana Delta declarada. |
+| D2 | Phi_Q y grano gamma | Phi_Q^G := J, el funcional gaussiano de integración geométrica del archivo. El grano gamma es el de las unidades observadas. Es una estipulación, no una derivación: el paper dice que usar J en lugar de Phi_Q no está justificado. |
+| D3 | Comparación del grado | Grado en un orden total. En lugar de S_u estricta se adopta la monotonía por intervención (Teorema 51, `FrontierReal.lean`) como cláusula de orden. |
+| D4 | ~_Delta | Isomorfismo por permutación de unidades: A' = P A P^T y Sigma' = P Sigma P^T. Se define sin usar J. |
+| D5 | E_adm | Estacionariedad (radio espectral de A < 1) y Sigma definida positiva. Se justifica por la dinámica, no por el puente que se quiere obtener. |
+| D6 | No vacuidad | Testigo explícito de 2 unidades acopladas: A = [[1/2, 1/4], [1/4, 1/2]] (autovalores 3/4 y 1/4) y Sigma = I. Su soporte es conexo. La prueba en Lean de que cumple D1 y D5 requiere Mathlib y queda pendiente. |
+| D7 | R_op y funtor inducido | Fuera de alcance de Q_G. Solo el grupoide de isomorfismos de D4. |
+| D8 | UT, B_psi^pres, N, CP | No se adoptan. El manuscrito tampoco adopta N ni el ancla de ausencia, y Q_G no las necesita. |
+
+## Lo que no se decide
+
+- A14-U: su contenido no está disponible (manuscrito l. 1689, 1973-1974).
+- La suficiencia a nivel de procesos y el requisito de la unión ker b contenido en la relacion de equivalencia: el manuscrito no aporta los objetos originales que exigen (l. 10308-10313).
+- La adecuación física de ~_Delta y de E_adm, que no es una propiedad de mapas dados.
+
+## Qué queda demostrable con D1-D6
+
+- `Decisions.lean` demuestra, sin Mathlib y con valores en un tipo arbitrario, que el isomorfismo por permutación es una relación de equivalencia y que cualquier descriptor invariante por permutaciones respeta ese isomorfismo (`Admissible`).
+- Falta probar que J es invariante por permutaciones. Es un enunciado sobre J y pertenece al proyecto `lean-mathlib`.
+- Falta el testigo de D6 con números reales y las condiciones de D1 y D5.
+- S_u para J en Q_G sigue siendo una pregunta abierta, no un resultado. Su cierre exigiría una de las cinco jugadas del paper.
+
+## Contraste empírico posible (borrador, no preregistrado)
+
+Ajustar un VAR a los cuatro ROIs por época, calcular J y predecir que, dentro de cada sujeto, J es mayor en experiencia con contenido que sin experiencia. Se aplica lo aprendido en H2: centrar por sujeto, fijar el análisis antes de calcular y declarar que J calculado por optimización local es una cota superior. Un resultado positivo apoyaría a J como proxy; no apoyaría a Q.
+
+## Cómo comprobar el fichero Lean
+
+```bash
+cd q-g
+lean Decisions.lean   # Lean 4.24.0, sin Mathlib
+```
