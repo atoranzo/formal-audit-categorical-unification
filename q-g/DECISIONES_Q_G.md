@@ -163,3 +163,22 @@ lean Decisions.lean   # Lean 4.24.0, sin Mathlib
 **Límite declarado.** D9 es el caso degenerado que el manuscrito anticipa: el grado es el indicador de presencia de unidad total y no varía con el valor de J entre sistemas conectados. No gradúa la unidad. El resultado de constancia condicional del banco gaussiano (con IPS_K y S_J, u es constante en la familia de acoplamiento positivo) es la misma degeneración vista desde otro lado.
 
 **Alcance.** La componente fenomenológica de Q sigue sin decidirse: ψ, las correspondencias de aspectos, Φ_Q, D_0 y γ son decisiones de especificación del autor. No hay canal de observación calibrado para u. Nada de esto se traslada a Q.
+
+## D11: grado graduado u_g para Q_G (13 de diciembre de 2026)
+
+**Estado.** Redactada por un asistente de IA (Perplexity), por delegación del autor, sin revisión del autor ni de terceros. Es una estipulación, no una derivación.
+
+**Decisión D11.** u_g(x) = 1 - exp(-2 J(x)). Toma valores en [0, 1), es estrictamente creciente en J y vale 0 exactamente donde falla la tesis de unidad (J = 0, soporte desconectado).
+
+**Por qué esta elección.** Todo u que cumpla S_u para J es función de J (`GSys.u_factors`). Con la coexperiencia de D10, todos los sistemas conexos tienen la misma familia (`GSys.coexp_of_connected`), de modo que ningún ψ aplicado a esa familia puede graduar entre sistemas conexos (`no_graded_psi_on_connected`). Un ψ que cuente componentes tampoco cumple S_u para J, porque J = 0 en todos los sistemas desacoplados (argumento en papel, no formalizado). La única opción graduada compatible con S_u es un reparametrizado monótono de J.
+
+**Demostrado en Lean** (`lean-mathlib/QAuditAnalytic/QGGraded.lean`, dieciocho módulos en `verify_qg.sh`, solo `propext`, `Classical.choice` y `Quot.sound`). Los enunciados con J exigen n >= 2.
+
+- `GSys.ug_nonneg`, `GSys.ug_lt_one`: 0 <= u_g < 1.
+- `GSys.ug_pos_iff`, `GSys.UT_iff_ug_pos`: u_g > 0 equivale a J > 0 y a la tesis de unidad.
+- `GSys.ug_lt_of_J_lt`, `GSys.ug_B`: u_g es estrictamente creciente en J, y la cláusula de orden B se cumple.
+- `GSys.ug_Su`: S_u para J con u_g.
+- `GSys.u_eq_ite_ug`: el u de D9 es el umbral u_g > 0.
+- `GSys.coexp_of_connected`, `no_graded_psi_on_connected`: los sistemas conexos comparten familia de coexperiencia y ningún ψ sobre ella los distingue.
+
+**Límites declarados.** u_g es J reparametrizado, así que S_u y B son triviales por construcción y no son evidencia. El manuscrito advierte que esto es S_u con otro nombre. No está formalizado en Lean que J tome dos valores distintos sobre sistemas conexos; el manuscrito lo da en el banco gaussiano F_0 (verificación exacta con SymPy). Nada de esto se traslada a Q.
