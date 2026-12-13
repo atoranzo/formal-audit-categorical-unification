@@ -1,0 +1,11 @@
+Etapa 1 (set16): cierre del 13 de diciembre de 2026. Redactado por un asistente de IA (Perplexity), por delegacion del autor, sin revision independiente.
+
+Validacion sintetica previa (preregistro, seccion 4; criterios sin tolerancia, 200 conjuntos por escenario):
+- C0 (T=246), pmax 4, 8 y 12: no cumple. Tamano gaussiano 0.085 (techo 0.075). Resto de escenarios dentro de criterio.
+- C1 (T=121), pmax 4, 8 y 12: no cumple. epoch0.6 0.110 (techo 0.10); violacion 0.775 (minimo 0.80). Resto dentro de criterio.
+Ninguna pareja (clase, pmax) queda validada. Por la regla del preregistro, ninguna clase se ejecuta y etapa1_set16.py no se ha ejecutado.
+
+Resultado: NO REALIZABLE para estos datos. No se abre la etapa 2.
+No se repite la validacion con otras replicas ni otra semilla: el preregistro no lo preve. Reabrir exige datos nuevos y una clase de modelo declarada de antemano.
+Observacion de diseno para un preregistro futuro: con 200 conjuntos el intervalo del 95 % de una tasa de 5-10 % mide unos 8 puntos, mas ancho que las bandas de los criterios. Las replicas deben dimensionarse con el intervalo binomial antes de fijar los criterios.
+Este resultado no es evidencia a favor ni en contra de Q.
