@@ -1,0 +1,3 @@
+'QAudit.J_eq_zero_of_noCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.J_tensor_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
