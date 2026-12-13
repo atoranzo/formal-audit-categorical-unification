@@ -24,5 +24,6 @@
    "0.90": 0.83
   }
  },
- "regla": "Con menos de 16 sujetos informativos el resultado se declara no informativo."
+ "regla": "Con menos de 16 sujetos informativos el resultado se declara no informativo.",
+ "confirmacion": "Confirmados por el autor de forma condicionada a su adecuación (mensaje del 13 de diciembre de 2026); la adecuación fue evaluada por el asistente de IA: adecuados para contrastar BR, no para demostrar Q. Pendiente el registro público con marca de tiempo, que requiere la cuenta del autor."
 }

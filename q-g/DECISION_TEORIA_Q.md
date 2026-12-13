@@ -12,3 +12,6 @@ No cumple el criterio de independencia del manuscrito (las razones para aceptar 
 
 ## Contraste
 Se contrasta con `analisis_final.py` y `PREREGISTRO_UMBRALES.json`: kappa desde señales frente a kappa_hat desde R_cm, sobre sujetos con kappa > 1 en algún canal. Un resultado favorable no demostraría BR ni Q.
+
+## Estatus de BR (13 de diciembre de 2026)
+BR no se justifica de forma independiente y no se afirma que se pueda. Se adopta como hipótesis empírica bajo contraste, no como premisa derivada: su apoyo, si lo hay, vendrá de que la predicción registrada pueda refutarla y no lo haga. Mientras no se contraste, todo resultado sobre la Q original es condicional a BR. Un resultado favorable no demostraría BR ni Q: mostraría concordancia entre dos mediciones en una clase de modelo.
