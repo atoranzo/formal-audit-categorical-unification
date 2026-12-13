@@ -42,3 +42,22 @@ Ajustar un VAR a los cuatro ROIs por época, calcular J y predecir que, dentro d
 cd q-g
 lean Decisions.lean   # Lean 4.24.0, sin Mathlib
 ```
+
+## Actualización del 13 de diciembre de 2026
+
+**Estado.** Redactada por un asistente de IA (Perplexity), por delegación del autor, sin revisión del autor ni de terceros. Los módulos viven ahora en `main`, fuera de `SHA256SUMS` y de `verify_mathlib.sh`; se comprueban con `lean-mathlib/verify_qg.sh` (seis módulos, sin `sorry`, solo `propext`, `Classical.choice` y `Quot.sound`). `Decisions.lean` sigue sin compilar.
+
+**Demostrado en Lean (lean-mathlib/QAuditAnalytic).**
+
+- `J_submatrix`, `GSys.J_respects_iso`: J es invariante por permutación de unidades (D4) sobre el dominio de D1 y D5.
+- `GSys_nonempty`, `witness_J_pos`: existe un sistema de dos unidades en el dominio y su J es positiva (D6).
+- `gsys_frontier`, `relabel_IM_all`: el teorema 51 especializado a `GSys` con `Φ = J`; los reetiquetados no imponen restricción.
+- `deff_not_IM`: con `Φ = J` y la clase `FixedNoise` (deformar acoplamientos con el ruido fijo), el grado `d_eff` no cumple IM. Contraejemplo de dos unidades: de `J = 0` y `d_eff = 2` a `J > 0` y `d_eff = 242/137`.
+
+**Decisión D2 mantenida.** `Φ_Q^G := J`. El par `(J, d_eff)` de la especificación de Q_min no se ordena por intervención bajo `FixedNoise`; `d_eff` queda como descriptor secundario. Es un límite del descriptor bajo una clase declarada, no un resultado sobre Q. Q_min v5 sigue cerrado como `NO REALIZABLE` y no se modifica.
+
+**Salvedades.**
+
+- D5 se formaliza como forma de Lyapunov (E y P definidas positivas, P = A P Aᵀ + E), no como radio espectral menor que 1; no se ha probado su equivalencia.
+- S_u para J en Q_G sigue abierta; nada de lo anterior la cierra.
+- Un resultado sobre Q_G no se traslada a Q.
