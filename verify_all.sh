@@ -5,7 +5,7 @@
 #   3. the Lean 4 project of the obligations of Q, without Mathlib, new in version 1.3
 #      (lean-obligations/verify_obligations.sh);
 #   4. the fifteen Python scripts (python/verify_python.sh);
-#   5. the Lean 4 project with Mathlib, eight modules (lean-mathlib/verify_mathlib.sh). Its first run clones
+#   5. the Lean 4 project with Mathlib, fifteen modules (lean-mathlib/verify_mathlib.sh). Its first run clones
 #      Mathlib and downloads its prebuilt cache (about 1 GB in all) and needs about 7 GB of disk;
 #      skip it with SKIP_MATHLIB=1.
 # If a file differs from SHA256SUMS, the script stops there: the archive is then not the

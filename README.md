@@ -13,11 +13,13 @@ claims:
 - seven Lean 4 files checked without Mathlib (logic and finite combinatorics), among them
   `CondicionalQ.lean`, new in version 1.1, for the conditional theorem of Section 2.8
   (Theorem 26);
-- a Lean 4 project with Mathlib, of eight modules: three analytic results on the Gaussian
+- a Lean 4 project with Mathlib, of fifteen modules: three analytic results on the Gaussian
   integration functional J (the connectivity lemma, the min-cut sandwich and the scaling
   proposition) and, new in version 1.1, the exact frontier of intervention monotonicity
   (Theorem 51) with real-valued degrees, in `FrontierReal.lean`, which in version 1.2 also
-  states which order hypotheses of parts (b) and (c) of the theorem are necessary;
+  states which order hypotheses of parts (b) and (c) of the theorem are necessary,
+  and, new since version 1.3, seven modules: `PredictiveInfo.lean`, `HubBound.lean`, `Qmin.lean`,
+  `QminFrontier.lean`, `QminGuard.lean`, `QminMarkov.lean` and `QminProtocol.lean`;
 - fifteen Python scripts (exact SymPy computations, exact enumerations and numerical
   illustrations) with their expected outputs, among them `segundo_optimizador.py`, new in
   version 1.1: the second check of the four-unit networks that version 1.0 cited without
@@ -317,9 +319,9 @@ downloads the prebuilt Mathlib cache with `lake exe cache get` (about 1 GB in al
 build, about 7 GB of disk, of which about 0.3 GB in Mathlib's cache directory,
 `~/.cache/mathlib` by default); `lake-manifest.json` pins Mathlib to v4.24.0 (commit
 `f897ebcf`). The script refuses forbidden constructs, builds the project, recompiles each of
-the eight modules and compares the printed axioms with `lean-mathlib/expected/`. The last
-line must be `ALL MATHLIB CHECKS PASSED`. The eight modules print 111 `#print axioms`
-reports: 93 list `propext`, `Classical.choice` and `Quot.sound`, and the other eighteen, all
+the fifteen modules and compares the printed axioms with `lean-mathlib/expected/`. The last
+line must be `ALL MATHLIB CHECKS PASSED`. The fifteen modules print 139 `#print axioms`
+reports: 121 list `propext`, `Classical.choice` and `Quot.sound`, and the other eighteen, all
 in `FrontierReal.lean`, list no axioms (fourteen), `propext` alone (two) or `propext` and
 `Quot.sound` (two).
 

@@ -5,7 +5,7 @@
 #   make verify-lean             only the seven Lean files without Mathlib
 #   make verify-obligations      only the Lean project of the obligations of Q
 #   make verify-python           only the fifteen Python scripts
-#   make verify-mathlib          only the Lean project with Mathlib (eight modules)
+#   make verify-mathlib          only the Lean project with Mathlib (fifteen modules)
 #   make pdf                     rebuild the paper as build/paper/main.pdf
 #   make clean                   remove build/
 .PHONY: help verify checksums verify-lean verify-obligations verify-python verify-mathlib pdf clean
