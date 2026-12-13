@@ -1,0 +1,3 @@
+'QAudit.J_ker_ne_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.Su_not_forced_by_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

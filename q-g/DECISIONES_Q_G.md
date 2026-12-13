@@ -110,3 +110,18 @@ lean Decisions.lean   # Lean 4.24.0, sin Mathlib
 **Consecuencia.** La forma de Lyapunov de D1 y D5 es equivalente a la condición de radio espectral menor que 1, no solo más restrictiva. Esto no cambia ninguna decisión de Q_G.
 
 **Alcance.** El enunciado exige n ≥ 1 y E definida positiva (Q_G trabaja con n ≥ 2 y ruido definido positivo). La hipótesis espectral se formula sobre la complexificación `(algebraMap ℝ ℂ).mapMatrix A`.
+
+## S_u y J en Q_G: lo que la admisibilidad no fuerza (13 de diciembre de 2026)
+
+**Estado.** Redactada por un asistente de IA (Perplexity), por delegación del autor, sin revisión del autor ni de terceros.
+
+**S_u sigue abierta.** S_u exige que Φ_Q(s) = Φ_Q(t) implique u(s) = u(t), donde u es la componente fenomenológica de unidad. Q_G no define u sobre `GSys`, así que S_u para J no tiene enunciado en Q_G hasta que se declare un u. Declararlo sería una estipulación, no un resultado.
+
+**Demostrado en Lean** (`lean-mathlib/QAuditAnalytic/QGSu.lean`, quince módulos en `verify_qg.sh`, solo `propext`, `Classical.choice` y `Quot.sound`).
+
+- `GSys.iso_refl`, `GSys.iso_symm`, `GSys.iso_trans`: el isomorfismo por permutación de D4 es una relación de equivalencia sobre `GSys n`.
+- `dsys` y `dsys_J`: los sistemas desacoplados de dos unidades con A = diag(a, b), P = 1 y E = 1 - A Aᵀ pertenecen al dominio de D1 y D5 y tienen J = 0.
+- `J_ker_ne_iso`: existen dos sistemas de Q_G con el mismo J que no son isomorfos por permutación (A = diag(1/2, 1/2) y A' = diag(1/2, 1/4)). El núcleo de J es estrictamente mayor que el isomorfismo.
+- `Su_not_forced_by_iso`: existe un u constante en las clases de isomorfismo con J igual y u distinto en ese par. Por tanto, la admisibilidad y la invarianza por isomorfismo no implican S_u en Q_G.
+
+**Alcance.** Es la especialización a Q_G del teorema de cobertura relacional del artículo (demostración en papel). No cierra ni refuta S_u, no dice nada a favor ni en contra de Q, y no se traslada a Q. Sin un u declarado, la pregunta sigue abierta.
