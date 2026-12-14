@@ -4,8 +4,8 @@
 
 ## 1. Comprobación mecánica
 
-- `bash lean-mathlib/verify_qg.sh`: compila los 33 módulos de Q_G, rechaza `sorry`, `admit`, `native_decide`, `axiom`, `opaque`, `unsafe` y similares, exige `#print axioms` en cada módulo y compara la salida con `lean-mathlib/expected/salida_*.txt` (solo `propext`, `Classical.choice`, `Quot.sound`).
-- `bash verify_all.sh`: archivo v1.3 (141 ficheros de `SHA256SUMS`: los 121 del archivo v1.3 y los 20 de los módulos `QGRecode*`, `QGPredict` y `QGStation` con sus salidas esperadas). `q-g/` y el resto de módulos de Q_G no están en `SHA256SUMS`.
+- `bash lean-mathlib/verify_qg.sh`: compila los 35 módulos de Q_G, rechaza `sorry`, `admit`, `native_decide`, `axiom`, `opaque`, `unsafe` y similares, exige `#print axioms` en cada módulo y compara la salida con `lean-mathlib/expected/salida_*.txt` (solo `propext`, `Classical.choice`, `Quot.sound`).
+- `bash verify_all.sh`: archivo v1.3 (146 ficheros de `SHA256SUMS`: los 121 del archivo v1.3 y los 25 de los módulos `QGRecode*`, `QGPredict`, `QGStation`, `QGKmin` y `QGBlock` con sus salidas esperadas, más el borrador de protocolo). `q-g/` y el resto de módulos de Q_G no están en `SHA256SUMS`.
 
 ## 2. Qué debe confirmar un revisor leyendo las definiciones
 

@@ -1,0 +1,4 @@
+'QAudit.supportGraph_add_smul_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.kappaA_add_smul_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.weak_coupling_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

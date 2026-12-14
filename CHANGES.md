@@ -998,3 +998,8 @@ Every Lean file and module uses only the standard axioms `propext`, `Classical.c
 ## 2026-12-14 — Protocol of committed predictions (draft)
 - q-g/PROTOCOLO_PREDICCIONES.md: draft protocol for the weak-coupling stratum, with a commitments table for Q, IIT and GNW to be signed before data, and outcomes O1–O4 fixed in advance. Documentation only: no Lean, Python or data changes. Not registered; no human data; no ethical approval.
 - verify_all.sh passed (ALL CHECKS PASSED, exit 0) at commit c22c4a5, before this documentation commit.
+
+## 2026-12-14 — QGKmin and QGBlock (modules 34 and 35)
+- QGKmin: for every n >= 2 and every real n x n matrix A that is not a scalar multiple of the identity, kappa_min(A) = 1 (kappaMin_nonscalar). This closes the conjecture left open for n > 2 in result 15. Proof: some conjugate B has B_pq != 0 for p != q (an off-diagonal entry, or a shear I + E_ij when A is diagonal and not scalar); conjugation by I + N, with N^2 = 0 and a generic t, makes row p of the result nonzero off the diagonal, so the support graph contains a star centred at p and kappa = 1 (exists_offdiag_conj, exists_star_conj, kappaA_star).
+- QGBlock: weak-coupling step for blocks of arbitrary size and number. For a block labelling beta, A0 supported inside blocks and D supported between blocks, kappa(A0 + eps D) is the same for all eps != 0, is at most kappa(A0), and is strictly smaller when D joins two components of the support graph of A0; at eps = 0 it equals kappa(A0) (weak_coupling_blocks). The statements concern support graphs; no stationary realization is claimed for n > 2.
+- verify_qg.sh now covers 35 modules.

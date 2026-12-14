@@ -1,0 +1,4 @@
+'QAudit.exists_star_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.exists_offdiag_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.kappaMin_nonscalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
