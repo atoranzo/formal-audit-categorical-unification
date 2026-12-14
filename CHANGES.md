@@ -994,3 +994,7 @@ Every Lean file and module uses only the standard axioms `propext`, `Classical.c
 ## 2026-12-14 — QGStation (module 33)
 - QGStation: stationary realization of the weak-coupling step (result 16). For |a| < 1 there is delta > 0 such that for every eps != 0 with |eps| < delta there is a stationary system (E, P, A) of Q_G with A = [[a, eps],[eps, a]] and kappa = 1, and there is one with A = a I and kappa = 2. The systems use P = I and E = I - A^2, which is positive definite when |a + eps| < 1 and |a - eps| < 1 (Eeps_posDef, Eeps_stat, sysEps, weak_coupling_stationary). The result is for n = 2 only.
 - verify_qg.sh now covers 33 modules.
+
+## 2026-12-14 — Protocol of committed predictions (draft)
+- q-g/PROTOCOLO_PREDICCIONES.md: draft protocol for the weak-coupling stratum, with a commitments table for Q, IIT and GNW to be signed before data, and outcomes O1–O4 fixed in advance. Documentation only: no Lean, Python or data changes. Not registered; no human data; no ethical approval.
+- verify_all.sh passed (ALL CHECKS PASSED, exit 0) at commit c22c4a5, before this documentation commit.
