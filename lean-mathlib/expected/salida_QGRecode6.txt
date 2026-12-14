@@ -1,0 +1,2 @@
+'QAudit.stationary_recoding_kappa_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

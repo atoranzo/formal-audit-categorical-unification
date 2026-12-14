@@ -973,3 +973,9 @@ Every Lean file and module uses only the standard axioms `propext`, `Classical.c
 ## 2026-12-14 — QGRecode3 (26th Q_G module)
 - New module QGRecode3: bridge from the support-graph statement to GSys.kappa. supportGraph_eq_recSupport identifies the support graph of LemmaJ with the one of QGRecode; stSys_kappa (kappa = 2 for the stationary system A = diag(1/2, 1/4), E = I, P = diag(4/3, 16/15)); stSys_recode_kappa (kappa = 1 after recoding by T = [[1,1],[0,1]]); stationary_recoding_kappa and stationary_recoding_psiK (psiK goes from 1/2 to 1). Axioms: propext, Classical.choice, Quot.sound.
 - verify_qg.sh now covers 26 modules: ALL Q_G CHECKS PASSED. The paper v1.3 (24 modules, matrix-level result 10) predates QGRecode2 and QGRecode3.
+
+## 2026-12-14 — QGRecode4, QGRecode5, QGRecode6 (modules 27 to 29)
+- QGRecode4: column_single. If the off-diagonal part of T e_ii T^-1 vanishes, column i of T has exactly one nonzero entry.
+- QGRecode5: monomial_of_preserves. If T is invertible and the support graph of T e_ii T^-1 is empty for every i, then T is a permutation times a diagonal matrix (each column has a single nonzero entry, and the positions form a permutation).
+- QGRecode6: stationary_recoding_kappa_general. For every n >= 2 there is a stationary system (A diagonal with entries 1/2 and 1/4, E = I, P diagonal) with kappa = n whose recoding by the shear I + e01 has kappa < n. Axioms: propext, Classical.choice, Quot.sound.
+- verify_qg.sh now covers 29 modules: ALL Q_G CHECKS PASSED. The paper v1.3 (24 modules) predates QGRecode2 to QGRecode6.
