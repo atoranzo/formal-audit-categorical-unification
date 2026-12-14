@@ -1,0 +1,6 @@
+'QAudit.kappaA_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.kappaA_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.kappa_both_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.kappaMin_recode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.kappaMin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

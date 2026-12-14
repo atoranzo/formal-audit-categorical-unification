@@ -1,0 +1,3 @@
+'QAudit.kappaMin_two_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.kappaMin_two_nonscalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

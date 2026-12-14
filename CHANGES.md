@@ -979,3 +979,9 @@ Every Lean file and module uses only the standard axioms `propext`, `Classical.c
 - QGRecode5: monomial_of_preserves. If T is invertible and the support graph of T e_ii T^-1 is empty for every i, then T is a permutation times a diagonal matrix (each column has a single nonzero entry, and the positions form a permutation).
 - QGRecode6: stationary_recoding_kappa_general. For every n >= 2 there is a stationary system (A diagonal with entries 1/2 and 1/4, E = I, P diagonal) with kappa = n whose recoding by the shear I + e01 has kappa < n. Axioms: propext, Classical.choice, Quot.sound.
 - verify_qg.sh now covers 29 modules: ALL Q_G CHECKS PASSED. The paper v1.3 (24 modules) predates QGRecode2 to QGRecode6.
+
+## 2026-12-14 — QGRecode7, QGRecode8 (modules 30 and 31)
+- QGRecode7: kappaA_le and kappaA_pos (1 <= kappa <= n); recode_recode_A (recoding by T and then by T^-1 returns A); kappa_both_directions (for every n >= 2, kappa can drop under a recoding and be restored by the inverse recoding, so kappa is not monotone); kappaMin (minimum of kappa over all invertible recodings), kappaMin_recode (kappaMin is invariant under recoding) and kappaMin_le.
+- QGRecode8: n = 2 only. kappaMin = 2 if A is a scalar multiple of the identity, and kappaMin = 1 otherwise (kappaMin_two_scalar, kappaMin_two_nonscalar). The statement for n > 2 is not proved.
+- Scope: kappa is invariant under permutations and diagonal scalings, but not under general linear recodings. Which units count is fixed by the grain (the stipulation BR), not derived from kappa. No evidence about experience.
+- verify_qg.sh now covers 31 modules: ALL Q_G CHECKS PASSED.
