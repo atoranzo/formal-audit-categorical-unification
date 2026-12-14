@@ -965,3 +965,7 @@ Every Lean file and module uses only the standard axioms `propext`, `Classical.c
 
 ## 2026-12-13 — Zenodo deposit of v1.3
 - Q_G preprint v1.3 deposited at Zenodo: DOI 10.5281/zenodo.25165422 (concept DOI unchanged: 10.5281/zenodo.24349943).
+
+## 2026-12-14 — QGRecode2 (25th Q_G module)
+- New module QGRecode2: GSys.recode (the recoded system (T E T^T, T P T^T, T A T^-1) is again a stationary system), recode_lagCov (lag-1 covariance transforms by congruence), recSupport_diag_conj and connected_diag_conj_iff (diagonal rescaling by nonzero factors preserves the support graph and its connectedness), and stationary_recoding_changes_support (a stationary 2-unit system with A = diag(1/2, 1/4), E = I, P = diag(4/3, 16/15) has a disconnected support graph, while its recoding by T = [[1,1],[0,1]] has a connected one). Axioms: propext, Classical.choice, Quot.sound.
+- verify_qg.sh now covers 25 modules: ALL Q_G CHECKS PASSED. The paper v1.3 (24 modules, matrix-level result 10) predates this module.
