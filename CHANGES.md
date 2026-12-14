@@ -990,3 +990,7 @@ Every Lean file and module uses only the standard axioms `propext`, `Classical.c
 - QGPredict: supportGraph_diag_add_smul and kappaA_diag_add_smul (scaling the off-diagonal part by a non-zero constant does not change the support graph); kappaA_Aeps_zero and kappaA_Aeps_ne (for A_eps = [[a, eps],[eps, a]], kappa = 2 at eps = 0 and kappa = 1 for every eps != 0); br_excludes_split; kappa_step_discontinuous (kappa is not continuous in eps); rival_disagrees (a unit count that is continuous at eps = 0 with value 2 there differs from kappa on a punctured neighbourhood of 0). The stationary realization is not formalized. Nothing here states what IIT predicts.
 - q-g/potencia_acoplamiento_debil.py and q-g/power_weak_coupling.csv [N]: power of the edge-detection step for n = 2, 18 seeds of 500 repetitions per cell. Not part of SHA256SUMS.
 - verify_qg.sh now covers 32 modules.
+
+## 2026-12-14 — QGStation (module 33)
+- QGStation: stationary realization of the weak-coupling step (result 16). For |a| < 1 there is delta > 0 such that for every eps != 0 with |eps| < delta there is a stationary system (E, P, A) of Q_G with A = [[a, eps],[eps, a]] and kappa = 1, and there is one with A = a I and kappa = 2. The systems use P = I and E = I - A^2, which is positive definite when |a + eps| < 1 and |a - eps| < 1 (Eeps_posDef, Eeps_stat, sysEps, weak_coupling_stationary). The result is for n = 2 only.
+- verify_qg.sh now covers 33 modules.

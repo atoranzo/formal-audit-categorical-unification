@@ -1,0 +1,4 @@
+'QAudit.Eeps_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.Eeps_stat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.weak_coupling_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
