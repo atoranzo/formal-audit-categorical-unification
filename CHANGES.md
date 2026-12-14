@@ -985,3 +985,8 @@ Every Lean file and module uses only the standard axioms `propext`, `Classical.c
 - QGRecode8: n = 2 only. kappaMin = 2 if A is a scalar multiple of the identity, and kappaMin = 1 otherwise (kappaMin_two_scalar, kappaMin_two_nonscalar). The statement for n > 2 is not proved.
 - Scope: kappa is invariant under permutations and diagonal scalings, but not under general linear recodings. Which units count is fixed by the grain (the stipulation BR), not derived from kappa. No evidence about experience.
 - verify_qg.sh now covers 31 modules: ALL Q_G CHECKS PASSED.
+
+## 2026-12-14 — QGPredict (module 32) and weak-coupling power script
+- QGPredict: supportGraph_diag_add_smul and kappaA_diag_add_smul (scaling the off-diagonal part by a non-zero constant does not change the support graph); kappaA_Aeps_zero and kappaA_Aeps_ne (for A_eps = [[a, eps],[eps, a]], kappa = 2 at eps = 0 and kappa = 1 for every eps != 0); br_excludes_split; kappa_step_discontinuous (kappa is not continuous in eps); rival_disagrees (a unit count that is continuous at eps = 0 with value 2 there differs from kappa on a punctured neighbourhood of 0). The stationary realization is not formalized. Nothing here states what IIT predicts.
+- q-g/potencia_acoplamiento_debil.py and q-g/power_weak_coupling.csv [N]: power of the edge-detection step for n = 2, 18 seeds of 500 repetitions per cell. Not part of SHA256SUMS.
+- verify_qg.sh now covers 32 modules.

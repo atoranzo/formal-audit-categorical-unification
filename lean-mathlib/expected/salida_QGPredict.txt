@@ -1,0 +1,6 @@
+'QAudit.supportGraph_diag_add_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.kappaA_Aeps_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.br_excludes_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.kappa_step_discontinuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.rival_disagrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
