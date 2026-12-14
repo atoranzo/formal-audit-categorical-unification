@@ -969,3 +969,7 @@ Every Lean file and module uses only the standard axioms `propext`, `Classical.c
 ## 2026-12-14 — QGRecode2 (25th Q_G module)
 - New module QGRecode2: GSys.recode (the recoded system (T E T^T, T P T^T, T A T^-1) is again a stationary system), recode_lagCov (lag-1 covariance transforms by congruence), recSupport_diag_conj and connected_diag_conj_iff (diagonal rescaling by nonzero factors preserves the support graph and its connectedness), and stationary_recoding_changes_support (a stationary 2-unit system with A = diag(1/2, 1/4), E = I, P = diag(4/3, 16/15) has a disconnected support graph, while its recoding by T = [[1,1],[0,1]] has a connected one). Axioms: propext, Classical.choice, Quot.sound.
 - verify_qg.sh now covers 25 modules: ALL Q_G CHECKS PASSED. The paper v1.3 (24 modules, matrix-level result 10) predates this module.
+
+## 2026-12-14 — QGRecode3 (26th Q_G module)
+- New module QGRecode3: bridge from the support-graph statement to GSys.kappa. supportGraph_eq_recSupport identifies the support graph of LemmaJ with the one of QGRecode; stSys_kappa (kappa = 2 for the stationary system A = diag(1/2, 1/4), E = I, P = diag(4/3, 16/15)); stSys_recode_kappa (kappa = 1 after recoding by T = [[1,1],[0,1]]); stationary_recoding_kappa and stationary_recoding_psiK (psiK goes from 1/2 to 1). Axioms: propext, Classical.choice, Quot.sound.
+- verify_qg.sh now covers 26 modules: ALL Q_G CHECKS PASSED. The paper v1.3 (24 modules, matrix-level result 10) predates QGRecode2 and QGRecode3.
