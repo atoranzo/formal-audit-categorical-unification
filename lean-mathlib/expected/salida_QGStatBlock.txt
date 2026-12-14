@@ -1,0 +1,4 @@
+'QAudit.kappaMin_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.posDef_one_sub_mul_transpose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QAudit.weak_coupling_blocks_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
